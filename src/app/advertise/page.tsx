@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BusinessPageShell, BusinessPathLinks, inquiryHref } from "@/components/business-intake";
+import { BusinessPageShell, BusinessPathLinks } from "@/components/business-intake";
+import { ContactForm } from "@/components/contact-form";
 
 export const metadata: Metadata = {
   title: "Advertise With Smokies Insider",
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/advertise" },
 };
 
-const advertiseHref = inquiryHref();
+const advertiseHref = "#request-rates";
 
 const packages = [
   {
@@ -64,7 +65,7 @@ export default function AdvertisePage() {
               <ul className="business-check-list">
                 {pkg.items.map((item) => <li key={item}>{item}</li>)}
               </ul>
-              <Link className="business-primary-action" href={advertiseHref}>Request this package</Link>
+              <Link className="business-primary-action" href={advertiseHref}>Ask about {pkg.name}</Link>
             </article>
           ))}
         </div>
@@ -79,14 +80,18 @@ export default function AdvertisePage() {
           <p className="eyebrow">Commercial inquiry</p>
           <h2>Tell us what your business helps visitors do</h2>
           <p>
-            Share the category, location, website and package requested. A useful
-            fit matters more than forcing a business onto an unrelated page.
+            In your message, include your town, what visitors can do at your business,
+            and which package you’re considering. We’ll confirm the fit and send current rates.
           </p>
         </div>
         <div className="business-action-row">
           <Link className="business-primary-action" href={advertiseHref}>Request a package</Link>
           <Link className="business-secondary-action" href="/business-listings">Request a listing</Link>
         </div>
+      </section>
+
+      <section id="request-rates" className="business-intake-section" aria-label="Request advertising rates">
+        <ContactForm variant="advertise" />
       </section>
 
       <section className="business-intake-section">
