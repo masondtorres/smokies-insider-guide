@@ -1,11 +1,13 @@
+import type { Metadata } from "next";
+import { QuickLane } from "@/components/quick-insider";
 import { CategoryPage } from "@/components/category-page";
 import { PlaceList } from "@/components/place-list";
 import { placesByKind } from "@/data/places";
 
-export default function Page() {
+function FullGuide() {
   return (
     <>
-      <CategoryPage category="eat" />
+      <CategoryPage category="eat" embedded />
       <div className="si-width">
         <PlaceList
           title="Real restaurants you can open right now"
@@ -24,3 +26,6 @@ export default function Page() {
     </>
   );
 }
+
+export const metadata: Metadata = {title:"Where to Eat in Gatlinburg and the Smokies",description:"Choose your town and craving for a few useful Smokies restaurant picks.",alternates:{canonical:"/eat"}};
+export default async function Page({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}) {return <QuickLane lane="eat" query={await searchParams}><FullGuide/></QuickLane>;}
