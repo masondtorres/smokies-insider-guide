@@ -12,6 +12,14 @@ export default function Page() {
           intro="Verified listings with official websites and directions. Confirm hours, menus and waits with the business. No invented ratings."
           items={placesByKind("restaurant")}
         />
+        <aside className="business-trust-note" aria-labelledby="distillery-planning">
+          <h2 id="distillery-planning">Planning a distillery stop?</h2>
+          <p>
+            For visitors 21 and older, <a href="https://coalbucketwhiskey.com/">Coal Bucket Whiskey</a>,
+            our independent companion guide, lists Smokies distilleries and suggested routes.
+            Check hours with each distillery and plan a sober ride if you intend to sample.
+          </p>
+        </aside>
       </div>
     </>
   );
