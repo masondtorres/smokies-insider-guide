@@ -44,8 +44,7 @@ export const metadata: Metadata = {
     "Smoky Mountains traffic and parking",
     "Smoky Mountains restaurants and attractions",
   ],
-  authors: [{ name: "Mason Torres" }, { name: "Smokies Insider" }],
-  creator: "Mason Torres",
+  authors: [{ name: "Smokies Insider" }],
   publisher: "Smokies Insider",
   manifest: "/site.webmanifest",
   openGraph: {
@@ -53,7 +52,7 @@ export const metadata: Metadata = {
     siteName: "Smokies Insider",
     title: "Smokies Insider | Gatlinburg, Pigeon Forge & Great Smoky Mountains Guide",
     description:
-      "Plan a Smokies trip around current conditions, traffic, real restaurants and attractions, lodging choices, fall color and official source links.",
+      "Find your next stop in the Smokies: where to eat, what to do, and what to see.",
     url: "https://www.smokyinsider.com",
     locale: "en_US",
     images: [{ url: "/images/photos/og-home.jpg", width: 1200, height: 630, alt: "Autumn in Cades Cove, Great Smoky Mountains National Park" }],

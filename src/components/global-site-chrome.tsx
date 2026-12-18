@@ -6,12 +6,11 @@ import { useEffect, useId, useState } from "react";
 import { SiteIdentity } from "@/components/site-mark";
 
 const primaryNav = [
-  { label: "Today", href: "/today" },
-  { label: "Plan", href: "/start-planning" },
-  { label: "Go", href: "/go" },
+  { label: "Eat", href: "/eat" },
   { label: "Do", href: "/do" },
   { label: "See", href: "/see" },
-  { label: "Eat", href: "/eat" },
+  { label: "Today", href: "/today" },
+  { label: "Plan", href: "/start-planning" },
   { label: "Stay", href: "/stay" },
   { label: "My Plan", href: "/my-plan" },
 ];
@@ -98,7 +97,7 @@ export function GlobalSiteHeader() {
         <div className="standard-site-header-inner">
           <Link className="standard-site-brand" href="/" aria-label="Smokies Insider home">
             <SiteIdentity />
-            <span className="standard-site-tagline">Local judgment for trips that actually work</span>
+            <span className="standard-site-tagline">Find your next stop in the Smokies</span>
           </Link>
 
           <div className="standard-site-header-actions">

@@ -276,21 +276,23 @@ function ResourceCard({ resource }: { resource: ResourceLink }) {
   );
 }
 
-export function CategoryPage({ category }: { category: Category }) {
+export function CategoryPage({ category, embedded = false }: { category: Category; embedded?: boolean }) {
+  const Frame = embedded ? "div" : "main";
+  const Title = embedded ? "h2" : "h1";
   const info = categoryInfo[category];
   const categoryCards = cardsFor(category);
   const help = pageHelp[category];
 
   return (
     <div className={`category-foundation category-${category}`}>
-      <main>
+      <Frame>
         <section className="category-hero">
           <div className="category-ridge category-ridge-back" aria-hidden="true" />
           <div className="category-ridge category-ridge-front" aria-hidden="true" />
           <div className="category-width category-hero-inner simple">
             <div className="category-hero-copy">
               <p className="category-eyebrow">Smokies Insider</p>
-              <h1>{info.title}</h1>
+              <Title>{info.title}</Title>
               <p>{info.intro}</p>
             </div>
           </div>
@@ -373,7 +375,7 @@ export function CategoryPage({ category }: { category: Category }) {
             <Link href="/my-plan">{help.planAction}</Link>
           </aside>
         </section>
-      </main>
+      </Frame>
     </div>
   );
 }
