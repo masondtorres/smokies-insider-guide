@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
-import { homeForLanguage, isVisitorLanguage, languageChangeEvent, languageLink, languageOfPath, languagePreferenceKey, visitorLanguages, type VisitorLanguage } from "@/lib/visitor-language";
+import { isVisitorLanguage, languageChangeEvent, languageLink, languageOfPath, languagePreferenceKey, visitorLanguages, type VisitorLanguage } from "@/lib/visitor-language";
 import styles from "./visitor-language-switcher.module.css";
 
 function subscribe(notify: () => void) {
@@ -28,10 +28,10 @@ function remember(language: VisitorLanguage) {
   } catch { /* URLs remain usable when storage is disabled. */ }
 }
 
-export function useVisitorHome() {
+export function useVisitorLanguage() {
   const path = usePathname();
   const saved = useSyncExternalStore(subscribe, readLanguage, serverLanguage);
-  return homeForLanguage(languageOfPath(path) ?? saved);
+  return languageOfPath(path) ?? saved;
 }
 
 const names = { en: "Language", es: "Idioma", de: "Sprache", "pt-br": "Idioma", fr: "Langue" };
@@ -46,7 +46,7 @@ export function VisitorLanguageSwitcher({ pathname }: { pathname: string }) {
         {visitorLanguages.map(({ id, label, name, tag }) => (
           <Link
             key={id}
-            href={homeForLanguage(id)}
+            href={languageLink(id, pathname, "", "")}
             hrefLang={tag}
             lang={tag}
             aria-label={name}

@@ -1,5 +1,6 @@
 export const trailheads = [
   { id: "gatlinburg", name: "Gatlinburg", mood: "Park once and stay downtown.", tip: "Start with a garage instead of searching the Parkway for a spot. Use the river when you’re ready for a break from the strip.", links: [
+    { label: "Public parking and garages", href: "https://www.gatlinburg.com/plan/parking/" },
     { label: "Visitor maps", href: "https://www.gatlinburg.com/plan/maps/" },
     { label: "Free trolley routes", href: "https://www.gatlinburg.com/things-to-do/trolley/" },
     { label: "Official deal listings", href: "https://www.gatlinburg.com/deals/" },

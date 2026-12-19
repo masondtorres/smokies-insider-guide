@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./insider-home.module.css";
 import { visitorHomes } from "@/data/visitor-home";
-import { visitorLanguages, type TranslatedLanguage, type VisitorLanguage } from "@/lib/visitor-language";
+import { fieldGuideForLanguage, visitorLanguages, type TranslatedLanguage, type VisitorLanguage } from "@/lib/visitor-language";
 
 const photos = "/images/photos/";
 const quickLinks = [
@@ -55,7 +55,7 @@ export default function InsiderHome({ locale = "en" }: { locale?: VisitorLanguag
             <p>{t?.hero[2] ?? "A river walk instead of another lap of the Parkway. An indoor stop when it pours. Start with one good outing, then check the maps, parking and deals that make it work."}</p>
             <div className={styles.heroActions}>
               <a className={styles.primary} href="#local-picks">{t?.action ?? "Pick my next stop"}</a>
-              <Link className={styles.secondary} href="/field-guide">{t?.fieldGuide ?? "Open the field guide"}</Link>
+              <Link className={styles.secondary} href={fieldGuideForLanguage(locale)}>{t?.fieldGuide ?? "Open the field guide"}</Link>
             </div>{t && <p className={styles.languageNote}>{t.english}</p>}
           </div>
           <figure className={styles.heroPhoto}>
@@ -69,14 +69,14 @@ export default function InsiderHome({ locale = "en" }: { locale?: VisitorLanguag
 
       <div className={styles.wrap}>
         <nav className={styles.quick} aria-label={t?.quickLabel ?? "Explore by interest"}>
-          {quickLinks.map(({label, type, href}, index) => <Link key={href} href={href}><Icon name={type}/><span>{t?.quick[index] ?? label}</span></Link>)}
+          {quickLinks.map(({label, type, href}, index) => <Link key={href} href={href === "/field-guide" ? fieldGuideForLanguage(locale) : href}><Icon name={type}/><span>{t?.quick[index] ?? label}</span></Link>)}
         </nav>
       </div>
 
       <section className={styles.wrap + " " + styles.toolsSection} aria-labelledby="tools-heading">
         <header className={styles.sectionHeader}><div><p className={styles.eyebrow}>{t?.useful[0] ?? "Pack the useful stuff"}</p><h2 id="tools-heading">{t?.useful[1] ?? "Save yourself a wasted drive."}</h2><p>{t?.useful[2] ?? "Three things worth checking before you pull out."}</p></div></header>
         <div className={styles.toolGrid + " " + styles.editorialGrid}>
-          {tools.map(({label,body,href,photo,note,tag}, index) => <Link key={href} href={href}>
+          {tools.map(({label,body,href,photo,note,tag}, index) => <Link key={href} href={href === "/field-guide" ? fieldGuideForLanguage(locale) : href}>
             <div className={styles.cardPhoto}><Image src={photos+photo} alt="" sizes="(max-width: 600px) 90vw, (max-width: 860px) 48vw, 32vw" fill /><small>{note}</small></div>
             <div className={styles.editorialCopy}><p className={styles.eyebrow}>{t?.cards[index]?.[0] ?? tag}</p><h3>{t?.cards[index]?.[1] ?? label}</h3><p>{t?.cards[index]?.[2] ?? body}</p><span aria-hidden="true">→</span></div>
           </Link>)}

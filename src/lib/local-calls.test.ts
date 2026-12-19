@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { getLocalSelection, localCallCards, localCallHref, localCallId, localCalls, localTowns } from "../data/local-calls";
 import { visitorOutings } from "../data/visitor-outings";
-import { homeForLanguage, languageLink, languageOfPath, visitorLanguages } from "./visitor-language";
+import { fieldGuideForLanguage, homeForLanguage, languageLink, languageOfPath, visitorLanguages } from "./visitor-language";
 
 test("missing or unsupported settings choose Gatlinburg outdoors", () => {
   assert.deepEqual(getLocalSelection(""), { town: "gatlinburg", weather: "outside" });
@@ -45,4 +45,15 @@ test("all translated outings have complete copy and can be shared in their selec
       }
     }
   }
+});
+
+test("all five field guides keep the guide route and selected town when changing languages", () => {
+  for (const { id } of visitorLanguages) {
+    for (const { id: other } of visitorLanguages) {
+      const from = fieldGuideForLanguage(id);
+      assert.equal(languageOfPath(from), id);
+      assert.equal(languageLink(other, from, "?visit=today", "#townsend"), fieldGuideForLanguage(other) + "?visit=today#townsend");
+    }
+  }
+  assert.equal(languageOfPath("/fr/unknown"), null);
 });
