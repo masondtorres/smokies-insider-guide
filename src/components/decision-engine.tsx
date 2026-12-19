@@ -225,7 +225,7 @@ export function DecisionEngine() {
       <Pills legend="What matters today?" name="focus" value={focus} options={focuses} onChange={setFocus} />
 
       <div className="si-result" role="status" aria-live="polite">
-        <p className="si-result-meta">Today's anchor</p>
+        <p className="si-result-meta">Today’s anchor</p>
         <h3>{result.anchor}</h3>
         <p>{result.why}</p>
         <p>
