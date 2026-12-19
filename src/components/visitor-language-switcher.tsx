@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
 import { homeForLanguage, isVisitorLanguage, languageChangeEvent, languageLink, languageOfPath, languagePreferenceKey, visitorLanguages, type VisitorLanguage } from "@/lib/visitor-language";
 import styles from "./visitor-language-switcher.module.css";
@@ -38,7 +38,6 @@ const names = { en: "Language", es: "Idioma", de: "Sprache", "pt-br": "Idioma" }
 
 export function VisitorLanguageSwitcher({ pathname }: { pathname: string }) {
   const active = languageOfPath(pathname);
-  const router = useRouter();
   useEffect(() => { if (active && active !== "en") remember(active); }, [active]);
   return (
     <nav className={styles.row} aria-label={names[active ?? "en"]} lang={visitorLanguages.find(({ id }) => id === active)?.tag ?? "en"}>
@@ -57,7 +56,7 @@ export function VisitorLanguageSwitcher({ pathname }: { pathname: string }) {
               event.preventDefault();
               remember(id);
               if (active === id) return;
-              router.push(languageLink(id, pathname, window.location.search, window.location.hash), { scroll: !window.location.hash });
+              window.location.assign(languageLink(id, pathname, window.location.search, window.location.hash));
             }}
           >{label}</Link>
         ))}
