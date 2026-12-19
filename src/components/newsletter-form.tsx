@@ -1,11 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import type { FormEvent } from "react";
 import Link from "next/link";
 import styles from "./insider-home.module.css";
 
+const subscribe = () => () => {};
+const clientReady = () => true;
+const serverReady = () => false;
+
 export function NewsletterForm() {
+  const isReady = useSyncExternalStore(subscribe, clientReady, serverReady);
   const [state, setState] = useState<"ready" | "saving" | "saved" | "error">("ready");
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -29,11 +34,11 @@ export function NewsletterForm() {
   return (
     <div>
       {state !== "saved" && (
-        <form onSubmit={submit} className={styles.signupForm}>
+        <form method="post" action="/api/newsletter" onSubmit={submit} className={styles.signupForm}>
           <label htmlFor="newsletter-email">Email address</label>
           <div className={styles.signupControls}>
             <input id="newsletter-email" name="email" type="email" placeholder="you@example.com" autoComplete="email" maxLength={254} required />
-            <button className={styles.primary} type="submit" disabled={state === "saving"}>
+            <button className={styles.primary} type="submit" disabled={!isReady || state === "saving"}>
               {state === "saving" ? "Joining…" : "Join the list"}
             </button>
           </div>
