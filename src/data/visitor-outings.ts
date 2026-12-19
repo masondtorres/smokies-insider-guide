@@ -57,6 +57,24 @@ export const visitorOutings: Record<TranslatedLanguage, Outings> = {
       rain: ["Entre para ouvir as histórias das montanhas.", "O centro de patrimônio é um bom passeio quando você não quer ficar na chuva.", "Estacionamento do centro de patrimônio", "Confira no mapa do local onde ficam as vagas para visitantes na 123 Cromwell Drive.", "Great Smoky Mountains Heritage Center", "Comece pelas galerias. Deixe os prédios históricos ao ar livre para quando a chuva der uma trégua.", "Peça um hambúrguer ou uma tortinha frita de maçã para a viagem. Confira o horário da cozinha.", "Confira o horário em feriados. Não é preciso cruzar as Smokies para salvar a tarde."],
     },
   },
+  fr: {
+    gatlinburg: {
+      outside: ["Laissez la foule de l’autre côté de la rivière.", "Commencez au bord de l’eau au lieu de parcourir toute la Parkway.", "Parking de l’aquarium", "Essayez le 161 Greystone Heights Road. Consultez les infos de la ville avant de faire la queue.", "Promenade au bord de la rivière à Gatlinburg", "Allez à votre rythme. Les bancs et les kiosques permettent de faire une petite balade.", "Pour le petit-déjeuner ou le déjeuner. Si l’attente est longue, choisissez un autre endroit sans reprendre la voiture.", "Vous êtes déjà garé dans le centre ? Gardez votre place. La balade ne vaut pas un nouveau tour de parking."],
+      rain: ["Laissez les requins occuper votre après-midi.", "Remplacez la promenade par une visite à l’abri et restez dans le centre pour manger.", "Parking de l’aquarium", "Essayez le 161 Greystone Heights Road. Consultez les infos de la ville avant de faire la queue.", "Aquarium Ripley’s des Smokies", "Vérifiez les billets et le programme du jour. Prenez votre temps à l’aquarium au lieu d’ajouter une deuxième visite payante.", "Pour le petit-déjeuner ou le déjeuner. Si l’attente est longue, choisissez un autre endroit sans reprendre la voiture.", "S’il y a foule à l’aquarium comme au petit-déjeuner, ne faites qu’une seule file."],
+    },
+    "pigeon-forge": {
+      outside: ["Profitez du beau temps loin de la Parkway.", "Un tour au bord de la rivière, un moulin en activité et le déjeuner dans le même quartier.", "Patriot Park", "Essayez le parking municipal au 186 Old Mill Avenue. Laissez la voiture le temps d’explorer le quartier.", "Patriot Park et Old Mill Square", "Longez la rivière et voyez ce qui est ouvert sur la place. Vous pouvez changer de programme à pied.", "Demandez le temps d’attente. Si vous décidez de patienter, profitez-en pour visiter la place.", "N’ajoutez pas une deuxième étape sur la Parkway simplement parce qu’elle semble proche sur la carte."],
+      rain: ["S’il pleut à verse, mettez la journée sens dessus dessous.", "Consacrez la sortie à WonderWorks et gardez la balade au grand air pour un autre jour.", "Parking de WonderWorks", "Garez-vous devant le bâtiment à l’envers. Consultez les infos pratiques de WonderWorks avant de partir.", "WonderWorks Pigeon Forge", "Vérifiez les billets et les restrictions des attractions. Prenez le temps de profiter des activités interactives.", "Pour un burger ou un menu enfant, essayez Local Goat, 2167 Parkway. Vérifiez le trajet et l’attente.", "Si vous devez patienter, faites-le pour l’activité principale plutôt que pour une deuxième étape."],
+    },
+    sevierville: {
+      outside: ["Passez voir Dolly avant de rejoindre l’avenue.", "Quelques rues autour du palais de justice suffisent pour découvrir Sevierville.", "Parkings publics du centre-ville", "Cherchez les panneaux de stationnement public près de Bruce Street. Respectez les places réservées.", "Statue de Dolly et Bruce Street", "Commencez devant le palais de justice et repérez la fresque du papillon monarque près du kiosque.", "Partagez une pizza dans l’ancien théâtre de Court Avenue. Vérifiez les heures d’ouverture.", "N’ajoutez une visite aux magasins d’usine que si le groupe a vraiment envie de faire des achats."],
+      rain: ["Quittez le trottoir pour un hangar d’aviation.", "Faites du musée de l’aviation la visite principale, puis revenez manger dans le centre si le temps le permet.", "Air Museum Way", "Rendez-vous au 135 Air Museum Way, pas au terminal de l’aéroport. Suivez les panneaux destinés aux visiteurs.", "Musée de l’aviation du Tennessee", "Prenez le temps de visiter le hangar et les salles. Vérifiez les horaires et les tarifs avant de partir.", "Partagez une pizza dans l’ancien théâtre de Court Avenue. Vérifiez les heures d’ouverture.", "Vous allez voir les avions du musée. Ne comptez pas sur une démonstration en vol."],
+    },
+    townsend: {
+      outside: ["Restez un moment au bord de la Little River.", "Townsend se découvre sans se presser. Inutile de transformer la balade en journée entière à Cades Cove.", "Accès à la promenade le long de la rivière", "Il n’y a pas de parking au départ du sentier. Consultez les indications d’accès et empruntez le passage piéton souterrain.", "Promenade et arboretum de Townsend", "Longez la rivière et faites demi-tour quand vous voulez. Renoncez si la météo ou l’état de la rivière ne se prête pas à la balade.", "Prenez un burger ou un chausson aux pommes frit à emporter. Vérifiez les heures de service.", "La boucle de Cades Cove n’est pas un détour rapide. Réservez-lui une matinée à part."],
+      rain: ["Mettez-vous à l’abri pour découvrir l’histoire des montagnes.", "Le centre du patrimoine est une bonne option pour éviter de passer l’après-midi sous la pluie.", "Parking du centre du patrimoine", "Consultez le plan du site pour trouver le parking visiteurs au 123 Cromwell Drive.", "Great Smoky Mountains Heritage Center", "Commencez par les salles d’exposition. Gardez les bâtiments historiques en plein air pour une accalmie.", "Prenez un burger ou un chausson aux pommes frit à emporter. Vérifiez les heures de service.", "Consultez les horaires les jours fériés. Pas besoin de traverser toutes les Smokies pour sauver l’après-midi."],
+    },
+  },
 };
 
 export const outingUI = {
@@ -87,5 +105,12 @@ export const outingUI = {
     stops: ["Onde estacionar", "O que fazer", "Onde comer"], avoid: "Evite dor de cabeça",
     verify: "Confira horários, preços e condições antes de sair.", newTab: "abre em outra aba",
     share: "Compartilhar passeio", copied: "Link copiado.", copiedAlt: "Link do passeio copiado.", manual: "Copie o link do passeio", save: "Adicionar ao Meu plano", saved: "Salvo: remover",
+  },
+  fr: {
+    kicker: "Le conseil du coin", heading: "Vous avez trois heures ?", pitch: "Voilà comment en profiter. Choisissez une ville et dites-nous si la météo est de votre côté.",
+    town: "Choisissez une ville", weather: "Quel temps fait-il ?", outside: "Au grand air", outsideLabel: "Au grand air", rain: "Programme pluie",
+    stops: ["Où se garer", "Que faire", "Où manger"], avoid: "Évitez-vous des complications",
+    verify: "Vérifiez les horaires, les tarifs et les conditions avant de partir.", newTab: "s’ouvre dans un nouvel onglet",
+    share: "Partager cette sortie", copied: "Lien copié.", copiedAlt: "Lien de la sortie copié.", manual: "Copiez le lien de cette sortie", save: "Ajouter à Mon séjour", saved: "Enregistré : retirer",
   },
 } as const;
