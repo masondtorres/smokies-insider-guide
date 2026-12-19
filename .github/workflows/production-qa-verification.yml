@@ -85,8 +85,8 @@ jobs:
 
           sitemap_count=$(wc -l < evidence/sitemap-urls.txt | tr -d ' ')
           echo "$sitemap_count" | tee evidence/sitemap-url-count.txt
-          if [[ "$sitemap_count" != "60" ]]; then
-            echo "FAIL: expected 60 sitemap URLs, found $sitemap_count"
+          if [[ "$sitemap_count" -lt 85 ]] || ! grep -Fxq "https://www.smokyinsider.com/field-guide" evidence/sitemap-urls.txt; then
+            echo "FAIL: expected at least 85 sitemap URLs including the field guide, found $sitemap_count"
             failure=1
           fi
 

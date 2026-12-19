@@ -12,6 +12,7 @@ const quickLinks = [
   { label: "Scenic stops", type: "mountain", href: "/see" },
   { label: "Events", type: "calendar", href: "/events" },
   { label: "Deals & free stops", type: "tag", href: "/deals" },
+  { label: "Maps & trolleys", type: "map", href: "/field-guide" },
 ] as const;
 
 const towns = [
@@ -22,13 +23,14 @@ const towns = [
 ] as const;
 
 const tools = [
-  { label: "Check before you leave", body: "Weather by elevation and official park alerts.", href: "/today", type: "mountain" },
-  { label: "Park once, walk more", body: "Compare parking and trolley options before you drive downtown.", href: "/parking-traffic", type: "compass" },
-  { label: "Find a free or cheap stop", body: "Make a good day without making every stop a ticket.", href: "/free-and-cheap-smokies", type: "tag" },
+  { label: "Get your bearings", body: "Maps, trolleys and the first place to park in four towns.", href: "/field-guide", photo: "cades-cove-gregg-cable-house.webp", note: "Cades Cove · NPS", tag: "The field guide" },
+  { label: "Know before you go", body: "Check weather by elevation and official park alerts before you drive.", href: "/today", photo: "kuwohi-east-view.webp", note: "Kuwohi · Acroterion · CC BY-SA 4.0", tag: "Today" },
+  { label: "Make it a good cheap day", body: "Free stops and real ways to save. Don’t buy a ticket just to fill the afternoon.", href: "/deals", photo: "ramsey-cascades.webp", note: "Ramsey Cascades · NPS", tag: "Deals & free stops" },
 ] as const;
 
 function Icon({ name }: { name: string }) {
   const shapes: Record<string, React.ReactNode> = {
+    map: <><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></>,
     compass: <><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></>,
     eat: <><path d="M5 3v6a3 3 0 0 0 6 0V3M8 3v18m9-6h3V3c-3 2-4 6-4 9v3m4 0v6"/></>,
     mountain: <><path d="m2 19 6.5-11 3.2 5L15 5l7 14H2Zm11-9 2 2 2-2"/></>,
@@ -44,12 +46,12 @@ export default function InsiderHome() {
       <section className={styles.heroWrap} aria-labelledby="home-heading">
         <div className={styles.hero}>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>The Smokies, one good stop at a time</p>
+            <p className={styles.eyebrow}>Smokies Insider Guide</p>
             <h1 id="home-heading">Take the good detour.</h1>
-            <p>A river walk instead of another lap of the Parkway. An indoor stop when the rain rolls in. Get one plan that fits where you are right now.</p>
+            <p>A river walk instead of another lap of the Parkway. An indoor stop when it pours. Start with one good outing, then check the maps, parking and deals that make it work.</p>
             <div className={styles.heroActions}>
               <a className={styles.primary} href="#local-picks">Pick my next stop</a>
-              <Link className={styles.secondary} href="/start-planning">Build a day plan</Link>
+              <Link className={styles.secondary} href="/field-guide">Open the field guide</Link>
             </div>
           </div>
           <figure className={styles.heroPhoto}>
@@ -66,6 +68,16 @@ export default function InsiderHome() {
           {quickLinks.map(({label, type, href}) => <Link key={href} href={href}><Icon name={type}/><span>{label}</span></Link>)}
         </nav>
       </div>
+
+      <section className={styles.wrap + " " + styles.toolsSection} aria-labelledby="tools-heading">
+        <header className={styles.sectionHeader}><div><p className={styles.eyebrow}>Pack the useful stuff</p><h2 id="tools-heading">Save yourself a wasted drive.</h2><p>Three things worth checking before you pull out.</p></div></header>
+        <div className={styles.toolGrid + " " + styles.editorialGrid}>
+          {tools.map(({label,body,href,photo,note,tag}) => <Link key={href} href={href}>
+            <div className={styles.cardPhoto}><Image src={photos+photo} alt="" sizes="(max-width: 600px) 90vw, (max-width: 860px) 48vw, 32vw" fill /><small>{note}</small></div>
+            <div className={styles.editorialCopy}><p className={styles.eyebrow}>{tag}</p><h3>{label}</h3><p>{body}</p><span aria-hidden="true">→</span></div>
+          </Link>)}
+        </div>
+      </section>
 
       <section className={styles.townSection} aria-labelledby="town-heading">
         <div className={styles.wrap}>
@@ -87,13 +99,6 @@ export default function InsiderHome() {
             {getNewsletterConfig() ? <NewsletterForm /> : null}
             <Link className={styles.inlineLink} href="/parking-timing-cheat-sheet">Open the free parking guide <span aria-hidden="true">&nbsp;→</span></Link>
           </div>
-        </div>
-      </section>
-
-      <section className={styles.wrap + " " + styles.toolsSection} aria-labelledby="tools-heading">
-        <header className={styles.sectionHeader}><div><p className={styles.eyebrow}>Good to know</p><h2 id="tools-heading">Save yourself a wasted drive</h2></div></header>
-        <div className={styles.toolGrid}>
-          {tools.map(({label,body,href,type}) => <Link key={href} href={href}><Icon name={type}/><h3>{label}</h3><p>{body}</p></Link>)}
         </div>
       </section>
 

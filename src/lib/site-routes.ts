@@ -23,6 +23,7 @@ export const indexableRoutes = [
   "/eat-stay-shop",
   "/editorial-policy",
   "/events",
+  "/field-guide",
   "/explore",
   "/first-time-smokies",
   "/free-and-cheap-smokies",
