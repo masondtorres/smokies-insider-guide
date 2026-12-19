@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { places } from "@/data/places";
-import { homeAlternates } from "@/lib/visitor-language";
+import { fieldGuideAlternates, homeAlternates } from "@/lib/visitor-language";
 import { indexableRoutes, siteUrl } from "@/lib/site-routes";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -13,8 +13,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: place.lastVerified,
   }));
 
-  const homeRoutes = Object.values(homeAlternates).filter((path) => path !== "/").map((path) => ({
+  const translatedRoutes = [...new Set([...Object.values(homeAlternates), ...Object.values(fieldGuideAlternates)])]
+    .filter((path) => path !== "/" && path !== "/field-guide").map((path) => ({
     url: `${siteUrl}${path}`,
   }));
-  return [...staticRoutes, ...homeRoutes, ...placeRoutes];
+  return [...staticRoutes, ...translatedRoutes, ...placeRoutes];
 }

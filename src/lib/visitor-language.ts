@@ -16,16 +16,30 @@ export function isVisitorLanguage(value: string | null | undefined): value is Vi
 }
 
 export function languageOfPath(pathname: string): VisitorLanguage | null {
-  const value = pathname.replace(/^\//, "").replace(/\/$/, "");
-  return value === "" ? "en" : value !== "en" && isVisitorLanguage(value) ? value : null;
+  const route = pathname.replace(/^\//, "").replace(/\/$/, "");
+  if (route === "" || route === "field-guide") return "en";
+  const [locale, page, ...rest] = route.split("/");
+  return !rest.length && (!page || page === "field-guide") && locale !== "en" && isVisitorLanguage(locale) ? locale : null;
 }
 
 export function homeForLanguage(language: VisitorLanguage) {
   return language === "en" ? "/" : `/${language}`;
 }
 
+export function fieldGuideForLanguage(language: VisitorLanguage) {
+  return language === "en" ? "/field-guide" : `/${language}/field-guide`;
+}
+
 export function languageLink(language: VisitorLanguage, pathname: string, search: string, hash: string) {
-  return homeForLanguage(language) + (languageOfPath(pathname) ? search + hash : "");
+  const active = languageOfPath(pathname);
+  const isGuide = active !== null && pathname.replace(/\/$/, "").endsWith("/field-guide");
+  const target = isGuide ? fieldGuideForLanguage(language) : homeForLanguage(language);
+  return target + (active ? search + hash : "");
 }
 
 export const homeAlternates = { en: "/", es: "/es", de: "/de", "pt-BR": "/pt-br", fr: "/fr", "x-default": "/" };
+
+export const fieldGuideAlternates = Object.fromEntries([
+  ...visitorLanguages.map(({ id, tag }) => [tag, fieldGuideForLanguage(id)]),
+  ["x-default", "/field-guide"],
+]);

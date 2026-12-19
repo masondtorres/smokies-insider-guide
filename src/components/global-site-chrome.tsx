@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { SiteIdentity } from "@/components/site-mark";
-import { VisitorLanguageSwitcher, useVisitorHome } from "./visitor-language-switcher";
+import { VisitorLanguageSwitcher, useVisitorLanguage } from "./visitor-language-switcher";
+import { fieldGuideForLanguage, homeForLanguage } from "@/lib/visitor-language";
 
 const primaryNav = [
   { label: "Eat", href: "/eat" },
@@ -76,7 +77,9 @@ export function GlobalSiteHeader() {
 
 function HeaderForPath({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
-  const visitorHome = useVisitorHome();
+  const visitorLanguage = useVisitorLanguage();
+  const visitorHome = homeForLanguage(visitorLanguage);
+  const navHref = (href: string) => href === "/field-guide" ? fieldGuideForLanguage(visitorLanguage) : href;
   const drawerId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -118,8 +121,8 @@ function HeaderForPath({ pathname }: { pathname: string }) {
             <div className="standard-site-nav">
               {primaryNav.filter((link) => link.href !== "/my-plan").map((link) => (
                 <Link
-                  aria-current={isCurrent(pathname, link.href) ? "page" : undefined}
-                  href={link.href}
+                  aria-current={isCurrent(pathname, navHref(link.href)) ? "page" : undefined}
+                  href={navHref(link.href)}
                   key={link.href}
                 >
                   {link.label}
@@ -166,8 +169,8 @@ function HeaderForPath({ pathname }: { pathname: string }) {
         <nav aria-label="Mobile menu">
           {primaryNav.map((link) => (
             <Link
-              aria-current={isCurrent(pathname, link.href) ? "page" : undefined}
-              href={link.href}
+              aria-current={isCurrent(pathname, navHref(link.href)) ? "page" : undefined}
+              href={navHref(link.href)}
               key={`mobile-${link.href}`}
               onClick={() => setOpen(false)}
             >
@@ -181,6 +184,7 @@ function HeaderForPath({ pathname }: { pathname: string }) {
 }
 
 export function GlobalSiteFooter() {
+  const visitorLanguage = useVisitorLanguage();
   return (
     <footer className="standard-site-footer">
       <div className="standard-site-footer-inner">
@@ -200,7 +204,7 @@ export function GlobalSiteFooter() {
             <div className="standard-site-footer-group" key={group.title}>
               <p className="standard-site-footer-heading">{group.title}</p>
               {group.links.map((link) => (
-                <Link href={link.href} key={link.href}>
+                <Link href={link.href === "/field-guide" ? fieldGuideForLanguage(visitorLanguage) : link.href} key={link.href}>
                   {link.label}
                 </Link>
               ))}
