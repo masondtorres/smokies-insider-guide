@@ -14,6 +14,7 @@
 .heroPhoto figcaption{position:absolute;z-index:1;bottom:1.5rem;left:1.7rem;right:1.1rem;color:white;line-height:1.25}
 .heroPhoto figcaption span{display:block;font-weight:750;font-size:1.15rem}
 .heroPhoto figcaption small{font-size:.9rem}
+.heroPhoto figcaption a{color:#fff;text-decoration-thickness:1px;text-underline-offset:.18em}
 .heroActions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.45rem}
 .primary,.secondary{display:inline-flex;min-height:48px;align-items:center;justify-content:center;text-align:center;border-radius:999px;padding:.55rem 1.05rem;font-size:1rem;font-weight:750;text-decoration:none}
 .primary{background:var(--sun);color:var(--night);border:1px solid var(--sun)}
@@ -47,7 +48,7 @@
 .towns a,.toolGrid a{display:block;min-width:0;background:#fff;border:1px solid var(--edge);border-radius:1rem;padding:1rem 1.15rem;color:var(--ink);text-decoration:none}
 .towns a:focus-visible,.toolGrid a:focus-visible,.home a:focus-visible{outline:3px solid #a74a1e;outline-offset:3px}
 .towns h3,.toolGrid h3{margin-top:.4rem}
-.towns p,.toolGrid p{color:var(--slate);margin:.38rem 0 0}
+.towns p,.toolGrid p{color:var(--slate);margin:.38rem 0 0;font-weight:400}
 .lastSection{padding-bottom:clamp(2.25rem,6vw,4.5rem)}
 .plan{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;border-radius:1.4rem;padding:clamp(1.35rem,4vw,2.75rem);background:var(--night);color:#eaf3f3}
 .plan h2,.plan .eyebrow{color:#fff}

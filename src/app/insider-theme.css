@@ -9,3 +9,6 @@ body{background:#f6fbfa}
 .standard-site-header-inner{width:min(74rem,calc(100% - 2rem))}
 .standard-site-action-primary{background:#ffae5a}
 .standard-site-tagline{display:none}
+@media (max-width:760px){
+  .standard-site-footer-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem .85rem}
+}

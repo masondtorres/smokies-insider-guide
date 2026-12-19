@@ -58,8 +58,8 @@ export default function InsiderHome() {
             </div>
           </div>
           <figure className={styles.heroPhoto}>
-            <Image src={photos + "cades-cove-autumn.webp"} alt="Split-rail fence and autumn ridges in Cades Cove" fill sizes="(max-width: 760px) 100vw, 54vw" preload />
-            <figcaption><span>Cades Cove</span><small>Great Smoky Mountains National Park</small></figcaption>
+            <Image src={photos + "kuwohi-east-view.webp"} alt="Layers of blue ridges looking east from Kuwohi" fill sizes="(max-width: 760px) 100vw, 54vw" preload />
+            <figcaption><span>From the top of Kuwohi</span><small><Link href="/photo-credits">Photo: Acroterion · CC BY-SA 4.0</Link></small></figcaption>
           </figure>
         </div>
         <nav className={styles.quick} aria-label="Explore by interest">
