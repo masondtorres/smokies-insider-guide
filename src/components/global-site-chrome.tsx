@@ -110,11 +110,22 @@ function HeaderForPath({ pathname }: { pathname: string }) {
             <span className="standard-site-tagline">Find your next stop in the Smokies</span>
           </Link>
 
+          <nav className="standard-site-nav-shell" aria-label="Primary navigation">
+            <div className="standard-site-nav">
+              {primaryNav.filter((link) => link.href !== "/my-plan").map((link) => (
+                <Link
+                  aria-current={isCurrent(pathname, link.href) ? "page" : undefined}
+                  href={link.href}
+                  key={link.href}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          </nav>
+
           <div className="standard-site-header-actions">
-            <Link className="standard-site-action standard-site-action-secondary" href="/today">
-              Today
-            </Link>
-            <Link className="standard-site-action standard-site-action-primary" href="/my-plan">
+            <Link className="standard-site-action standard-site-action-primary" href="/my-plan" aria-current={isCurrent(pathname, "/my-plan") ? "page" : undefined}>
               My Plan
             </Link>
             <button
@@ -130,20 +141,6 @@ function HeaderForPath({ pathname }: { pathname: string }) {
           </div>
         </div>
       </div>
-
-      <nav className="standard-site-nav-shell" aria-label="Primary navigation">
-        <div className="standard-site-nav">
-          {primaryNav.map((link) => (
-            <Link
-              aria-current={isCurrent(pathname, link.href) ? "page" : undefined}
-              href={link.href}
-              key={link.href}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </div>
-      </nav>
 
       {open ? (
         <button

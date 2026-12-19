@@ -26,7 +26,7 @@
   --panel-space: clamp(1rem, 2.7vw, 2rem);
   --hero-radius: clamp(1.15rem, 2.4vw, 1.8rem);
 }
-html { scroll-padding-top: 8rem; }
+html { scroll-padding-top: 5rem; }
 body { background: #f6fbfa; }
 .standard-site-content { min-width: 0; overflow-wrap: anywhere; }
 :where(.standard-site-content) :is(h1,h2,h3,h4) { font-family: var(--font-ui), system-ui, sans-serif; font-weight: 750; }
@@ -49,6 +49,9 @@ body { background: #f6fbfa; }
 .standard-site-header { background: #12273a; border-color: #ffffff24; backdrop-filter: none; }
 .standard-site-header-inner, .standard-site-nav, .standard-site-footer-inner, .standard-site-footer-bottom { width: var(--shell); }
 .standard-site-tagline { display: none; }
+.standard-site-nav-shell { border: 0; }
+.standard-site-nav { width: auto; justify-content: center; }
+.standard-site-header .site-identity { white-space: nowrap; }
 .standard-site-action-primary { background: var(--gold-soft); }
 .mobile-drawer-backdrop { background: #12273a82; }
 .mobile-drawer.is-open { background: var(--pine-deep); }
