@@ -14,7 +14,7 @@
 .heroPhoto figcaption{position:absolute;z-index:1;bottom:1.5rem;left:1.7rem;right:1.1rem;color:white;line-height:1.25}
 .heroPhoto figcaption span{display:block;font-weight:750;font-size:1.15rem}
 .heroPhoto figcaption small{font-size:.9rem}
-.heroPhoto figcaption a{color:#fff;text-decoration-thickness:1px;text-underline-offset:.18em}
+.hero .heroPhoto figcaption a{color:#fff!important;text-decoration-thickness:1px;text-underline-offset:.18em}
 .heroActions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.45rem}
 .primary,.secondary{display:inline-flex;min-height:48px;align-items:center;justify-content:center;text-align:center;border-radius:999px;padding:.55rem 1.05rem;font-size:1rem;font-weight:750;text-decoration:none}
 .primary{background:var(--sun);color:var(--night);border:1px solid var(--sun)}
