@@ -1,0 +1,11 @@
+/* Mist, navy and warm sunlight: shared chrome and existing guide surfaces. */
+:root{
+  --pine:#18594f;--pine-deep:#12273a;--pine-mid:#2b675e;--cabin:#625248;
+  --cream:#eaf4f8;--paper:#fbfdfc;--stone:#e1eded;--gold:#b7552a;--gold-soft:#ffae5a;
+  --ink:#152b3b;--body:#354e60;--muted:#536b79;--line:#cfdfdf;
+}
+body{background:#f6fbfa}
+.standard-site-header{background:rgba(18,39,58,.98)}
+.standard-site-header-inner{width:min(74rem,calc(100% - 2rem))}
+.standard-site-action-primary{background:#ffae5a}
+.standard-site-tagline{display:none}
