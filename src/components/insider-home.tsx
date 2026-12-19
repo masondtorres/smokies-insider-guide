@@ -4,6 +4,8 @@ import { getNewsletterConfig } from "@/lib/newsletter";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./insider-home.module.css";
+import { visitorHomes } from "@/data/visitor-home";
+import { visitorLanguages, type TranslatedLanguage, type VisitorLanguage } from "@/lib/visitor-language";
 
 const photos = "/images/photos/";
 const quickLinks = [
@@ -40,50 +42,52 @@ function Icon({ name }: { name: string }) {
   return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">{shapes[name]}</svg>;
 }
 
-export default function InsiderHome() {
+export default function InsiderHome({ locale = "en" }: { locale?: VisitorLanguage }) {
+  const t = locale === "en" ? null : visitorHomes[locale as TranslatedLanguage];
+  const lang = visitorLanguages.find(({ id }) => id === locale)?.tag ?? "en";
   return (
-    <main className={styles.home}>
+    <main className={styles.home} lang={lang}>
       <section className={styles.heroWrap} aria-labelledby="home-heading">
         <div className={styles.hero}>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>Smokies Insider Guide</p>
-            <h1 id="home-heading">Take the good detour.</h1>
-            <p>A river walk instead of another lap of the Parkway. An indoor stop when it pours. Start with one good outing, then check the maps, parking and deals that make it work.</p>
+            <p className={styles.eyebrow}>{t?.hero[0] ?? "Smokies Insider Guide"}</p>
+            <h1 id="home-heading">{t?.hero[1] ?? "Take the good detour."}</h1>
+            <p>{t?.hero[2] ?? "A river walk instead of another lap of the Parkway. An indoor stop when it pours. Start with one good outing, then check the maps, parking and deals that make it work."}</p>
             <div className={styles.heroActions}>
-              <a className={styles.primary} href="#local-picks">Pick my next stop</a>
-              <Link className={styles.secondary} href="/field-guide">Open the field guide</Link>
-            </div>
+              <a className={styles.primary} href="#local-picks">{t?.action ?? "Pick my next stop"}</a>
+              <Link className={styles.secondary} href="/field-guide">{t?.fieldGuide ?? "Open the field guide"}</Link>
+            </div>{t && <p className={styles.languageNote}>{t.english}</p>}
           </div>
           <figure className={styles.heroPhoto}>
-            <Image src={photos + "oconaluftee-sunrise.webp"} alt="Golden sunrise over layered Smoky Mountain ridges at Oconaluftee Valley Overlook" fill sizes="(max-width: 760px) 100vw, 54vw" preload />
-            <figcaption><span>Sunrise at Oconaluftee Valley Overlook</span><small><Link href="/photo-credits">Photo: Thom McManus / National Park Service</Link></small></figcaption>
+            <Image src={photos + "oconaluftee-sunrise.webp"} alt={t?.photoAlt ?? "Golden sunrise over layered Smoky Mountain ridges at Oconaluftee Valley Overlook"} fill sizes="(max-width: 760px) 100vw, 54vw" preload />
+            <figcaption><span>{t?.photoCaption ?? "Sunrise at Oconaluftee Valley Overlook"}</span><small><Link href="/photo-credits">{t?.photoCredit ?? "Photo"}: Thom McManus / National Park Service</Link></small></figcaption>
           </figure>
         </div>
       </section>
 
-      <LocalCall />
+      <LocalCall locale={locale} />
 
       <div className={styles.wrap}>
-        <nav className={styles.quick} aria-label="Explore by interest">
-          {quickLinks.map(({label, type, href}) => <Link key={href} href={href}><Icon name={type}/><span>{label}</span></Link>)}
+        <nav className={styles.quick} aria-label={t?.quickLabel ?? "Explore by interest"}>
+          {quickLinks.map(({label, type, href}, index) => <Link key={href} href={href}><Icon name={type}/><span>{t?.quick[index] ?? label}</span></Link>)}
         </nav>
       </div>
 
       <section className={styles.wrap + " " + styles.toolsSection} aria-labelledby="tools-heading">
-        <header className={styles.sectionHeader}><div><p className={styles.eyebrow}>Pack the useful stuff</p><h2 id="tools-heading">Save yourself a wasted drive.</h2><p>Three things worth checking before you pull out.</p></div></header>
+        <header className={styles.sectionHeader}><div><p className={styles.eyebrow}>{t?.useful[0] ?? "Pack the useful stuff"}</p><h2 id="tools-heading">{t?.useful[1] ?? "Save yourself a wasted drive."}</h2><p>{t?.useful[2] ?? "Three things worth checking before you pull out."}</p></div></header>
         <div className={styles.toolGrid + " " + styles.editorialGrid}>
-          {tools.map(({label,body,href,photo,note,tag}) => <Link key={href} href={href}>
+          {tools.map(({label,body,href,photo,note,tag}, index) => <Link key={href} href={href}>
             <div className={styles.cardPhoto}><Image src={photos+photo} alt="" sizes="(max-width: 600px) 90vw, (max-width: 860px) 48vw, 32vw" fill /><small>{note}</small></div>
-            <div className={styles.editorialCopy}><p className={styles.eyebrow}>{tag}</p><h3>{label}</h3><p>{body}</p><span aria-hidden="true">→</span></div>
+            <div className={styles.editorialCopy}><p className={styles.eyebrow}>{t?.cards[index]?.[0] ?? tag}</p><h3>{t?.cards[index]?.[1] ?? label}</h3><p>{t?.cards[index]?.[2] ?? body}</p><span aria-hidden="true">→</span></div>
           </Link>)}
         </div>
       </section>
 
       <section className={styles.townSection} aria-labelledby="town-heading">
         <div className={styles.wrap}>
-          <header className={styles.sectionHeader}><div><p className={styles.eyebrow}>Explore by town</p><h2 id="town-heading">Four towns. Four different days.</h2><p>Pick the town that fits your mood, not the one with the most pins on a map.</p></div></header>
+          <header className={styles.sectionHeader}><div><p className={styles.eyebrow}>{t?.towns[0] ?? "Explore by town"}</p><h2 id="town-heading">{t?.towns[1] ?? "Four towns. Four different days."}</h2><p>{t?.towns[2] ?? "Pick the town that fits your mood, not the one with the most pins on a map."}</p></div></header>
           <div className={styles.towns}>
-            {towns.map(({name,line,href}) => <Link key={href} href={href}><Icon name="mountain"/><h3>{name}</h3><p>{line}</p></Link>)}
+            {towns.map(({name,line,href}, index) => <Link key={href} href={href}><Icon name="mountain"/><h3>{name}</h3><p>{t?.townLines[index] ?? line}</p></Link>)}
           </div>
         </div>
       </section>
@@ -91,21 +95,21 @@ export default function InsiderHome() {
       <section className={styles.wrap + " " + styles.signupSection} aria-labelledby="trip-notes-heading">
         <div className={styles.signup}>
           <div>
-            <p className={styles.eyebrow}>Smokies trip notes</p>
-            <h2 id="trip-notes-heading">Don’t spend your first hour looking for parking.</h2>
-            <p>Get a first parking choice and a backup for Gatlinburg, Pigeon Forge and the national park.</p>
+            <p className={styles.eyebrow}>{t?.parking[0] ?? "Smokies trip notes"}</p>
+            <h2 id="trip-notes-heading">{t?.parking[1] ?? "Don’t spend your first hour looking for parking."}</h2>
+            <p>{t?.parking[2] ?? "Get a first parking choice and a backup for Gatlinburg, Pigeon Forge and the national park."}</p>
           </div>
           <div>
-            {getNewsletterConfig() ? <NewsletterForm /> : null}
-            <Link className={styles.inlineLink} href="/parking-timing-cheat-sheet">Open the free parking guide <span aria-hidden="true">&nbsp;→</span></Link>
+            {getNewsletterConfig() ? <NewsletterForm copy={t?.signup} /> : null}
+            <Link className={styles.inlineLink} href="/parking-timing-cheat-sheet">{t?.parkingLink ?? "Open the free parking guide"} <span aria-hidden="true">&nbsp;→</span></Link>
           </div>
         </div>
       </section>
 
       <section className={styles.wrap + " " + styles.lastSection} aria-labelledby="plan-heading">
         <div className={styles.plan}>
-          <div><p className={styles.eyebrow}>Make it your trip</p><h2 id="plan-heading">Put a good Smokies day together.</h2><p>Tell us where you’re staying, who’s coming, and how much time you have. Save the stops that work for you.</p></div>
-          <Link className={styles.primary} href="/start-planning">Start planning</Link>
+          <div><p className={styles.eyebrow}>{t?.planner[0] ?? "Make it your trip"}</p><h2 id="plan-heading">{t?.planner[1] ?? "Put a good Smokies day together."}</h2><p>{t?.planner[2] ?? "Tell us where you’re staying, who’s coming, and how much time you have. Save the stops that work for you."}</p></div>
+          <Link className={styles.primary} href="/start-planning">{t?.plannerLink ?? "Start planning"}</Link>
         </div>
       </section>
     </main>

@@ -91,3 +91,5 @@
 .signupSection{padding-bottom:clamp(1.5rem,3.2vw,3.25rem)}
 @media(prefers-reduced-motion:reduce){.cardPhoto img{transition:none}.editorialGrid a:hover .cardPhoto img{transform:none}}
 @media(min-width:761px) and (max-width:1000px){.quick{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.heroCopy>p.languageNote{font-size:.84rem;margin-top:.7rem}

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { places } from "@/data/places";
+import { homeAlternates } from "@/lib/visitor-language";
 import { indexableRoutes, siteUrl } from "@/lib/site-routes";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -12,5 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: place.lastVerified,
   }));
 
-  return [...staticRoutes, ...placeRoutes];
+  const homeRoutes = Object.values(homeAlternates).filter((path) => path !== "/").map((path) => ({
+    url: `${siteUrl}${path}`,
+  }));
+  return [...staticRoutes, ...homeRoutes, ...placeRoutes];
 }

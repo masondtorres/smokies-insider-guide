@@ -132,7 +132,7 @@ export function getLocalSelection(search: string): { town: LocalTown; weather: L
 }
 
 export const localCallId = (town: LocalTown, weather: LocalWeather) => `local-call-${town}-${weather}`;
-export const localCallHref = (town: LocalTown, weather: LocalWeather) => `/?town=${town}&weather=${weather}#local-picks`;
+export const localCallHref = (town: LocalTown, weather: LocalWeather, homePath = "/") => `${homePath}?town=${town}&weather=${weather}#local-picks`;
 export const localCallCards: GuideCard[] = localTowns.flatMap(({ id, name }) =>
   (["outside", "rain"] as const).map((weather) => {
     const call = localCalls[id][weather];

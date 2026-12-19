@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { SiteIdentity } from "@/components/site-mark";
+import { VisitorLanguageSwitcher, useVisitorHome } from "./visitor-language-switcher";
 
 const primaryNav = [
   { label: "Eat", href: "/eat" },
@@ -75,6 +76,7 @@ export function GlobalSiteHeader() {
 
 function HeaderForPath({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
+  const visitorHome = useVisitorHome();
   const drawerId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -107,7 +109,7 @@ function HeaderForPath({ pathname }: { pathname: string }) {
       </a>
       <div className="standard-site-header-visual">
         <div className="standard-site-header-inner">
-          <Link className="standard-site-brand" href="/" aria-label="Smokies Insider home">
+          <Link className="standard-site-brand" href={visitorHome} aria-label="Smokies Insider home">
             <SiteIdentity />
             <span className="standard-site-tagline">Find your next stop in the Smokies</span>
           </Link>
@@ -143,6 +145,8 @@ function HeaderForPath({ pathname }: { pathname: string }) {
           </div>
         </div>
       </div>
+
+      <VisitorLanguageSwitcher pathname={pathname} />
 
       {open ? (
         <button
