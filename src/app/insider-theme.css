@@ -34,8 +34,8 @@ body { background: #f6fbfa; }
 :where(.standard-site-content) h2 { font-size: clamp(1.55rem, 3vw, 2.3rem); line-height: 1.13; }
 :where(.standard-site-content) h3 { line-height: 1.17; }
 .standard-site-content :is(h2,h3) + :is(p,ul,ol) { margin-top: .55rem; }
-.standard-site-content :is(ul,ol):not(.seo-chip-list) { padding-inline-start: 1.3em; }
-.standard-site-content ul:not(.seo-chip-list) { list-style: disc; }
+.standard-site-content :is(ul,ol):not(.seo-chip-list,[role="list"]) { padding-inline-start: 1.3em; }
+.standard-site-content ul:not(.seo-chip-list,[role="list"]) { list-style: disc; }
 .standard-site-content ol { list-style: decimal; }
 .standard-site-content :is(input[type="checkbox"], input[type="radio"]) {
   width: 1.125rem;
@@ -229,6 +229,7 @@ body { background: #f6fbfa; }
 .planner-form-actions button:first-child:not([disabled]) { background: var(--gold-soft); color: var(--pine-deep); border-color: var(--gold-soft); }
 :is(.today-page,.rain-page) { background: transparent; color: var(--body); }
 .today-board { gap: 1rem; padding: 0; }
+.today-flag { align-self: start; }
 .today-weather { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
 .today-checks article { border-color: var(--line); }
 .today-checked { margin-top: .65rem !important; }
@@ -299,3 +300,6 @@ body { background: #f6fbfa; }
 .foundation-prompt-grid span { display: block; }
 .foundation-button, .foundation-planner-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: .8rem; font-weight: 750; color: var(--pine); }
 .foundation-button-primary { padding-inline: 1rem; border-radius: 99rem; background: var(--gold-soft); color: var(--pine-deep); }
+
+.standard-site-content .planner-hero { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 860px) { .standard-site-header-visual { position: relative; z-index: 999; } }
