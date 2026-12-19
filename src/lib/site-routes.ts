@@ -31,7 +31,6 @@ export const indexableRoutes = [
   "/gatlinburg-vs-pigeon-forge",
   "/gatlinburg-without-walking-too-much",
   "/go",
-  "/go/parking",
   "/hiking",
   "/how-many-days",
   "/parking-tag",

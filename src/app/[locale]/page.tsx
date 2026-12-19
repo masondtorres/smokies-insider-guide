@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import InsiderHome from "@/components/insider-home";
 import { visitorHomes } from "@/data/visitor-home";
-import { homeAlternates, homeForLanguage, isVisitorLanguage, visitorLanguages } from "@/lib/visitor-language";
+import { isVisitorLanguage, visitorLanguages } from "@/lib/visitor-language";
+import { JsonLd } from "@/components/guide";
+import { visitorMetadata, visitorPageSchema } from "@/lib/visitor-seo";
 
 type LocalePage = { params: Promise<{ locale: string }> };
 export const dynamicParams = false;
@@ -19,11 +21,10 @@ async function localeFor(params: LocalePage["params"]) {
 
 export async function generateMetadata({ params }: LocalePage): Promise<Metadata> {
   const locale = await localeFor(params);
-  const { title, description } = visitorHomes[locale];
-  const canonical = homeForLanguage(locale);
-  return { title, description, alternates: { canonical, languages: homeAlternates } };
+  return visitorMetadata({ locale, page: "home", ...visitorHomes[locale] });
 }
 
 export default async function LocalizedHome({ params }: LocalePage) {
-  return <InsiderHome locale={await localeFor(params)} />;
+  const locale = await localeFor(params);
+  return <><JsonLd data={visitorPageSchema({ locale, page: "home", ...visitorHomes[locale] })} /><InsiderHome locale={locale} /></>;
 }

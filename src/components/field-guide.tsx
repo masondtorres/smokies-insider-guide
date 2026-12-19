@@ -3,7 +3,8 @@ import Image from "next/image";
 import { PrintButton } from "@/components/print-button";
 import { nationalParkLinks, trailheads } from "@/data/field-guide";
 import { fieldGuideCopy } from "@/data/localized-field-guide";
-import { localCallHref } from "@/data/local-calls";
+import { localCallHref, localCalls, type LocalTown, type LocalWeather } from "@/data/local-calls";
+import { visitorOutings } from "@/data/visitor-outings";
 import { homeForLanguage, visitorLanguages, type VisitorLanguage } from "@/lib/visitor-language";
 import styles from "@/app/field-guide/field-guide.module.css";
 
@@ -18,6 +19,7 @@ function OfficialLinks({ links, labels }: { links: ReadonlyArray<{label: string;
 export function FieldGuide({ locale = "en" }: { locale?: VisitorLanguage }) {
   const t = fieldGuideCopy[locale];
   const home = homeForLanguage(locale);
+  const stopName = (town: LocalTown, weather: LocalWeather) => locale === "en" ? localCalls[town][weather].do.title : visitorOutings[locale][town][weather][4];
   return <main className={styles.page} lang={visitorLanguages.find(({ id }) => id === locale)?.tag ?? "en"}>
     <header className={styles.hero}>
       <div className={styles.heroCopy}>
@@ -38,6 +40,17 @@ export function FieldGuide({ locale = "en" }: { locale?: VisitorLanguage }) {
     <nav className={styles.handy} aria-label={t.quickLabel}>
       {handyPaths.map((href, index) => <Link key={href} href={href}><strong>{t.quick[index][0]} <span aria-hidden="true"> →</span></strong><span>{t.quick[index][1]}</span></Link>)}
     </nav>
+    <section className={styles.compare} aria-labelledby="compare-title">
+      <h2 id="compare-title">{t.comparison[0]}</h2>
+      <p>{t.comparison[1]}</p>
+      <ul className={styles.compareList} role="list">
+        {trailheads.map(({ id, name }) => <li key={id}>
+          <h3><a href={`#${id}`}>{name}</a></h3>
+          <Link href={localCallHref(id, "outside", home)}><span>{t.outside}</span>{stopName(id, "outside")}</Link>
+          <Link href={localCallHref(id, "rain", home)}><span>{t.rain}</span>{stopName(id, "rain")}</Link>
+        </li>)}
+      </ul>
+    </section>
     <section aria-labelledby="towns-title">
       <div className={styles.sectionTitle}><div><p className={styles.eyebrow}>{t.townsHead[0]}</p><h2 id="towns-title">{t.townsHead[1]}</h2></div><PrintButton label={t.print} /></div>
       <div className={styles.towns}>

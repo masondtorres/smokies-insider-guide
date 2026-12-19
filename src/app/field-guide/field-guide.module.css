@@ -38,3 +38,13 @@
 @media print{.hero,.town,.park{background:#fff;color:#000;border:0;padding:0}.page :is(h1,h2,h3,p,a),.page .eyebrow,.page .park a{color:#000!important}.hero{display:block;min-height:0}.heroCopy{padding:0}.photo,.jumps,.handy,.sectionTitle button{display:none}.town,.park{break-inside:avoid}.towns{gap:.75rem}.page{width:auto;padding:0}.sectionTitle{margin-top:1rem}}
 .page .languageNote{font-size:.9rem;color:var(--body);margin:.75rem 0 0}
 .page .start{margin:.65rem 0 0;color:var(--body);font-size:.96rem}
+.compare{margin:0 0 clamp(1.7rem,5vw,3rem);background:var(--mist,#edf5f1);border:1px solid var(--line);border-radius:1.1rem;padding:clamp(.9rem,3.2vw,1.8rem)}
+.compare h2+p{max-width:65ch;margin:.45rem 0 .85rem;color:var(--body)}
+.page .compareList{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.compareList li{display:grid;grid-template-columns:minmax(0,.65fr) repeat(2,minmax(0,1fr));align-items:stretch;gap:.4rem;padding:.5rem;border:1px solid var(--line);border-radius:.65rem;background:#fff;min-width:0}
+.compareList h3{font-size:1.05rem;align-self:center}
+.compareList a{display:flex;flex-direction:column;justify-content:center;gap:.13rem;min-height:44px;padding:.25rem .45rem;color:var(--pine);line-height:1.2;font-weight:760;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
+.compareList a span{font-size:.78rem;color:var(--body);font-weight:650;text-decoration:none}
+.compareList a:focus-visible{outline:3px solid #a74a1e;outline-offset:1px;border-radius:.25rem}
+@media(max-width:580px){.compareList li{grid-template-columns:repeat(2,minmax(0,1fr));padding:.35rem}.compareList h3{grid-column:1/-1}.compareList h3 a{min-height:34px}}
+@media print{.compare{break-inside:avoid;background:#fff;border:1px solid #777}}

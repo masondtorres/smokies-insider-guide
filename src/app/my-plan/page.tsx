@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "My Plan",
   description: "Organize browser-saved Smokies planning cards by day, choose one anchor, add notes and catch common trip-shape problems.",
   alternates: { canonical: "/my-plan" },
-  robots: { index: false, follow: true },
+  robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
 };
 
 export default function MyPlanPage() {
