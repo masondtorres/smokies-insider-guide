@@ -1,5 +1,7 @@
 /* Shared visitor-facing theme. Page families use the same readable hierarchy and widths. */
 :root {
+  --font-display: "Fraunces Variable";
+  --font-ui: "Source Sans 3 Variable";
   --pine: #15594f;
   --pine-deep: #12273a;
   --pine-mid: #2b675e;

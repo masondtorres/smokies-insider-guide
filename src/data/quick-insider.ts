@@ -49,7 +49,7 @@ export const picks:Record<string,Pick> = {
     "label": "Gatlinburg • Breakfast",
     "name": "Pancake Pantry",
     "why": "Already downtown and in the mood for pancakes? Open the menu first and see if it fits your group.",
-    "url": "https://www.thepancakepantry.com/",
+    "url": "https://pancakepantry.com/menus/",
     "cta": "See menu & hours",
     "address": "Pancake Pantry Tennessee"
   },

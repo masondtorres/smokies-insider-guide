@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { cards, categoryInfo } from "@/data/cards";
+import { localCallCards } from "@/data/local-calls";
 import { getPlanWarnings } from "@/lib/plan";
 import {
   assignPlanDay,
@@ -14,12 +15,14 @@ import {
 import { SaveButton } from "@/components/save-button";
 import styles from "@/components/my-plan.module.css";
 
+const allPlanCards = [...cards, ...localCallCards];
+
 export function MyPlan() {
   const plan = usePlan();
   const cardItems = plan.items
     .flatMap((saved) => {
       if (saved.kind === "parking") return [];
-      const card = cards.find((candidate) => candidate.id === saved.id);
+      const card = allPlanCards.find((candidate) => candidate.id === saved.id);
       return card ? [{ saved, card }] : [];
     })
     .sort((a, b) => {
@@ -29,7 +32,7 @@ export function MyPlan() {
     });
 
   const parkingItems = plan.items.filter((item) => item.kind === "parking");
-  const warnings = getPlanWarnings(plan, cards);
+  const warnings = getPlanWarnings(plan, allPlanCards);
   const totalCount = cardItems.length + parkingItems.length;
 
   const byArea = cardItems.reduce<Record<string, typeof cardItems>>((acc, entry) => {
@@ -336,7 +339,7 @@ export function MyPlan() {
 
                     <div className={styles.actions}>
                       <Link href={card.href ?? `/${card.category}`}>
-                        {card.href ? "Open guide" : `Open ${categoryInfo[card.category].title}`}
+                        {card.id.startsWith("local-call-") ? "Reopen this outing" : card.href ? "Open guide" : `Open ${categoryInfo[card.category].title}`}
                       </Link>
                       <SaveButton id={card.id} removeOnly />
                     </div>

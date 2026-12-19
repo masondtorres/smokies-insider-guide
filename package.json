@@ -7,9 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --test src/lib/contact.test.ts src/lib/rainy-day.test.ts src/lib/conditions.test.ts src/lib/newsletter.test.ts"
+    "test": "tsx --test src/lib/contact.test.ts src/lib/rainy-day.test.ts src/lib/conditions.test.ts src/lib/newsletter.test.ts src/lib/local-calls.test.ts"
   },
   "dependencies": {
+    "@fontsource-variable/fraunces": "5.3.2",
+    "@fontsource-variable/source-sans-3": "5.3.2",
     "@vercel/analytics": "^2.0.1",
     "next": "16.2.7",
     "react": "19.2.4",
