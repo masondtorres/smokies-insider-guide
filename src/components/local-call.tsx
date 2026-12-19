@@ -1,7 +1,7 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
-import { getLocalSelection, localCallId, localCalls, localTowns, type LocalTown, type LocalWeather } from "@/data/local-calls";
+import { useState, useSyncExternalStore } from "react";
+import { getLocalSelection, localCallHref, localCallId, localCalls, localTowns, type LocalTown, type LocalWeather } from "@/data/local-calls";
 import { SaveButton } from "./save-button";
 import styles from "./local-call.module.css";
 
@@ -15,6 +15,45 @@ function subscribe(notify: () => void) {
     window.removeEventListener(eventName, notify);
     window.removeEventListener("popstate", notify);
   };
+}
+
+function ShareLocalCall({ town, weather }: { town: LocalTown; weather: LocalWeather }) {
+  const [copied, setCopied] = useState(false);
+  const [manualLink, setManualLink] = useState("");
+
+  async function share() {
+    const url = new URL(localCallHref(town, weather), window.location.origin).href;
+    setCopied(false);
+    setManualLink("");
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: localCalls[town][weather].title, url });
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+    } catch {
+      setManualLink(url);
+    }
+  }
+
+  return (
+    <>
+      <button className={styles.share} type="button" onClick={share}>Share this outing</button>
+      <span className={styles.srOnly} role="status">{copied ? "Outing link copied." : ""}</span>
+      {copied && <span className={styles.shareFeedback} aria-hidden="true">Link copied.</span>}
+      {manualLink && (
+        <label className={styles.manualLink}>
+          Copy this outing link
+          <input readOnly value={manualLink} onFocus={(event) => event.currentTarget.select()} />
+        </label>
+      )}
+    </>
+  );
 }
 
 export function LocalCall() {
@@ -67,7 +106,11 @@ export function LocalCall() {
             ))}
           </ol>
           <aside className={styles.watch}><strong>Save yourself the headache</strong><p>{call.watch}</p></aside>
-          <div className={styles.actions}><SaveButton id={localCallId(town, weather)} /><small>Check hours, prices and conditions before you head out.</small></div>
+          <div className={styles.actions}>
+            <SaveButton id={localCallId(town, weather)} />
+            <ShareLocalCall key={localCallId(town, weather)} town={town} weather={weather} />
+          </div>
+          <p className={styles.actionNote}>Check hours, prices and conditions before you head out.</p>
         </div>
       </div>
     </section>
