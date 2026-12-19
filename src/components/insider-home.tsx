@@ -58,8 +58,8 @@ export default function InsiderHome() {
             </div>
           </div>
           <figure className={styles.heroPhoto}>
-            <Image src={photos + "kuwohi-east-view.webp"} alt="Layers of blue ridges looking east from Kuwohi" fill sizes="(max-width: 760px) 100vw, 54vw" preload />
-            <figcaption><span>From the top of Kuwohi</span><small><Link href="/photo-credits">Photo: Acroterion · CC BY-SA 4.0</Link></small></figcaption>
+            <Image src={photos + "oconaluftee-sunrise.webp"} alt="Golden sunrise over layered Smoky Mountain ridges at Oconaluftee Valley Overlook" fill sizes="(max-width: 760px) 100vw, 54vw" preload />
+            <figcaption><span>Sunrise at Oconaluftee Valley Overlook</span><small><Link href="/photo-credits">Photo: Thom McManus / National Park Service</Link></small></figcaption>
           </figure>
         </div>
         <nav className={styles.quick} aria-label="Explore by interest">
