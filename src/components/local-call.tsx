@@ -57,11 +57,11 @@ export function LocalCall() {
             <h3>{call.title}</h3>
             <p className={styles.takeaway}>{call.takeaway}</p>
           </div>
-          <ol className={styles.stops}>
+          <ol role="list" className={styles.stops}>
             {([["Park here", call.park], ["Do this", call.do], ["Get a bite", call.eat]] as const).map(([label, stop]) => (
               <li key={label}>
                 <span className={styles.stopLabel}>{label}</span>
-                <a href={stop.href} target="_blank" rel="noopener noreferrer">{stop.title}<span className={styles.arrow} aria-hidden="true"> ↗</span><span className={styles.srOnly}> (opens in a new tab)</span></a>
+                <a href={stop.href} target="_blank" rel="noopener noreferrer">{stop.title}<svg className={styles.arrow} aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg><span className={styles.srOnly}> (opens in a new tab)</span></a>
                 <p>{stop.note}</p>
               </li>
             ))}

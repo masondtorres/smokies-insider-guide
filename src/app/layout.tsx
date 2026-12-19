@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
-import { Fraunces, Source_Sans_3 } from "next/font/google";
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/source-sans-3";
 import { GlobalSiteFooter, GlobalSiteHeader } from "@/components/global-site-chrome";
 import { MobileBottomNav } from "@/components/mobile-bottom-nav";
 import "./globals.css";
@@ -10,18 +11,6 @@ import "./places.css";
 import "./insider-theme.css";
 
 const GA_MEASUREMENT_ID = "G-MPRKPD95C1";
-
-const display = Fraunces({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-});
-
-const ui = Source_Sans_3({
-  variable: "--font-ui",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.smokyinsider.com"),
@@ -88,7 +77,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${display.variable} ${ui.variable} antialiased`}
+      className="antialiased"
     >
       <body>
         <GlobalSiteHeader />

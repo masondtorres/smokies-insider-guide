@@ -49,9 +49,10 @@ button, input, select, textarea { font: inherit; }
 }
 
 .skip-link {
-  position: absolute;
+  position: fixed;
   left: 12px;
-  top: -48px;
+  top: 12px;
+  transform: translateY(calc(-100% - 16px));
   z-index: 2000;
   padding: 10px 14px;
   background: var(--gold);
@@ -59,7 +60,7 @@ button, input, select, textarea { font: inherit; }
   font-weight: 700;
   text-decoration: none;
 }
-.skip-link:focus { top: 12px; }
+.skip-link:focus { transform: none; }
 
 .standard-site-header {
   position: sticky;
