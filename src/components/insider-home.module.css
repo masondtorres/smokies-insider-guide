@@ -14,14 +14,14 @@
 .heroPhoto figcaption{position:absolute;z-index:1;bottom:1.5rem;left:1.7rem;right:1.1rem;color:white;line-height:1.25}
 .heroPhoto figcaption span{display:block;font-weight:750;font-size:1.15rem}
 .heroPhoto figcaption small{font-size:.9rem}
-.heroPhoto figcaption a{color:#fff;text-decoration-thickness:1px;text-underline-offset:.18em}
+.hero .heroPhoto figcaption a{color:#fff!important;text-decoration-thickness:1px;text-underline-offset:.18em}
 .heroActions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.45rem}
 .primary,.secondary{display:inline-flex;min-height:48px;align-items:center;justify-content:center;text-align:center;border-radius:999px;padding:.55rem 1.05rem;font-size:1rem;font-weight:750;text-decoration:none}
 .primary{background:var(--sun);color:var(--night);border:1px solid var(--sun)}
 .primary:hover{background:#ffc080}
 .secondary{background:transparent;color:var(--night);border:1px solid #9fb4b8}
 .secondary:hover{background:#fff}
-.quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.65rem;padding:1rem 0}
+.quick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.65rem;padding:1rem 0}
 .quick a{display:flex;align-items:center;justify-content:center;gap:.55rem;min-height:52px;border:1px solid var(--edge);border-radius:100px;color:var(--ink);background:#fff;text-decoration:none;font-size:.99rem;font-weight:700;text-align:center;padding:.45rem .6rem}
 .quick svg,.towns svg,.toolGrid svg{width:1.3rem;height:1.3rem;color:var(--lake);flex:none}
 .quick a:hover,.towns a:hover,.toolGrid a:hover{background:var(--mist);border-color:#94b9b3}
@@ -78,3 +78,16 @@
 .signupStatus:empty{display:none}
 @media(max-width:760px){.signup{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:450px){.signupControls button{width:100%}}
+
+.toolsSection{padding-top:clamp(1.4rem,3.25vw,2.85rem)}
+.editorialGrid a{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.cardPhoto{position:relative;isolation:isolate;min-height:8rem;aspect-ratio:2.08;background:var(--pine-deep)}
+.cardPhoto img{object-fit:cover;object-position:50% 60%;transition:transform .25s ease}
+.editorialGrid a:hover .cardPhoto img{transform:scale(1.045)}
+.cardPhoto small{position:absolute;inset:auto 0 0;text-align:right;color:#fff;background:linear-gradient(transparent,#112a2eea);font-size:.74rem;line-height:1.2;padding:1.2rem .55rem .38rem}
+.editorialCopy{padding:clamp(.8rem,2.35vw,1.3rem);position:relative;flex:1}
+.editorialCopy p.eyebrow{color:var(--lake);font-weight:800;font-size:.78rem;padding-right:1.1rem}
+.editorialCopy>span{position:absolute;right:.8rem;top:.75rem;font-size:1.25rem;color:var(--lake)}
+.signupSection{padding-bottom:clamp(1.5rem,3.2vw,3.25rem)}
+@media(prefers-reduced-motion:reduce){.cardPhoto img{transition:none}.editorialGrid a:hover .cardPhoto img{transform:none}}
+@media(min-width:761px) and (max-width:1000px){.quick{grid-template-columns:repeat(3,minmax(0,1fr))}}

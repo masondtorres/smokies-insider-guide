@@ -308,3 +308,6 @@ body { background: #f6fbfa; }
 
 .standard-site-content .planner-hero { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 860px) { .standard-site-header-visual { position: relative; z-index: 999; } }
+
+.site-identity-text .wordmark-guide{display:inline;font:inherit;font-size:.76em;color:inherit;opacity:.88}
+@media(max-width:395px){.standard-site-header .wordmark-guide{display:none}}

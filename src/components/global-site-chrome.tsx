@@ -10,6 +10,7 @@ const primaryNav = [
   { label: "Do", href: "/do" },
   { label: "See", href: "/see" },
   { label: "Today", href: "/today" },
+  { label: "Guide", href: "/field-guide" },
   { label: "Plan", href: "/start-planning" },
   { label: "Stay", href: "/stay" },
   { label: "My Plan", href: "/my-plan" },
@@ -20,6 +21,7 @@ const footerLinkGroups = [
     title: "Plan",
     links: [
       { label: "Start planning", href: "/start-planning" },
+      { label: "Field guide: maps, trolleys & deals", href: "/field-guide" },
       { label: "Today's conditions", href: "/today" },
       { label: "My Plan", href: "/my-plan" },
       { label: "Parking & traffic", href: "/parking-traffic" },

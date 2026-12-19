@@ -24,13 +24,13 @@ const photos = [
   },
   {
     place: "Gregg-Cable House, Cades Cove",
-    use: "Eat and historic-structure pages",
+    use: "Eat, homepage, Field Guide and historic-structure pages",
     credit: "National Park Service",
     rights: "U.S. government work, public domain",
   },
   {
     place: "Ramsey Cascades",
-    use: "Do category hero",
+    use: "Do category hero and homepage savings card",
     credit: "National Park Service",
     rights: "U.S. government work, public domain",
   },
@@ -48,7 +48,7 @@ const photos = [
   },
   {
     place: "View east from Kuwohi (Clingmans Dome)",
-    use: "Social preview, See, Today, Go, and park panels. Compressed and cropped for web display.",
+    use: "Social preview, homepage conditions card, See, Today, Go, and park panels. Compressed and cropped for web display.",
     credit: "Acroterion",
     rights: "CC BY-SA 4.0",
     source: "https://commons.wikimedia.org/wiki/File:View_east_from_Clingman%27s_Dome_GSMNP_NC1.jpg",
