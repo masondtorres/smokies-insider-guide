@@ -2,7 +2,7 @@
 
 import { usePlanIds, writePlanIds } from "@/lib/use-plan";
 
-export function SaveButton({ id, removeOnly = false }: { id: string; removeOnly?: boolean }) {
+export function SaveButton({ id, removeOnly = false, labels }: { id: string; removeOnly?: boolean; labels?: { save: string; saved: string } }) {
   const ids = usePlanIds();
   const saved = ids.includes(id);
 
@@ -17,7 +17,7 @@ export function SaveButton({ id, removeOnly = false }: { id: string; removeOnly?
       type="button"
       onClick={toggle}
     >
-      {saved ? (removeOnly ? "Remove" : "Saved - Remove") : "Add to My Plan"}
+      {saved ? (removeOnly ? "Remove" : labels?.saved ?? "Saved - Remove") : labels?.save ?? "Add to My Plan"}
     </button>
   );
 }

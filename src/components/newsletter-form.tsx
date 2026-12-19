@@ -9,7 +9,9 @@ const subscribe = () => () => {};
 const clientReady = () => true;
 const serverReady = () => false;
 
-export function NewsletterForm() {
+const defaultCopy = ["Email address", "Join the list", "Joining…", "By joining, you’re opting in to Smokies Insider emails.", "Privacy policy", "You’re on the list. The free parking guide is ready below.", "We couldn’t confirm your signup. You can try again or open the free guide below."] as const;
+
+export function NewsletterForm({ copy = defaultCopy }: { copy?: readonly [string, string, string, string, string, string, string] }) {
   const isReady = useSyncExternalStore(subscribe, clientReady, serverReady);
   const [state, setState] = useState<"ready" | "saving" | "saved" | "error">("ready");
 
@@ -35,22 +37,22 @@ export function NewsletterForm() {
     <div>
       {state !== "saved" && (
         <form method="post" action="/api/newsletter" onSubmit={submit} className={styles.signupForm}>
-          <label htmlFor="newsletter-email">Email address</label>
+          <label htmlFor="newsletter-email">{copy[0]}</label>
           <div className={styles.signupControls}>
             <input id="newsletter-email" name="email" type="email" placeholder="you@example.com" autoComplete="email" maxLength={254} required />
             <button className={styles.primary} type="submit" disabled={!isReady || state === "saving"}>
-              {state === "saving" ? "Joining…" : "Join the list"}
+              {state === "saving" ? copy[2] : copy[1]}
             </button>
           </div>
           <div className={styles.signupTrap} aria-hidden="true">
             <label>Leave this blank<input name="website" tabIndex={-1} autoComplete="off" /></label>
           </div>
-          <small>By joining, you’re opting in to Smokies Insider emails. <Link href="/privacy">Privacy policy</Link></small>
+          <small>{copy[3]} <Link href="/privacy">{copy[4]}</Link></small>
         </form>
       )}
       <p className={styles.signupStatus} role="status">
-        {state === "saved" ? "You’re on the list. The free parking guide is ready below." :
-          state === "error" ? "We couldn’t confirm your signup. You can try again or open the free guide below." : ""}
+        {state === "saved" ? copy[5] :
+          state === "error" ? copy[6] : ""}
       </p>
     </div>
   );
