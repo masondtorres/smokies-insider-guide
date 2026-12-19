@@ -1,12 +1,11 @@
-import type { Metadata } from "next";
 import { FieldGuide } from "@/components/field-guide";
+import { JsonLd } from "@/components/guide";
 import { fieldGuideCopy } from "@/data/localized-field-guide";
-import { fieldGuideAlternates } from "@/lib/visitor-language";
+import { visitorMetadata, visitorPageSchema } from "@/lib/visitor-seo";
 
-export const metadata: Metadata = {
-  title: fieldGuideCopy.en.title,
-  description: fieldGuideCopy.en.description,
-  alternates: { canonical: "/field-guide", languages: fieldGuideAlternates },
-};
+const copy = { ...fieldGuideCopy.en, locale: "en", page: "field-guide" } as const;
+export const metadata = visitorMetadata(copy);
 
-export default function FieldGuidePage() { return <FieldGuide />; }
+export default function FieldGuidePage() {
+  return <><JsonLd data={visitorPageSchema(copy)} /><FieldGuide /></>;
+}
