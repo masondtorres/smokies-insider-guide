@@ -21,7 +21,7 @@
 .stops li{border-top:2px solid #d5a679;padding-top:.72rem;min-width:0}
 .stops a{color:#1b4c44;font-size:1rem;font-weight:800;line-height:1.25;text-decoration-thickness:1px;text-underline-offset:.19em}
 .stops p{font-size:.925rem;margin:.36rem 0 0;color:#3e5053;line-height:1.45}
-.arrow{width:.8em;height:.8em;vertical-align:baseline;margin-left:.24em}
+.arrow{display:inline-block;width:.8em;height:.8em;vertical-align:baseline;margin-left:.24em}
 .watch{border-radius:.65rem;border-left:3px solid #b56235;background:#f4e9da;padding:.72rem .85rem;color:#3d3229;font-size:.94rem;line-height:1.45}
 .watch p{margin:.22rem 0 0}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.1rem;margin-top:1rem}
