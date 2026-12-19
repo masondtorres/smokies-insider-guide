@@ -1,3 +1,5 @@
+import { NewsletterForm } from "./newsletter-form";
+import { getNewsletterConfig } from "@/lib/newsletter";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./insider-home.module.css";
@@ -65,6 +67,20 @@ export default function InsiderHome() {
         <nav className={styles.quick} aria-label="Explore by interest">
           {quickLinks.map(({label, type, href}) => <Link key={href} href={href}><Icon name={type}/><span>{label}</span></Link>)}
         </nav>
+      </section>
+
+      <section className={styles.wrap + " " + styles.signupSection} aria-labelledby="trip-notes-heading">
+        <div className={styles.signup}>
+          <div>
+            <p className={styles.eyebrow}>Smokies trip notes</p>
+            <h2 id="trip-notes-heading">Know where to park before you go.</h2>
+            <p>Get a first parking choice and a backup for Gatlinburg, Pigeon Forge and the national park.</p>
+          </div>
+          <div>
+            {getNewsletterConfig() ? <NewsletterForm /> : null}
+            <Link className={styles.inlineLink} href="/parking-timing-cheat-sheet">Open the free parking guide <span aria-hidden="true">&nbsp;→</span></Link>
+          </div>
+        </div>
       </section>
 
       <section className={styles.wrap + " " + styles.picksSection} id="local-picks" aria-labelledby="picks-heading">

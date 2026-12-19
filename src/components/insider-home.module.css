@@ -1,5 +1,5 @@
-.home{--night:#12273a;--ink:#152b3b;--slate:#435867;--lake:#15594f;--mist:#eaf4f8;--edge:#d5e1e1;--sun:#ffae5a;background:#fff;color:var(--ink);font-size:1.06rem;line-height:1.52}
-.wrap,.heroWrap{width:min(74rem,calc(100% - 3rem));margin-inline:auto}
+.home{--night:var(--pine-deep);--slate:var(--body);--lake:var(--pine);--mist:var(--cream);--edge:var(--line);--sun:var(--gold-soft);background:#fff;color:var(--ink);font-size:1.06rem;line-height:1.52}
+.wrap,.heroWrap{width:var(--shell);margin-inline:auto}
 .heroWrap{padding-top:clamp(1.5rem,4vw,3.5rem)}
 .hero{display:grid;grid-template-columns:1fr 1.07fr;min-width:0;min-height:30rem;border-radius:1.8rem;background:var(--mist);overflow:hidden}
 .heroCopy{padding:clamp(1.75rem,4.4vw,4.25rem);align-self:center}
@@ -56,7 +56,6 @@
 .plan .primary{flex:none;color:var(--night);background:var(--sun);border-color:var(--sun)}
 .plan .primary:hover{background:#ffdb9e}
 @media(max-width:760px){
- .wrap,.heroWrap{width:calc(100% - 1.5rem)}
  .hero{grid-template-columns:1fr;min-height:0;border-radius:1.2rem}
  .heroCopy{padding:1.4rem 1.2rem 1.6rem}.hero h1{max-width:14ch}
  .heroPhoto{min-height:13.2rem}.heroPhoto figcaption{bottom:.85rem;left:1.2rem}
@@ -68,3 +67,25 @@
  .towns{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
  .plan{align-items:flex-start;flex-direction:column}
 }
+
+@media (min-width: 601px) and (max-width: 860px) {
+ .picks,.toolGrid,.towns{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+.signupSection{padding-top:clamp(.65rem,2.4vw,1.5rem)}
+.signup{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(.55rem,3vw,2rem);padding:clamp(1.1rem,3vw,2rem);border:1px solid var(--edge);border-radius:1.25rem;background:var(--mist)}
+.home .signup h2{font-size:clamp(1.45rem,2.75vw,2.25rem)}
+.signup h2+p{margin:.45rem 0 0;color:var(--slate)}
+.signup .inlineLink{padding:.2rem 0}
+.signupForm{position:relative;min-width:0;display:grid;gap:.45rem}
+.signupForm label{font-weight:750}
+.signupControls{display:flex;flex-wrap:wrap;gap:.5rem}
+.signupControls input{flex:1 0 11rem;min-width:0;width:auto;border-radius:.75rem}
+.signupControls button{flex:none}
+.signupControls button:disabled{opacity:.7;cursor:wait}
+.signupForm small a{text-decoration:underline;color:var(--lake)}
+.signupTrap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.signupStatus{margin:.35rem 0 0;font-weight:700}
+.signupStatus:empty{display:none}
+@media(max-width:760px){.signup{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:450px){.signupControls button{width:100%}}

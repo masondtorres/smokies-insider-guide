@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { JsonLd, LastUpdated, SiteFooter, SiteHeader, SourceBox } from "@/components/guide";
+import { JsonLd, SiteFooter, SiteHeader, SourceBox } from "@/components/guide";
 import { TripPlanner } from "@/components/TripPlanner";
 import { breadcrumbSchema, faqSchema, webPageSchema } from "@/lib/seoSchema";
 
@@ -38,18 +38,10 @@ export default function StartPlanningPage() {
       <article className="guide-article start-planning-article">
         <header className="planner-hero">
           <div>
-            <p className="eyebrow">Smokies concierge planner</p>
-            <h1>Start planning with the day you actually need.</h1>
-            <p>
-              Answer five practical questions, review a starter mix of existing planning cards,
-              and save the useful ones to My Plan.
-            </p>
-            <LastUpdated />
+            <p className="eyebrow">Smokies trip planner</p>
+            <h1>Build a day that fits your trip.</h1>
+            <p>Answer five quick questions. Save the stops you like to My Plan.</p>
           </div>
-          <aside>
-            <strong>Good first rule</strong>
-            <p>Pick the town and day shape before you start buying tickets or stacking stops.</p>
-          </aside>
         </header>
 
         <TripPlanner />

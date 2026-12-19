@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { SiteIdentity } from "@/components/site-mark";
 
 const primaryNav = [
@@ -74,15 +74,25 @@ export function GlobalSiteHeader() {
 function HeaderForPath({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
   const drawerId = useId();
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
     };
+    const desktop = window.matchMedia("(min-width: 861px)");
+    const onResize = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
+    desktop.addEventListener("change", onResize);
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
+      desktop.removeEventListener("change", onResize);
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
@@ -100,15 +110,27 @@ function HeaderForPath({ pathname }: { pathname: string }) {
             <span className="standard-site-tagline">Find your next stop in the Smokies</span>
           </Link>
 
+          <nav className="standard-site-nav-shell" aria-label="Primary navigation">
+            <div className="standard-site-nav">
+              {primaryNav.filter((link) => link.href !== "/my-plan").map((link) => (
+                <Link
+                  aria-current={isCurrent(pathname, link.href) ? "page" : undefined}
+                  href={link.href}
+                  key={link.href}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          </nav>
+
           <div className="standard-site-header-actions">
-            <Link className="standard-site-action standard-site-action-secondary" href="/today">
-              Today
-            </Link>
-            <Link className="standard-site-action standard-site-action-primary" href="/my-plan">
+            <Link className="standard-site-action standard-site-action-primary" href="/my-plan" aria-current={isCurrent(pathname, "/my-plan") ? "page" : undefined}>
               My Plan
             </Link>
             <button
               type="button"
+              ref={toggleRef}
               className="menu-toggle"
               aria-expanded={open}
               aria-controls={drawerId}
@@ -120,26 +142,13 @@ function HeaderForPath({ pathname }: { pathname: string }) {
         </div>
       </div>
 
-      <nav className="standard-site-nav-shell" aria-label="Primary navigation">
-        <div className="standard-site-nav">
-          {primaryNav.map((link) => (
-            <Link
-              aria-current={isCurrent(pathname, link.href) ? "page" : undefined}
-              href={link.href}
-              key={link.href}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </div>
-      </nav>
-
       {open ? (
         <button
           type="button"
           className="mobile-drawer-backdrop"
-          aria-label="Close menu"
-          onClick={() => setOpen(false)}
+          aria-hidden="true"
+          tabIndex={-1}
+          onClick={() => { setOpen(false); toggleRef.current?.focus(); }}
         />
       ) : null}
 

@@ -63,10 +63,9 @@ export default async function TodayPage() {
           <p>{conditions.seasonal.text}</p>
         </section>
         <section className="today-block">
-          <p className="today-flag">Park trail advisory · NPS source checked October 25, 2026</p>
+          <p className="today-flag">National park trails</p>
           <h2>Check trail closures before heading uphill</h2>
-          <p>The National Park Service lists Bullhead Trail as closed Mondays through Thursdays, except federal holidays, through November 19, 2026, for rehabilitation. Laurel Falls Trail is also closed for rehabilitation; NPS currently anticipates reopening sometime in 2027.</p>
-          <p>Hurricane Helene damage also affects hiking plans: Big Creek Trail is open only for its first two miles, ending at Mouse Creek Falls. Caldwell Fork, Gunter Fork and Swallow Fork trails are closed. These are dated NPS advisories, not live trail-status updates. Check the official closure list immediately before traveling.</p>
+          <p>Use the National Park Service closure list for the trail you plan to hike. Check the access road and trailhead too, and pick a backup before driving out of cell range.</p>
           <p className="today-meta"><a href="https://www.nps.gov/grsm/planyourvisit/temproadclose.htm" target="_blank" rel="noopener noreferrer">Check current NPS road and trail closures</a></p>
         </section>
         <section className="today-block today-backup">

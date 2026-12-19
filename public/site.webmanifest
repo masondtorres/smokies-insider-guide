@@ -4,11 +4,11 @@
   "description": "Independent Smoky Mountains trip planning for Gatlinburg, Pigeon Forge, Sevierville, Townsend and Great Smoky Mountains National Park.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f3ebd6",
-  "theme_color": "#1c3a2c",
+  "background_color": "#f6fbfa",
+  "theme_color": "#12273a",
   "icons": [
     {
-      "src": "/smokies-field-guide-icon.svg",
+      "src": "/smokies-field-guide-icon.svg?v=2",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

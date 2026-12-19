@@ -270,7 +270,7 @@ export default function ThingsToDoPage() {
             <p className="eyebrow">Attraction and category decision table</p>
             <h2 id="attraction-category-table">Compare Smokies options by fit, not hype</h2>
           </div>
-          <div className="comparison-table-wrap">
+          <div className="comparison-table-wrap" tabIndex={0} role="region" aria-label="Scrollable comparison table">
             <table className="comparison-table seo-wide-table">
               <thead>
                 <tr>
@@ -303,7 +303,7 @@ export default function ThingsToDoPage() {
             <p className="eyebrow">Town and side comparison</p>
             <h2 id="town-side-comparison">Tennessee side vs North Carolina side, by planning logic</h2>
           </div>
-          <div className="comparison-table-wrap">
+          <div className="comparison-table-wrap" tabIndex={0} role="region" aria-label="Scrollable comparison table">
             <table className="comparison-table">
               <thead>
                 <tr>
