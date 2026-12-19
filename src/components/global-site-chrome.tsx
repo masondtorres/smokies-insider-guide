@@ -68,12 +68,12 @@ function isCurrent(pathname: string, href: string) {
 
 export function GlobalSiteHeader() {
   const pathname = usePathname();
+  return <HeaderForPath key={pathname} pathname={pathname} />;
+}
+
+function HeaderForPath({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
   const drawerId = useId();
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const photos = [
   {
     place: "Cades Cove split-rail fences and autumn ridges",
-    use: "Homepage hero and social preview",
+    use: "Legacy field-guide background",
     credit: "National Park Service",
     rights: "U.S. government work, public domain",
   },
@@ -41,7 +41,7 @@ const photos = [
   },
   {
     place: "View east from Kuwohi (Clingmans Dome)",
-    use: "See, Today, Go, and park panels. Compressed for web delivery.",
+    use: "Homepage hero, social preview, See, Today, Go, and park panels. Compressed and cropped for web display.",
     credit: "Acroterion",
     rights: "CC BY-SA 4.0",
     source: "https://commons.wikimedia.org/wiki/File:View_east_from_Clingman%27s_Dome_GSMNP_NC1.jpg",

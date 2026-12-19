@@ -55,7 +55,7 @@ export default function AboutPage() {
           make trip planning clearer, more practical and less dependent on hype.
         </p>
         <p className="router-section-intro">
-          Mason oversees the site's editorial standards, source checks and
+          Mason oversees the site’s editorial standards, source checks and
           corrections. Some guidance comes from direct local knowledge. Other
           guidance is research-based and checked against official or first-party
           sources. The site states the difference instead of pretending every

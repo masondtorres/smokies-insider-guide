@@ -21,7 +21,7 @@ export default function EventsPage() {
   return (
     <main className="destination-page">
 <section className="destination-hero">
-        <p className="eyebrow">Events and what's happening</p>
+        <p className="eyebrow">Events and what’s happening</p>
         <h1>Plan around Smokies events and seasonal timing</h1>
         <p>Use dates, location and the rest of the itinerary before adding an event to the day.</p>
       </section>

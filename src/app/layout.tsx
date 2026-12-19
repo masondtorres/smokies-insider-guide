@@ -7,6 +7,7 @@ import { MobileBottomNav } from "@/components/mobile-bottom-nav";
 import "./globals.css";
 import "./brand-system.css";
 import "./places.css";
+import "./insider-theme.css";
 
 const GA_MEASUREMENT_ID = "G-MPRKPD95C1";
 
@@ -55,14 +56,14 @@ export const metadata: Metadata = {
       "Find your next stop in the Smokies: where to eat, what to do, and what to see.",
     url: "https://www.smokyinsider.com",
     locale: "en_US",
-    images: [{ url: "/images/photos/og-home.jpg", width: 1200, height: 630, alt: "Autumn in Cades Cove, Great Smoky Mountains National Park" }],
+    images: [{ url: "/images/photos/kuwohi-east-view.jpg", width: 1583, height: 1000, alt: "View east from Kuwohi, photographed by Acroterion (CC BY-SA 4.0)" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Smokies Insider | Smoky Mountains Trip Guide",
     description:
       "Current conditions, traffic help, real places, official links and practical planning for Gatlinburg, Pigeon Forge, Sevierville, Townsend and the national park.",
-    images: ["/images/photos/og-home.jpg"],
+    images: ["/images/photos/kuwohi-east-view.jpg"],
   },
   robots: {
     index: true,
