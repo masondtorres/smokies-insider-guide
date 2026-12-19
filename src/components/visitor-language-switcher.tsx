@@ -34,7 +34,7 @@ export function useVisitorHome() {
   return homeForLanguage(languageOfPath(path) ?? saved);
 }
 
-const names = { en: "Language", es: "Idioma", de: "Sprache", "pt-br": "Idioma" };
+const names = { en: "Language", es: "Idioma", de: "Sprache", "pt-br": "Idioma", fr: "Langue" };
 
 export function VisitorLanguageSwitcher({ pathname }: { pathname: string }) {
   const active = languageOfPath(pathname);

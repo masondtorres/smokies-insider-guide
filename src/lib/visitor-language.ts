@@ -3,6 +3,7 @@ export const visitorLanguages = [
   { id: "es", tag: "es", label: "ES", name: "Español" },
   { id: "de", tag: "de", label: "DE", name: "Deutsch" },
   { id: "pt-br", tag: "pt-BR", label: "PT-BR", name: "Português (Brasil)" },
+  { id: "fr", tag: "fr", label: "FR", name: "Français" },
 ] as const;
 
 export type VisitorLanguage = typeof visitorLanguages[number]["id"];
@@ -27,4 +28,4 @@ export function languageLink(language: VisitorLanguage, pathname: string, search
   return homeForLanguage(language) + (languageOfPath(pathname) ? search + hash : "");
 }
 
-export const homeAlternates = { en: "/", es: "/es", de: "/de", "pt-BR": "/pt-br", "x-default": "/" };
+export const homeAlternates = { en: "/", es: "/es", de: "/de", "pt-BR": "/pt-br", fr: "/fr", "x-default": "/" };
