@@ -28,16 +28,13 @@ Success is returned only after Resend confirms delivery with a message id.
 | `GOOGLE_SITE_VERIFICATION` | Search Console | Meta tag content value. |
 | `BING_SITE_VERIFICATION` | Bing Webmaster Tools | Meta tag content value. |
 
-## Future lead-magnet / newsletter
+## Newsletter signup
 
-| Variable | Purpose |
-|---|---|
-| `RESEND_API_KEY` | Same key can send transactional mail |
-| `LEAD_MAGNET_FROM` | Verified from address for cheat-sheet delivery |
-| `LEAD_MAGNET_AUDIENCE_ID` | Resend audience or equivalent list id |
-
-Until those exist, lead-magnet forms must return a clear not-configured state.
-
-## Privacy
-
-Update `/privacy` before enabling Google Analytics, newsletter storage, or any new personal-data collection.
+Create a dedicated Smokies Insider segment in Resend. Configure
+`SI_NEWSLETTER_RESEND_API_KEY` (server-only, with permission to create contacts)
+and `SI_NEWSLETTER_SEGMENT_ID` on the Vercel project, then redeploy. Do not add
+these values to public environment variables, analytics, or the repository.
+The homepage displays the signup only when both values are configured. The free
+parking guide is available regardless. Verify a test address in the actual
+segment before announcing the signup. Do not send a broadcast until the sender
+and unsubscribe footer have been verified. Contact form settings are separate.

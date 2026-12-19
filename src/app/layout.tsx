@@ -74,9 +74,9 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: [{ url: "/smokies-field-guide-icon.svg", type: "image/svg+xml", sizes: "any" }],
-    shortcut: "/smokies-field-guide-icon.svg",
-    apple: "/smokies-field-guide-icon.svg",
+    icon: [{ url: "/smokies-field-guide-icon.svg?v=2", type: "image/svg+xml", sizes: "any" }],
+    shortcut: "/smokies-field-guide-icon.svg?v=2",
+    apple: "/smokies-apple-touch.png",
   },
 };
 
@@ -92,7 +92,7 @@ export default function RootLayout({
     >
       <body>
         <GlobalSiteHeader />
-        <div className="standard-site-content" id="main-content">
+        <div className="standard-site-content" id="main-content" tabIndex={-1}>
           {children}
         </div>
         <GlobalSiteFooter />

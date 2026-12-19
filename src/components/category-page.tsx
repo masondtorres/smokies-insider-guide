@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Category } from "@/data/cards";
 import { cardsFor, categoryInfo } from "@/data/cards";
@@ -256,6 +257,42 @@ const pageHelp: Record<Category, PageHelp> = {
   },
 };
 
+const categoryPhotos = {
+  go: { file: "kuwohi-east-view", caption: "View east from Kuwohi", credit: "Acroterion · CC BY-SA 4.0" },
+  do: { file: "ramsey-cascades", caption: "Ramsey Cascades", credit: "National Park Service" },
+  see: { file: "kuwohi-east-view", caption: "View east from Kuwohi", credit: "Acroterion · CC BY-SA 4.0" },
+  stay: { file: "historic-appalachian-cabins", caption: "Historic Appalachian cabins", credit: "TVA / National Archives" },
+  eat: { file: "cades-cove-gregg-cable-house", caption: "Gregg-Cable House, Cades Cove", credit: "National Park Service" },
+  deals: { file: "cades-cove-autumn", caption: "Fall in Cades Cove", credit: "National Park Service" },
+} satisfies Record<Category, { file: string; caption: string; credit: string }>;
+
+const categoryStarts: Record<Category, ResourceLink[]> = {
+  eat: [
+    { href: "/restaurants/gatlinburg", title: "Eat in Gatlinburg", description: "Find a meal near where you already parked." },
+    { href: "/restaurants/pigeon-forge", title: "Eat in Pigeon Forge", description: "Keep lunch or dinner close to your main stop." },
+  ],
+  do: [
+    { href: "/things-to-do", title: "Compare things to do", description: "Pick one main attraction or outdoor stop." },
+    { href: "/rainy-day", title: "Make a rainy-day plan", description: "Find one indoor fallback in the same town." },
+  ],
+  see: [
+    { href: "/cades-cove", title: "Plan a Cades Cove visit", description: "Check the loop, timing and what to do nearby." },
+    { href: "/scenic-drives", title: "Compare scenic drives", description: "Pick a route that works for your time and starting town." },
+  ],
+  go: [
+    { href: "/go/parking", title: "Find parking", description: "Choose a first lot and a fallback." },
+    { href: "/today", title: "Check conditions", description: "Go to the official sources for roads and weather." },
+  ],
+  stay: [
+    { href: "/where-to-stay", title: "Compare towns", description: "Choose a base close to the places you want to visit." },
+    { href: "/stay/cabins", title: "Plan a cabin stay", description: "Check the road, stairs and fees before you book." },
+  ],
+  deals: [
+    { href: "/free-and-cheap-smokies", title: "Find free and low-cost stops", description: "Build a day that works even without a coupon." },
+    { href: "/do/free-and-cheap", title: "Plan a lower-cost day", description: "Set your budget before you pick the main stop." },
+  ],
+};
+
 function ResourceCard({ resource }: { resource: ResourceLink }) {
   const content = (
     <>
@@ -282,25 +319,23 @@ export function CategoryPage({ category, embedded = false }: { category: Categor
   const info = categoryInfo[category];
   const categoryCards = cardsFor(category);
   const help = pageHelp[category];
+  const photo = categoryPhotos[category];
 
   return (
     <div className={`category-foundation category-${category}`}>
       <Frame>
         <section className="category-hero">
-          <div className="category-ridge category-ridge-back" aria-hidden="true" />
-          <div className="category-ridge category-ridge-front" aria-hidden="true" />
           <div className="category-width category-hero-inner simple">
             <div className="category-hero-copy">
               <p className="category-eyebrow">Smokies Insider</p>
               <Title>{info.title}</Title>
               <p>{info.intro}</p>
             </div>
+            <figure className="category-hero-visual">
+              <Image src={`/images/photos/${photo.file}.webp`} alt="" fill sizes="(max-width: 767px) 90vw, (max-width: 1260px) 42vw, 31rem" />
+              <figcaption>{photo.caption} · <Link href="/photo-credits">{photo.credit}</Link></figcaption>
+            </figure>
           </div>
-          <p className="si-photo-credit">
-            {category === "go" || category === "see"
-              ? "View east from Kuwohi. Photo: Acroterion, CC BY-SA 4.0"
-              : "Great Smoky Mountains National Park"}
-          </p>
         </section>
 
         <section className="category-width category-content" aria-labelledby="category-starters">
@@ -311,6 +346,10 @@ export function CategoryPage({ category, embedded = false }: { category: Categor
             </div>
             <p>{help.note}</p>
           </div>
+
+          <nav className="category-shortcuts" aria-label="Popular guides">
+            {categoryStarts[category].map((link) => <ResourceCard resource={link} key={link.href} />)}
+          </nav>
 
           {categoryCards.length > 0 ? (
             <div className="category-card-grid simple">

@@ -18,7 +18,7 @@
 
 .clearButton,
 .removeButton {
-  min-height: 42px;
+  min-height: 44px;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
   padding: 0.65rem 1rem;
@@ -111,7 +111,7 @@
   flex: 0 0 auto;
   border-radius: 999px;
   padding: 0.4rem 0.7rem;
-  color: #ffffff;
+  color: var(--pine-deep);
   background: var(--orange);
   font-size: 0.75rem;
   font-weight: 900;

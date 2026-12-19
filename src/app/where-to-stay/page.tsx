@@ -35,7 +35,7 @@ export default function WhereToStayPage() {
             <p className="eyebrow">Direct comparison</p>
             <h2 id="comparison-title">Choose by what the town makes easier.</h2>
           </div>
-          <div className="comparison-table-wrap">
+          <div className="comparison-table-wrap" tabIndex={0} role="region" aria-label="Scrollable comparison table">
             <table className="comparison-table">
               <thead>
                 <tr>

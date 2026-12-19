@@ -154,7 +154,7 @@ export default function SmokiesParkingTrolleyGuidePage() {
           <p className="eyebrow">Gatlinburg</p>
           <h2>Named parking choices</h2>
         </div>
-        <div className="comparison-table-wrap">
+        <div className="comparison-table-wrap" tabIndex={0} role="region" aria-label="Scrollable comparison table">
           <table className="comparison-table">
             <thead>
               <tr>
@@ -199,7 +199,7 @@ export default function SmokiesParkingTrolleyGuidePage() {
           <p className="eyebrow">Pigeon Forge</p>
           <h2>Named parking and transit anchors</h2>
         </div>
-        <div className="comparison-table-wrap">
+        <div className="comparison-table-wrap" tabIndex={0} role="region" aria-label="Scrollable comparison table">
           <table className="comparison-table">
             <thead>
               <tr>

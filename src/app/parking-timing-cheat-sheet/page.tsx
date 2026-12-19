@@ -78,7 +78,7 @@ export default function ParkingTimingCheatSheetPage() {
           </article>
         </section>
 
-        <section className="cheat-sheet-table-wrap">
+        <section className="cheat-sheet-table-wrap" tabIndex={0}>
           <h2>Use the right movement plan for the area</h2>
           <table className="cheat-sheet-table">
             <thead><tr><th scope="col">Area</th><th scope="col">Do this</th><th scope="col">Recheck or watch</th></tr></thead>
