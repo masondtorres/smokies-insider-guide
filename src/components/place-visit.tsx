@@ -25,6 +25,23 @@ const photos = {
   },
 };
 
+const headlines = {
+  "pancake-pantry-gatlinburg": {
+    "en": "Pancake Pantry, Gatlinburg",
+    "es": "Pancake Pantry en Gatlinburg",
+    "de": "Pancake Pantry in Gatlinburg",
+    "pt-br": "Pancake Pantry em Gatlinburg",
+    "fr": "Pancake Pantry à Gatlinburg"
+  },
+  "anakeesta": {
+    "en": "Anakeesta hours and parking",
+    "es": "Anakeesta: horario y estacionamiento",
+    "de": "Anakeesta: Öffnungszeiten und Parken",
+    "pt-br": "Anakeesta: horário e estacionamento",
+    "fr": "Anakeesta : horaires et parking"
+  }
+};
+
 type VisitProps = { locale: VisitorLanguage; slug: PlaceVisitSlug };
 
 export function placeVisitMetadata({ locale, slug }: VisitProps): Metadata {
@@ -66,7 +83,7 @@ export function PlaceVisit({ locale, slug }: VisitProps) {
       <header className={styles.hero}>
         <div className={styles.intro}>
         <p className={styles.kicker}>{kicker}</p>
-        <h1>{title}</h1>
+        <h1>{headlines[slug][locale]}</h1>
         <p className={styles.answer}>{answer}</p>
         <p className={styles.address}>{address}</p>
         <div className={styles.actions}>
