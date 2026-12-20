@@ -93,3 +93,50 @@
 @media(min-width:761px) and (max-width:1000px){.quick{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .heroCopy>p.languageNote{font-size:.84rem;margin-top:.7rem}
+
+/* Photographic cover with a useful index into the itinerary planner. */
+.home {background:#fbf9f1}
+.heroWrap {padding-top:clamp(.65rem,2.1vw,1.65rem)}
+.hero {position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);min-height:clamp(28rem,47vw,36rem);border-radius:1rem 1rem 0 0;background:#192d25}
+.heroPhoto {position:absolute;z-index:-1;inset:0}
+.heroPhoto img {object-position:56% 48%}
+.heroPhoto::after {inset:0;height:auto;background:linear-gradient(90deg,#14251fee 1%,#14251fd9 29%,#14251f88 49%,transparent 71%),linear-gradient(0deg,#11241cc9,transparent 26%)}
+.heroPhoto figcaption {bottom:1.25rem;left:auto;right:1.45rem;max-width:34ch;padding:.55rem .7rem;background:#11251ce8;border-radius:.35rem}
+.heroPhoto figcaption span {font-size:.88rem;line-height:1.25}
+.heroPhoto figcaption small {font-size:.74rem}
+.heroCopy {position:relative;z-index:1;min-width:0;padding:clamp(2rem,5.15vw,4.5rem)}
+.hero .eyebrow {color:#ffcf94}
+.hero h1 {max-width:12ch;color:#fff9ec;font-family:"Fraunces Variable",Georgia,serif;font-weight:650;font-size:clamp(3rem,6.5vw,6.4rem);line-height:.98;letter-spacing:-.054em;text-wrap:balance;overflow-wrap:anywhere;hyphens:auto}
+.heroCopy>p:not(.eyebrow) {color:#fff8e9;line-height:1.44;max-width:34ch}
+.hero .secondary {color:#fff7e7;border-color:#e1d7bc;background:#183026a8}
+.hero .secondary:hover {background:#263e32}
+.hero .primary {color:#1f301f;background:#ffd099;border-color:#ffd099}
+.hero .primary:hover {background:#ffdfa9}
+.hero a:focus-visible {outline-color:#ffdea0}
+.townJump {display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:clamp(.6rem,2vw,1.5rem);padding:.65rem clamp(.85rem,3.35vw,2rem);background:#f0e6d1;border:1px solid #d9ccb1;border-top:0;border-radius:0 0 1rem 1rem}
+.townJump>p {margin:0;color:#543e2e;font-weight:800;font-size:.92rem}
+.townJump ul {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;margin:0;list-style:none}
+.townJump li {min-width:0;list-style:none}
+.townJump li::marker {content:""}
+.townJump a {display:flex;align-items:center;justify-content:space-between;gap:.4rem;min-height:44px;padding:.34rem clamp(.45rem,1.6vw,1rem);border-inline-start:1px solid #cdbd9d;color:#1e3326;font-size:clamp(.95rem,1.65vw,1.12rem);line-height:1.15;font-weight:780;text-decoration:none}
+.townJump a:hover {background:#e3d7b9;text-decoration:underline;text-underline-offset:3px}
+.townJump a svg {color:#784b2c;flex:none}
+@media(max-width:950px){
+ .townJump {grid-template-columns:minmax(0,1fr);gap:.2rem}
+ .townJump a {padding-inline:.6rem}
+}
+@media(max-width:660px){
+ .hero {display:flex;flex-direction:column;min-height:0}
+ .heroCopy {padding:1.6rem clamp(1rem,4.2vw,1.5rem);align-self:stretch}
+ .hero h1 {font-size:clamp(2.5rem,10.2vw,4.4rem);max-width:13.5ch;text-wrap:initial}
+ .heroCopy>p:not(.eyebrow){margin-top:.85rem}
+ .heroCopy>p.languageNote {margin-top:.55rem}
+ .heroActions {margin-top:1.05rem}
+ .heroPhoto {position:relative;z-index:0;min-height:0;aspect-ratio:2.8}
+ .heroPhoto img {object-position:50% 52%}
+ .heroPhoto::after {background:linear-gradient(0deg,#12251ed9,transparent 76%)}
+ .heroPhoto figcaption {bottom:.55rem;left:.85rem;right:auto;padding:.25rem .45rem}
+ .townJump ul {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .townJump a {border-top:1px solid #cdbd9d;border-inline-start:0}
+ .townJump li:nth-child(even) a {border-inline-start:1px solid #cdbd9d}
+}
