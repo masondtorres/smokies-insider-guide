@@ -20,6 +20,10 @@
 .result .stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;list-style:none;margin:1.4rem 0;padding:0}
 .stops li{border-top:2px solid #d5a679;padding-top:.72rem;min-width:0}
 .stops a{color:#1b4c44;font-size:1rem;font-weight:800;line-height:1.25;text-decoration-thickness:1px;text-underline-offset:.19em}
+.stops .directions{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;margin:.55rem 0 0;padding:.35rem .58rem;border:1px solid #7f9f98;border-radius:.5rem;background:#fff;font-size:.87rem;text-decoration:none}
+.stops .directions:hover{background:#e2eeea;text-decoration:underline}
+.stops .directions:focus-visible{outline:3px solid #9c461f;outline-offset:2px}
+.directionIcon{width:1rem;height:1rem;flex:none}
 .stops p{font-size:.925rem;margin:.36rem 0 0;color:#3e5053;line-height:1.45}
 .arrow{display:inline-block;width:.8em;height:.8em;vertical-align:baseline;margin-left:.24em}
 .watch{border-radius:.65rem;border-left:3px solid #b56235;background:#f4e9da;padding:.72rem .85rem;color:#3d3229;font-size:.94rem;line-height:1.45}
