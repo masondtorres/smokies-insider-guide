@@ -16,6 +16,13 @@ const townJumpLabel: Record<VisitorLanguage, string> = {
   "pt-br": "Comece por uma cidade",
   fr: "Choisissez votre point de départ",
 };
+const homeRouteCopy: Record<VisitorLanguage, [string, string]> = {
+  en: ["One good stop, a place to park and a nearby bite. Switch to a rain plan when the sky turns.", "Field guide"],
+  es: ["Una parada, dónde estacionar y algo rico cerca. Si llueve, cambia de plan.", "Guía de la zona"],
+  de: ["Ein guter Stopp, ein Parkplatz und etwas zu essen. Bei Regen wechselst du den Plan.", "Reiseführer"],
+  "pt-br": ["Uma boa parada, onde estacionar e onde comer pertinho. Se chover, troque de plano.", "Guia local"],
+  fr: ["Une bonne halte, où se garer et où manger à deux pas. S’il pleut, changez de plan.", "Guide pratique"],
+};
 const quickLinks = [
   { label: "Things to do", type: "compass", href: "/do" },
   { label: "Where to eat", type: "eat", href: "/eat" },
@@ -60,10 +67,10 @@ export default function InsiderHome({ locale = "en" }: { locale?: VisitorLanguag
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>{t?.hero[0] ?? "Smokies Insider Guide"}</p>
             <h1 id="home-heading">{t?.hero[1] ?? "Take the good detour."}</h1>
-            <p>{t?.hero[2] ?? "A river walk instead of another lap of the Parkway. An indoor stop when it pours. Start with one good outing, then check the maps, parking and deals that make it work."}</p>
+            <p>{homeRouteCopy[locale][0]}</p>
             <div className={styles.heroActions}>
               <a className={styles.primary} href="#local-picks">{t?.action ?? "Pick my next stop"}</a>
-              <Link className={styles.secondary} href={fieldGuideForLanguage(locale)}>{t?.fieldGuide ?? "Open the field guide"}</Link>
+              <Link className={styles.secondary} href={fieldGuideForLanguage(locale)}>{homeRouteCopy[locale][1]}</Link>
             </div>{t && <p className={styles.languageNote}>{t.english}</p>}
           </div>
           <figure className={styles.heroPhoto}>
@@ -75,7 +82,7 @@ export default function InsiderHome({ locale = "en" }: { locale?: VisitorLanguag
           <p id="home-town-jump">{townJumpLabel[locale]}</p>
           <ul>{localTowns.map(({ id, name }) => (
             <li key={id}><a href={localCallHref(id, "outside", homeForLanguage(locale))}>
-              <span>{name}</span><span aria-hidden="true">↗</span>
+              <span>{name}</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 2.5v10.5m-4-4 4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
             </a></li>
           ))}</ul>
         </nav>
