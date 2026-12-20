@@ -18,6 +18,8 @@ export function isVisitorLanguage(value: string | null | undefined): value is Vi
 export function languageOfPath(pathname: string): VisitorLanguage | null {
   const route = pathname.replace(/^\//, "").replace(/\/$/, "");
   if (route === "" || route === "field-guide") return "en";
+  const place = placeVisitOfPath(pathname);
+  if (place) return place.locale;
   const [locale, page, ...rest] = route.split("/");
   return !rest.length && (!page || page === "field-guide") && locale !== "en" && isVisitorLanguage(locale) ? locale : null;
 }
@@ -32,6 +34,8 @@ export function fieldGuideForLanguage(language: VisitorLanguage) {
 
 export function languageLink(language: VisitorLanguage, pathname: string, search: string, hash: string) {
   const active = languageOfPath(pathname);
+  const place = placeVisitOfPath(pathname);
+  if (place) return placeVisitPath(language, place.slug) + search + hash;
   const isGuide = active !== null && pathname.replace(/\/$/, "").endsWith("/field-guide");
   const target = isGuide ? fieldGuideForLanguage(language) : homeForLanguage(language);
   return target + (active ? search + hash : "");
@@ -43,3 +47,28 @@ export const fieldGuideAlternates = Object.fromEntries([
   ...visitorLanguages.map(({ id, tag }) => [tag, fieldGuideForLanguage(id)]),
   ["x-default", "/field-guide"],
 ]);
+
+export const placeVisitSlugs = ["pancake-pantry-gatlinburg", "anakeesta"] as const;
+export type PlaceVisitSlug = typeof placeVisitSlugs[number];
+
+export function isPlaceVisitSlug(slug: string): slug is PlaceVisitSlug {
+  return placeVisitSlugs.some((candidate) => candidate === slug);
+}
+
+export function placeVisitPath(locale: VisitorLanguage, slug: PlaceVisitSlug) {
+  return (locale === "en" ? "" : "/" + locale) + "/places/" + slug;
+}
+
+export function placeVisitAlternates(slug: PlaceVisitSlug) {
+  return Object.fromEntries([
+    ...visitorLanguages.map(({ id, tag }) => [tag, placeVisitPath(id, slug)]),
+    ["x-default", placeVisitPath("en", slug)],
+  ]);
+}
+
+export function placeVisitOfPath(pathname: string): { locale: VisitorLanguage; slug: PlaceVisitSlug } | null {
+  const parts = pathname.replace(/^\//, "").replace(/\/$/, "").split("/");
+  const [locale, section, slug] = parts.length === 2 ? ["en", ...parts] : parts;
+  if ((parts.length !== 2 && parts.length !== 3) || section !== "places" || !slug || !isPlaceVisitSlug(slug)) return null;
+  return isVisitorLanguage(locale) && !(parts.length === 3 && locale === "en") ? { locale, slug } : null;
+}

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { getLocalSelection, localCallCards, localCallHref, localCallId, localCalls, localTowns } from "../data/local-calls";
 import { visitorOutings } from "../data/visitor-outings";
-import { fieldGuideForLanguage, homeForLanguage, languageLink, languageOfPath, visitorLanguages } from "./visitor-language";
+import { fieldGuideForLanguage, homeForLanguage, languageLink, languageOfPath, placeVisitAlternates, placeVisitPath, placeVisitSlugs, visitorLanguages } from "./visitor-language";
 
 test("missing or unsupported settings choose Gatlinburg outdoors", () => {
   assert.deepEqual(getLocalSelection(""), { town: "gatlinburg", weather: "outside" });
@@ -56,4 +56,21 @@ test("all five field guides keep the guide route and selected town when changing
     }
   }
   assert.equal(languageOfPath("/fr/unknown"), null);
+});
+
+test("every visitor page has a distinct canonical and reciprocal same-place language links", () => {
+  for (const slug of placeVisitSlugs) {
+    const alternates = placeVisitAlternates(slug);
+    assert.equal(new Set(Object.values(alternates)).size, 5);
+    assert.equal(alternates["x-default"], placeVisitPath("en", slug));
+    for (const { id, tag } of visitorLanguages) {
+      const path = placeVisitPath(id, slug);
+      assert.equal(alternates[tag], path);
+      assert.equal(languageOfPath(path), id);
+      for (const { id: other } of visitorLanguages) {
+        assert.equal(languageLink(other, path, "?from=guide", "#top"), placeVisitPath(other, slug) + "?from=guide#top");
+      }
+    }
+  }
+  assert.equal(languageOfPath("/fr/places/untranslated"), null);
 });

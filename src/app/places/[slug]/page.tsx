@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PlaceList } from "@/components/place-list";
 import { SaveButton } from "@/components/save-button";
+import { PlaceVisit, placeVisitMetadata } from "@/components/place-visit";
+import { isPlaceVisitSlug } from "@/lib/visitor-language";
 import { mapsUrl, placeBySlug, places } from "@/data/places";
 
 type Params = { slug: string };
@@ -17,6 +19,7 @@ export async function generateMetadata({
   params: Promise<Params>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  if (isPlaceVisitSlug(slug)) return placeVisitMetadata({ locale: "en", slug });
   const place = placeBySlug(slug);
   if (!place) return { title: "Place not found" };
   const description = `${place.name} in ${place.town}. Official site, directions and planning notes. Last verified ${place.lastVerified}.`;
@@ -34,6 +37,7 @@ export async function generateMetadata({
 
 export default async function PlacePage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
+  if (isPlaceVisitSlug(slug)) return <PlaceVisit locale="en" slug={slug} />;
   const place = placeBySlug(slug);
   if (!place) notFound();
 
