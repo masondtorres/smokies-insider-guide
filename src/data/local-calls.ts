@@ -10,7 +10,7 @@ export const localTowns = [
 export type LocalTown = typeof localTowns[number]["id"];
 export type LocalWeather = "outside" | "rain";
 
-type Stop = { title: string; note: string; href: string };
+type Stop = { title: string; note: string; href: string; parkingAddress?: string };
 type LocalCall = {
   title: string;
   takeaway: string;
@@ -25,6 +25,7 @@ const gatGarage = {
   title: "Aquarium Parking Garage",
   note: "Start at 161 Greystone Heights Road. Check the city’s garage page before you join the line.",
   href: "https://www.gatlinburgtn.gov/",
+  parkingAddress: "161 Greystone Heights Road, Gatlinburg, TN 37738",
 };
 const pancakes = {
   title: "Pancake Pantry",
@@ -67,7 +68,7 @@ export const localCalls: Record<LocalTown, Record<LocalWeather, LocalCall>> = {
     outside: {
       title: "Spend the good hours off the Parkway.",
       takeaway: "A river lap, a working mill and lunch on the same block beat three parking lots.",
-      park: { title: "Patriot Park", note: "Try the city lot at 186 Old Mill Avenue. Leave the car there while you explore the Old Mill area.", href: "https://www.mypigeonforge.com/planning/getting-around/" },
+      park: { title: "Patriot Park", note: "Try the city lot at 186 Old Mill Avenue. Leave the car there while you explore the Old Mill area.", href: "https://www.mypigeonforge.com/planning/getting-around/", parkingAddress: "186 Old Mill Avenue, Pigeon Forge, TN 37863" },
       do: { title: "Patriot Park and Old Mill Square", note: "Walk by the river, then see what’s open in the square. The mill shops are close enough to change plans on foot.", href: "https://www.old-mill.com/visit" },
       eat: { title: "The Old Mill Restaurant", note: "Ask about the wait before you commit. If you get in the queue, use the time to look around the square.", href: "https://www.old-mill.com/the-old-mill-restaurant" },
       watch: "Don’t bolt on a second Parkway stop just because it looks close on the map.",
@@ -76,7 +77,7 @@ export const localCalls: Record<LocalTown, Record<LocalWeather, LocalCall>> = {
     rain: {
       title: "When it pours, go upside down.",
       takeaway: "Make WonderWorks the outing. Save the outdoor stop for another day.",
-      park: { title: "WonderWorks lot", note: "Use the lot in front of the upside-down building. Check the operator’s visitor information before driving over.", href: "https://www.wonderworksonline.com/pigeon-forge/location-info/" },
+      park: { title: "WonderWorks lot", note: "Use the lot in front of the upside-down building. Check the operator’s visitor information before driving over.", href: "https://www.wonderworksonline.com/pigeon-forge/location-info/", parkingAddress: "100 Music Road, Pigeon Forge, TN 37863" },
       do: { title: "WonderWorks Pigeon Forge", note: "Check tickets and any ride restrictions. Let the hands-on exhibits be the main event.", href: "https://www.wonderworksonline.com/pigeon-forge/" },
       eat: { title: "Local Goat", note: "For burgers or a kids’ menu, try Local Goat at 2167 Parkway. Check the route and wait before moving the car.", href: "https://www.local-goat.com/menus/lunch" },
       watch: "If you’re going to wait in a line, make it for the activity everyone came to do, not for a second stop.",
@@ -87,7 +88,7 @@ export const localCalls: Record<LocalTown, Record<LocalWeather, LocalCall>> = {
     outside: {
       title: "Go see Dolly before the strip.",
       takeaway: "You can get a good sense of Sevierville in a few blocks around the courthouse.",
-      park: { title: "Downtown municipal parking", note: "Look for signed public parking off Bruce Street. Leave courthouse and business-only spaces for their intended use.", href: "https://www.seviervilletn.org/573/Downtown-Gazebo" },
+      park: { title: "Downtown municipal parking", note: "Look for signed public parking off Bruce Street. Leave courthouse and business-only spaces for their intended use.", href: "https://www.seviervilletn.org/291/Pavilion-Gazebo" },
       do: { title: "Dolly’s statue and Bruce Street", note: "Start at the courthouse lawn. Look for the monarch mural near the gazebo on Bruce Street before you head for a bite.", href: "https://visitsevierville.com/Dolly-Partons-Downtown-Sevierville.aspx" },
       eat: pines,
       watch: "Don’t tack an outlet run onto this plan unless shopping is what your group actually wants.",
@@ -96,7 +97,7 @@ export const localCalls: Record<LocalTown, Record<LocalWeather, LocalCall>> = {
     rain: {
       title: "Swap the sidewalk for an aircraft hangar.",
       takeaway: "Make the aviation museum your one indoor stop, then come back downtown for a bite if there’s time.",
-      park: { title: "Air Museum Way", note: "Go to the museum at 135 Air Museum Way, not the airport terminal. Follow the posted visitor signs.", href: "https://www.tnairmuseum.com/directions/" },
+      park: { title: "Air Museum Way", note: "Go to the museum at 135 Air Museum Way, not the airport terminal. Follow the posted visitor signs.", href: "https://tnairmuseum.com/directions/", parkingAddress: "135 Air Museum Way, Sevierville, TN 37862" },
       do: { title: "Tennessee Museum of Aviation", note: "Give the aircraft hangar and exhibit gallery the time. Check the museum’s hours and admission before leaving.", href: "https://www.tnairmuseum.com/hours-and-admission/" },
       eat: pines,
       watch: "Seeing aircraft in the museum is the plan. A flight demonstration isn’t something to count on.",
@@ -116,7 +117,7 @@ export const localCalls: Record<LocalTown, Record<LocalWeather, LocalCall>> = {
     rain: {
       title: "Go inside for the mountain stories.",
       takeaway: "Townsend’s Heritage Center still works when you’re not in the mood to be out in the rain.",
-      park: { title: "Heritage Center visitor parking", note: "Look for visitor parking on the center’s campus map at 123 Cromwell Drive.", href: "https://gsmheritagecenter.org/plan-your-visit" },
+      park: { title: "Heritage Center visitor parking", note: "Look for visitor parking on the center’s campus map at 123 Cromwell Drive.", href: "https://gsmheritagecenter.org/plan-your-visit", parkingAddress: "123 Cromwell Drive, Townsend, TN 37882" },
       do: { title: "Great Smoky Mountains Heritage Center", note: "Start in the museum galleries. Save the outdoor historic buildings for a break in the rain.", href: "https://gsmheritagecenter.org/plan-your-visit" },
       eat: apple,
       watch: "Check the center’s holiday hours first. There’s no need to drive across the Smokies to salvage a rainy afternoon.",
@@ -124,6 +125,12 @@ export const localCalls: Record<LocalTown, Record<LocalWeather, LocalCall>> = {
     },
   },
 };
+
+export function parkingDirections(address: string) {
+  const url = new URL("https://www.google.com/maps/dir/");
+  url.search = new URLSearchParams({ api: "1", destination: address, travelmode: "driving" }).toString();
+  return url.href;
+}
 
 export function getLocalSelection(search: string): { town: LocalTown; weather: LocalWeather } {
   const params = new URLSearchParams(search);

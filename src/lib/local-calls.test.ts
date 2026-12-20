@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getLocalSelection, localCallCards, localCallHref, localCallId, localCalls, localTowns } from "../data/local-calls";
+import { getLocalSelection, localCallCards, localCallHref, localCallId, localCalls, localTowns, parkingDirections } from "../data/local-calls";
 import { visitorOutings } from "../data/visitor-outings";
 import { fieldGuideForLanguage, homeForLanguage, languageLink, languageOfPath, placeVisitAlternates, placeVisitPath, placeVisitSlugs, visitorLanguages } from "./visitor-language";
 
@@ -73,4 +73,29 @@ test("every visitor page has a distinct canonical and reciprocal same-place lang
     }
   }
   assert.equal(languageOfPath("/fr/places/untranslated"), null);
+});
+
+
+test("only the six outings with a verified parking destination offer driving directions", () => {
+  const actual: Record<string, string> = {};
+  for (const { id } of localTowns) {
+    for (const weather of ["outside", "rain"] as const) {
+      const address = localCalls[id][weather].park.parkingAddress;
+      if (!address) continue;
+      const url = new URL(parkingDirections(address));
+      assert.equal(url.origin + url.pathname, "https://www.google.com/maps/dir/");
+      assert.equal(url.searchParams.get("api"), "1");
+      assert.equal(url.searchParams.get("travelmode"), "driving");
+      assert.equal(url.searchParams.has("origin"), false);
+      actual[localCallId(id, weather)] = url.searchParams.get("destination") ?? "";
+    }
+  }
+  assert.deepEqual(actual, {
+    "local-call-gatlinburg-outside": "161 Greystone Heights Road, Gatlinburg, TN 37738",
+    "local-call-gatlinburg-rain": "161 Greystone Heights Road, Gatlinburg, TN 37738",
+    "local-call-pigeon-forge-outside": "186 Old Mill Avenue, Pigeon Forge, TN 37863",
+    "local-call-pigeon-forge-rain": "100 Music Road, Pigeon Forge, TN 37863",
+    "local-call-sevierville-rain": "135 Air Museum Way, Sevierville, TN 37862",
+    "local-call-townsend-rain": "123 Cromwell Drive, Townsend, TN 37882",
+  });
 });

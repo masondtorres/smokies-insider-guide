@@ -1,11 +1,19 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { getLocalSelection, localCallHref, localCallId, localCalls, localTowns, type LocalTown, type LocalWeather } from "@/data/local-calls";
+import { getLocalSelection, localCallHref, localCallId, localCalls, localTowns, parkingDirections, type LocalTown, type LocalWeather } from "@/data/local-calls";
 import { SaveButton } from "./save-button";
 import { outingUI, visitorOutings } from "@/data/visitor-outings";
 import { homeForLanguage, type VisitorLanguage } from "@/lib/visitor-language";
 import styles from "./local-call.module.css";
+
+const directionLabels: Record<VisitorLanguage, [string, string]> = {
+  en: ["Drive to parking", "Google Maps"],
+  es: ["Ir al estacionamiento", "Google Maps"],
+  de: ["Zum Parkplatz", "Google Maps"],
+  "pt-br": ["Ir ao estacionamento", "Google Maps"],
+  fr: ["Aller au parking", "Google Maps"],
+};
 
 const eventName = "smokies-local-call-change";
 const readSearch = () => window.location.search;
@@ -113,6 +121,12 @@ export function LocalCall({ locale = "en" }: { locale?: VisitorLanguage }) {
                 <span className={styles.stopLabel}>{label}</span>
                 <a href={stop.href} target="_blank" rel="noopener noreferrer">{stop.title}<svg className={styles.arrow} aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg><span className={styles.srOnly}> ({ui.newTab})</span></a>
                 <p>{stop.note}</p>
+                {stop.parkingAddress && (
+                  <a className={styles.directions} href={parkingDirections(stop.parkingAddress)} target="_blank" rel="noopener noreferrer">
+                    <svg className={styles.directionIcon} aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8c0 4-6 9-6 9S4 12 4 8a6 6 0 1 1 12 0Z"/><circle cx="10" cy="8" r="2"/></svg>
+                    {directionLabels[locale][0]}<span className={styles.srOnly}> ({directionLabels[locale][1]}, {ui.newTab})</span>
+                  </a>
+                )}
               </li>
             ))}
           </ol>
