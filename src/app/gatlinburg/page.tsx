@@ -101,6 +101,8 @@ const planningNotes = [
 ];
 
 const nextSteps = [
+  { prompt: "Breakfast at Pancake Pantry?", next: "Hours, menu and parking", href: "/places/pancake-pantry-gatlinburg" },
+  { prompt: "Heading up to Anakeesta?", next: "Opening hours, tickets and parking", href: "/places/anakeesta" },
   {
     prompt: "Need activities?",
     next: "Go to Things To Do",

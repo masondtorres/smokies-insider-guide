@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { places } from "@/data/places";
-import { fieldGuideAlternates, homeAlternates } from "@/lib/visitor-language";
+import { visitReviewedOn } from "@/data/place-visits";
+import { fieldGuideAlternates, homeAlternates, isPlaceVisitSlug, placeVisitAlternates, placeVisitPath, placeVisitSlugs, visitorLanguages } from "@/lib/visitor-language";
 import { indexableRoutes, siteUrl } from "@/lib/site-routes";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -10,12 +11,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const placeRoutes: MetadataRoute.Sitemap = places.map((place) => ({
     url: `${siteUrl}/places/${place.slug}`,
-    lastModified: place.lastVerified,
+    lastModified: isPlaceVisitSlug(place.slug) ? visitReviewedOn : place.lastVerified,
+    ...(isPlaceVisitSlug(place.slug) ? { alternates: { languages: Object.fromEntries(Object.entries(placeVisitAlternates(place.slug)).map(([lang, path]) => [lang, siteUrl + path])) } } : {}),
   }));
 
   const translatedRoutes = [...new Set([...Object.values(homeAlternates), ...Object.values(fieldGuideAlternates)])]
     .filter((path) => path !== "/" && path !== "/field-guide").map((path) => ({
     url: `${siteUrl}${path}`,
   }));
-  return [...staticRoutes, ...translatedRoutes, ...placeRoutes];
+  const translatedVisits = placeVisitSlugs.flatMap((slug) => {
+    const languages = Object.fromEntries(Object.entries(placeVisitAlternates(slug)).map(([lang, path]) => [lang, siteUrl + path]));
+    return visitorLanguages.filter(({ id }) => id !== "en").map(({ id }) => ({
+      url: siteUrl + placeVisitPath(id, slug), lastModified: visitReviewedOn, alternates: { languages },
+    }));
+  });
+  return [...staticRoutes, ...translatedRoutes, ...placeRoutes, ...translatedVisits];
 }
