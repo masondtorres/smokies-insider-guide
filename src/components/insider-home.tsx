@@ -1,3 +1,4 @@
+import { localCallHref, localTowns } from "@/data/local-calls";
 import { LocalCall } from "./local-call";
 import { NewsletterForm } from "./newsletter-form";
 import { getNewsletterConfig } from "@/lib/newsletter";
@@ -5,9 +6,16 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./insider-home.module.css";
 import { visitorHomes } from "@/data/visitor-home";
-import { fieldGuideForLanguage, visitorLanguages, type TranslatedLanguage, type VisitorLanguage } from "@/lib/visitor-language";
+import { fieldGuideForLanguage, homeForLanguage, visitorLanguages, type TranslatedLanguage, type VisitorLanguage } from "@/lib/visitor-language";
 
 const photos = "/images/photos/";
+const townJumpLabel: Record<VisitorLanguage, string> = {
+  en: "Start in a town",
+  es: "Empieza en una localidad",
+  de: "Wähle deinen Startort",
+  "pt-br": "Comece por uma cidade",
+  fr: "Choisissez votre point de départ",
+};
 const quickLinks = [
   { label: "Things to do", type: "compass", href: "/do" },
   { label: "Where to eat", type: "eat", href: "/eat" },
@@ -59,10 +67,18 @@ export default function InsiderHome({ locale = "en" }: { locale?: VisitorLanguag
             </div>{t && <p className={styles.languageNote}>{t.english}</p>}
           </div>
           <figure className={styles.heroPhoto}>
-            <Image src={photos + "oconaluftee-sunrise.webp"} alt={t?.photoAlt ?? "Golden sunrise over layered Smoky Mountain ridges at Oconaluftee Valley Overlook"} fill sizes="(max-width: 760px) 100vw, 54vw" preload />
+            <Image src={photos + "oconaluftee-sunrise.webp"} alt={t?.photoAlt ?? "Golden sunrise over layered Smoky Mountain ridges at Oconaluftee Valley Overlook"} fill sizes="(max-width: 1260px) 96vw, 1184px" preload />
             <figcaption><span>{t?.photoCaption ?? "Sunrise at Oconaluftee Valley Overlook"}</span><small><Link href="/photo-credits">{t?.photoCredit ?? "Photo"}: Thom McManus / National Park Service</Link></small></figcaption>
           </figure>
         </div>
+        <nav className={styles.townJump} aria-labelledby="home-town-jump">
+          <p id="home-town-jump">{townJumpLabel[locale]}</p>
+          <ul>{localTowns.map(({ id, name }) => (
+            <li key={id}><a href={localCallHref(id, "outside", homeForLanguage(locale))}>
+              <span>{name}</span><span aria-hidden="true">↗</span>
+            </a></li>
+          ))}</ul>
+        </nav>
       </section>
 
       <LocalCall locale={locale} />
