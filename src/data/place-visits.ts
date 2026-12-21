@@ -177,6 +177,102 @@ const anakeesta: Record<VisitorLanguage, PageCopy> = {
   ]
 };
 
+const dancingBear: Record<VisitorLanguage, PageCopy> = {
+  "en": [
+    "Dancing Bear Lodge and Bistro in Townsend: cabins, dinner and parking",
+    "Decide whether to book a cabin or just dinner at Dancing Bear in Townsend. Find the two reservation links, posted bistro hours, parking and directions.",
+    "Book your room and your table separately. The bistro lists dinner Tuesday through Sunday from 5 to 9 p.m. Check holiday hours before leaving.",
+    "Reserve a table",
+    "Check lodging availability",
+    "Can I go just for dinner?",
+    "Use the bistro’s dinner reservation page or call 865-336-2138. If you’re staying overnight, reserve dinner separately rather than assuming a room comes with a table.",
+    "What if we’re traveling with a dog?",
+    "The lodge allows pets only in designated cabins. Confirm your exact cabin and the current fee before you book."
+  ],
+  "es": [
+    "Dancing Bear Lodge y Bistro en Townsend: cabañas, cena y estacionamiento",
+    "Distingue la reserva de cabaña de la reserva para cenar. Consulta los horarios del bistró, dónde estacionar y cómo llegar.",
+    "Reserva el alojamiento y la mesa por separado. El bistró anuncia cenas de martes a domingo, de 17:00 a 21:00. Confirma el horario de festivos antes de salir.",
+    "Reservar una mesa",
+    "Consultar disponibilidad de alojamiento",
+    "¿Puedo ir solo a cenar?",
+    "Usa la página de reservas del bistró o llama al 865-336-2138. Si te alojas allí, reserva la cena por separado: la habitación no te garantiza una mesa.",
+    "¿Y si viajamos con un perro?",
+    "El alojamiento admite mascotas únicamente en ciertas cabañas. Confirma cuál te corresponde y la tarifa vigente antes de reservar."
+  ],
+  "de": [
+    "Dancing Bear Lodge und Bistro in Townsend: Hütten, Abendessen und Parken",
+    "Hier findest du getrennte Buchungslinks für Unterkunft und Abendessen, die Öffnungszeiten des Bistros und Hinweise zur Anfahrt.",
+    "Buche Unterkunft und Tisch getrennt. Das Bistro gibt Dienstag bis Sonntag von 17 bis 21 Uhr als Abendöffnungszeit an. Prüfe vor der Abfahrt die Feiertagszeiten.",
+    "Tisch reservieren",
+    "Freie Unterkünfte prüfen",
+    "Kann ich nur zum Abendessen kommen?",
+    "Nutze die Reservierungsseite des Bistros oder rufe unter 865-336-2138 an. Auch als Übernachtungsgast solltest du separat einen Tisch reservieren.",
+    "Was gilt, wenn wir mit Hund reisen?",
+    "Haustiere sind nur in ausgewiesenen Hütten erlaubt. Kläre vor der Buchung, welche Hütte du bekommst und welche Gebühr aktuell gilt."
+  ],
+  "pt-br": [
+    "Dancing Bear Lodge e Bistrô em Townsend: cabanas, jantar e estacionamento",
+    "Veja onde reservar uma cabana ou só uma mesa, além do horário divulgado pelo bistrô, do estacionamento e da rota.",
+    "Reserve a hospedagem e a mesa separadamente. O bistrô informa que serve jantar de terça a domingo, das 17h às 21h. Confira o horário em feriados antes de sair.",
+    "Reservar uma mesa",
+    "Consultar disponibilidade de hospedagem",
+    "Posso ir só para jantar?",
+    "Use a página de reservas do bistrô ou ligue para 865-336-2138. Mesmo se for se hospedar no local, reserve o jantar à parte, sem contar com uma mesa incluída.",
+    "E se estivermos viajando com um cachorro?",
+    "Só algumas cabanas aceitam animais de estimação. Confirme a cabana específica e o valor da taxa antes de reservar."
+  ],
+  "fr": [
+    "Dancing Bear Lodge et Bistro à Townsend : chalets, dîner et stationnement",
+    "Retrouvez les réservations distinctes pour le chalet et le dîner, ainsi que les horaires du bistro, le stationnement et l’itinéraire.",
+    "Réservez l’hébergement et la table séparément. Le bistro indique un service du mardi au dimanche, de 17 h à 21 h. Vérifiez les horaires les jours fériés avant de partir.",
+    "Réserver une table",
+    "Vérifier les disponibilités d’hébergement",
+    "Peut-on venir uniquement dîner ?",
+    "Utilisez la page de réservation du bistro ou appelez le 865-336-2138. Même si vous dormez sur place, réservez votre table séparément.",
+    "Et si nous voyageons avec un chien ?",
+    "Seuls certains chalets acceptent les animaux. Confirmez le chalet qui vous sera attribué et le tarif actuel avant de réserver."
+  ]
+};
+
+export const townsendVisitLabels: Record<VisitorLanguage, [kicker: string, parkingLink: string, parkingTitle: string, parkingBody: string, guide: string]> = {
+  "en": [
+    "Townsend visitor guide",
+    "Parking policy",
+    "Which lot should I use?",
+    "The lodge lists complimentary parking and directs overnight guests with oversized vehicles to the Bistro’s main lot. If you need a step-free route, call ahead to ask which parking spot and entrance to use.",
+    "Townsend field guide"
+  ],
+  "es": [
+    "Guía de Townsend",
+    "Normas de estacionamiento",
+    "¿Dónde conviene estacionar?",
+    "El alojamiento indica que el estacionamiento es gratuito y dirige a los huéspedes con vehículos grandes al lote principal del bistró. Si necesitas un recorrido sin escalones, llama antes para preguntar qué entrada y plaza usar.",
+    "Guía práctica de Townsend"
+  ],
+  "de": [
+    "Besuchstipps für Townsend",
+    "Parkregeln",
+    "Welcher Parkplatz passt?",
+    "Die Lodge nennt kostenlose Parkplätze und verweist Übernachtungsgäste mit großen Fahrzeugen auf den Hauptparkplatz des Bistros. Wenn du einen stufenlosen Zugang brauchst, frage vorher nach dem geeigneten Stellplatz und Eingang.",
+    "Praktischer Townsend-Reiseführer"
+  ],
+  "pt-br": [
+    "Guia de Townsend",
+    "Política de estacionamento",
+    "Qual estacionamento devo usar?",
+    "A pousada informa que o estacionamento é gratuito e orienta hóspedes com veículos grandes a usarem o estacionamento principal do bistrô. Se precisar de acesso sem degraus, ligue antes para saber qual vaga e entrada usar.",
+    "Guia prático de Townsend"
+  ],
+  "fr": [
+    "Guide de visite de Townsend",
+    "Règles de stationnement",
+    "Quel parking choisir ?",
+    "Le lodge annonce un stationnement gratuit et oriente les clients hébergés avec un véhicule hors gabarit vers le parking principal du bistro. Si vous avez besoin d’un accès sans marches, appelez avant de partir pour connaître la place et l’entrée adaptées.",
+    "Guide pratique de Townsend"
+  ]
+};
+
 export const visitReviewedOn = "2026-12-20";
 export const visitSources = {
   "pancake-pantry-gatlinburg": {
@@ -187,6 +283,15 @@ export const visitSources = {
     secondary: "https://pancakepantry.com/menus/",
     extraSource: "https://pancakepantry.com/",
     copy: pantry,
+  },
+  "dancing-bear-lodge": {
+    name: "Dancing Bear Lodge",
+    type: "LodgingBusiness",
+    street: "7140 E. Lamar Alexander Pkwy",
+    primary: "https://dancingbearlodge.com/dining/reservations/",
+    secondary: "https://dancingbearlodge.com/lodging/bookings/",
+    extraSource: "https://dancingbearlodge.com/contact/",
+    copy: dancingBear,
   },
   anakeesta: {
     name: "Anakeesta",
