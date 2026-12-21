@@ -1,3 +1,5 @@
+import { EditorialPhoto } from "@/components/editorial-photo";
+import { editorialPhotos } from "@/data/editorial-photos";
 import Link from "next/link";
 
 const baseFit = [
@@ -133,14 +135,19 @@ const nextSteps = [
 export default function GatlinburgPage() {
   return (
     <main className="destination-page">
-<section className="destination-hero">
-        <p className="eyebrow">Gatlinburg guide</p>
+<section className="destination-hero has-editorial-photo">
+        <div className="destination-hero-copy">
+          <p className="eyebrow">Gatlinburg guide</p>
         <h1>Gatlinburg Smokies Planning Guide</h1>
         <p>
           Gatlinburg works best when you want walkability, downtown energy and
           quick access to the National Park side of the Smokies. It can also
           punish rushed plans because parking, crowds and tight movement matter.
         </p>
+          <p className="editorial-first-move"><strong>First move:</strong> Park once if the group can walk comfortably. If someone needs shorter walks or fewer hills, choose one block of downtown before picking a lot.</p>
+          <Link className="editorial-route-link" href="/gatlinburg-without-walking-too-much">Plan a shorter walk</Link>
+        </div>
+        <EditorialPhoto photo={editorialPhotos.gatlinburg} />
       </section>
 
       <section className="destination-section comparison-section">

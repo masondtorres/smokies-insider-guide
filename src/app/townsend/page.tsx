@@ -1,3 +1,5 @@
+import { EditorialPhoto } from "@/components/editorial-photo";
+import { editorialPhotos } from "@/data/editorial-photos";
 import Link from "next/link";
 
 const baseFit = [
@@ -146,8 +148,9 @@ const nextSteps = [
 export default function TownsendPage() {
   return (
     <main className="destination-page">
-<section className="destination-hero">
-        <p className="eyebrow">Townsend guide</p>
+<section className="destination-hero has-editorial-photo">
+        <div className="destination-hero-copy">
+          <p className="eyebrow">Townsend guide</p>
         <h1>Townsend Smokies Planning Guide</h1>
         <p>
           Townsend works best when you want a quieter Smokies base, slower
@@ -155,6 +158,10 @@ export default function TownsendPage() {
           not the best fit if your whole trip is built around packed attraction
           days.
         </p>
+          <p className="editorial-first-move"><strong>First move:</strong> Pick a river stop or the Cades Cove loop as your anchor. Check road conditions first, and don’t count on a river stop being suitable for wading.</p>
+          <Link className="editorial-route-link" href="/cades-cove">Plan a Cades Cove visit</Link>
+        </div>
+        <EditorialPhoto photo={editorialPhotos.wye} />
       </section>
 
       <section className="destination-section comparison-section">

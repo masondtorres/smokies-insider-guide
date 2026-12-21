@@ -1,43 +1,40 @@
 .page {
-  --ink:#20382c;
-  --cream:#f6efe1;
-  --rule:#d6c7ac;
-  max-width:71rem;
+  width:var(--shell);
   margin-inline:auto;
-  padding:clamp(1rem,3.5vw,3rem);
+  padding:clamp(1.25rem,4vw,3.5rem) 0;
   color:var(--ink);
 }
 .hero {
   display:grid;
   grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);
   background:var(--cream);
-  border:1px solid var(--rule);
-  border-radius:.9rem;
+  border:1px solid var(--line);
+  border-radius:var(--hero-radius);
   overflow:hidden;
 }
 .intro {padding:clamp(1.2rem,3.3vw,2.8rem); align-self:center}
-.kicker {font-weight:750;color:#715427;font-size:.79rem;text-transform:uppercase;letter-spacing:.12em;margin:0}
+.kicker {font-weight:750;color:var(--pine);font-size:.79rem;text-transform:uppercase;letter-spacing:.12em;margin:0}
 .hero h1 {font-size:clamp(2rem,4.1vw,3.12rem);line-height:1.06;margin:.6rem 0 .9rem;letter-spacing:-.025em;overflow-wrap:anywhere}
 .answer {font-size:clamp(1.08rem,2vw,1.36rem);line-height:1.5;font-weight:650;max-width:55ch;margin:0}
 .address {margin:.9rem 0 0;font-variant-numeric:lining-nums}
 .actions,.next {display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-top:1.1rem}
-.actions a,.next a {display:flex;align-items:center;min-height:44px;padding:.58rem .82rem;border:1px solid #315b47;border-radius:.45rem;color:var(--ink);text-decoration:underline;text-underline-offset:.16em;line-height:1.3;overflow-wrap:anywhere}
-.actions a.primary {background:#284d38;color:#fff;font-weight:750}
-.actions a:hover,.next a:hover {background:#e7e0cc;color:#182e20}
-.actions a.primary:hover {background:#1a3828;color:#fff}
+.actions a,.next a {display:flex;align-items:center;min-height:44px;padding:.58rem .82rem;border:1px solid var(--line-strong);border-radius:.45rem;color:var(--ink);text-decoration:underline;text-underline-offset:.16em;line-height:1.3;overflow-wrap:anywhere}
+.actions a.primary {background:var(--pine);color:#fff;font-weight:750}
+.actions a:hover,.next a:hover {background:var(--stone);color:#182e20}
+.actions a.primary:hover {background:var(--pine-deep);color:#fff}
 .page a:focus-visible {outline:3px solid #a64f00;outline-offset:3px}
-.photo {display:grid;grid-template-rows:minmax(14rem,1fr) auto;background:#233c30;margin:0;min-width:0;color:#fff}
+.photo {display:grid;grid-template-rows:minmax(14rem,1fr) auto;background:var(--pine-deep);margin:0;min-width:0;color:#fff}
 .frame {position:relative;min-height:14rem}
 .frame img {object-fit:cover}
 .photo figcaption {padding:.65rem .9rem;font-size:.85rem;color:#fcf4e4}
 .hero .photo figcaption a {color:#fcf4e4!important;text-decoration:underline;text-underline-offset:.13em}
 .grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem;margin-top:1.45rem}
-.grid>div {padding:.85rem 0;border-top:2px solid #987140}
+.grid>div {padding:.85rem 0;border-top:2px solid var(--gold)}
 .grid h2 {font-size:1.31rem;line-height:1.2;margin:0 0 .55rem}
 .grid p {margin:.45rem 0;line-height:1.56}
-.grid a,.source a {color:#215537;text-decoration:underline;text-underline-offset:.16em}
+.grid a,.source a {color:var(--pine);text-decoration:underline;text-underline-offset:.16em}
 .save {margin-top:.75rem}
-.source {font-size:.92rem;border-top:1px solid var(--rule);margin-top:1.2rem;padding-top:.8rem}
+.source {font-size:.92rem;border-top:1px solid var(--line);margin-top:1.2rem;padding-top:.8rem}
 @media(max-width:720px){
   .hero,.grid {grid-template-columns:1fr}
   .frame {aspect-ratio:16/8;min-height:0}

@@ -1,3 +1,5 @@
+import { EditorialPhoto } from "@/components/editorial-photo";
+import { editorialPhotos } from "@/data/editorial-photos";
 import Link from "next/link";
 
 const baseFit = [
@@ -143,8 +145,9 @@ const nextSteps = [
 export default function SeviervillePage() {
   return (
     <main className="destination-page">
-<section className="destination-hero">
-        <p className="eyebrow">Sevierville guide</p>
+<section className="destination-hero has-editorial-photo">
+        <div className="destination-hero-copy">
+          <p className="eyebrow">Sevierville guide</p>
         <h1>Sevierville Smokies Planning Guide</h1>
         <p>
           Sevierville works best when you want gateway access, shopping, local
@@ -152,6 +155,10 @@ export default function SeviervillePage() {
           deeper into the Smokies. It can also stretch the day if you
           underestimate drive time between stops.
         </p>
+          <p className="editorial-first-move"><strong>First move:</strong> Start around the courthouse if you want downtown. If shopping is the main event, keep your next stop on the same side of town rather than crossing back for lunch.</p>
+          <Link className="editorial-route-link" href="/?town=sevierville&weather=outside#local-picks">Get a Sevierville outing</Link>
+        </div>
+        <EditorialPhoto photo={editorialPhotos.courthouse} />
       </section>
 
       <section className="destination-section comparison-section">

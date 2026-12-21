@@ -1,8 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Category } from "@/data/cards";
 import { cardsFor, categoryInfo } from "@/data/cards";
 import { GuideCard } from "./guide-card";
+import { EditorialPhoto } from "./editorial-photo";
+import { editorialPhotos } from "@/data/editorial-photos";
 
 type DecisionRow = {
   situation: string;
@@ -258,13 +259,13 @@ const pageHelp: Record<Category, PageHelp> = {
 };
 
 const categoryPhotos = {
-  go: { file: "kuwohi-east-view", caption: "View east from Kuwohi", credit: "Acroterion · CC BY-SA 4.0" },
-  do: { file: "ramsey-cascades", caption: "Ramsey Cascades", credit: "National Park Service" },
-  see: { file: "kuwohi-east-view", caption: "View east from Kuwohi", credit: "Acroterion · CC BY-SA 4.0" },
-  stay: { file: "historic-appalachian-cabins", caption: "Historic Appalachian cabins", credit: "TVA / National Archives" },
-  eat: { file: "cades-cove-gregg-cable-house", caption: "Gregg-Cable House, Cades Cove", credit: "National Park Service" },
-  deals: { file: "cades-cove-autumn", caption: "Fall in Cades Cove", credit: "National Park Service" },
-} satisfies Record<Category, { file: string; caption: string; credit: string }>;
+  go: editorialPhotos.cove,
+  do: editorialPhotos.cascades,
+  see: editorialPhotos.ridge,
+  stay: editorialPhotos.cabin,
+  eat: editorialPhotos.mill,
+  deals: editorialPhotos.ogle,
+};
 
 const categoryStarts: Record<Category, ResourceLink[]> = {
   eat: [
@@ -331,10 +332,7 @@ export function CategoryPage({ category, embedded = false }: { category: Categor
               <Title>{info.title}</Title>
               <p>{info.intro}</p>
             </div>
-            <figure className="category-hero-visual">
-              <Image src={`/images/photos/${photo.file}.webp`} alt="" fill sizes="(max-width: 767px) 90vw, (max-width: 1260px) 42vw, 31rem" />
-              <figcaption>{photo.caption} · <Link href="/photo-credits">{photo.credit}</Link></figcaption>
-            </figure>
+            <EditorialPhoto photo={photo} />
           </div>
         </section>
 

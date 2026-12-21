@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { editorialPhotos } from "@/data/editorial-photos";
 
 export const metadata: Metadata = {
   title: "Photo Credits",
@@ -8,7 +9,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/photo-credits" },
 };
 
-const photos = [
+const photos: Array<{ place: string; use: string; credit: string; rights: string; source?: string; license?: string }> = [
+  ...[editorialPhotos.gatlinburg, editorialPhotos.wheel, editorialPhotos.courthouse, editorialPhotos.wye, editorialPhotos.mill].map(
+    ({ caption, credit, rights, source, license }) => ({
+      place: caption, use: "Town or category guide, resized, compressed and cropped for web display",
+      credit, rights, source, license,
+    }),
+  ),
   {
     place: "Autumn colors 2023 on Newfound Gap Road",
     use: "Homepage hero, resized, compressed and cropped for web display",
@@ -19,13 +26,13 @@ const photos = [
   },
   {
     place: "Cades Cove split-rail fences and autumn ridges",
-    use: "Legacy field-guide background",
+    use: "Go category and legacy Field Guide background",
     credit: "National Park Service",
     rights: "U.S. government work, public domain",
   },
   {
     place: "Gregg-Cable House, Cades Cove",
-    use: "Eat, homepage, Field Guide and historic-structure pages",
+    use: "Homepage, Field Guide and historic-structure pages",
     credit: "National Park Service",
     rights: "U.S. government work, public domain",
   },
@@ -37,7 +44,7 @@ const photos = [
   },
   {
     place: 'Noah "Bud" Ogle Cabin',
-    use: "Inner-page heroes",
+    use: "Deals category hero and other guide pages",
     credit: "National Park Service",
     rights: "U.S. government work, public domain",
   },
