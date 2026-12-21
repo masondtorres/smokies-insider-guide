@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useId, useRef, useSyncExternalStore } from "react";
 import { isVisitorLanguage, languageChangeEvent, languageLink, languageOfPath, languagePreferenceKey, visitorLanguages, type VisitorLanguage } from "@/lib/visitor-language";
 import styles from "./visitor-language-switcher.module.css";
 
@@ -36,31 +36,88 @@ export function useVisitorLanguage() {
 
 const names = { en: "Language", es: "Idioma", de: "Sprache", "pt-br": "Idioma", fr: "Langue" };
 
-export function VisitorLanguageSwitcher({ pathname }: { pathname: string }) {
+export function VisitorLanguageSwitcher({
+  pathname,
+  open,
+  onOpenChange,
+}: {
+  pathname: string;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
   const active = languageOfPath(pathname);
+  const current = visitorLanguages.find(({ id }) => id === active);
+  const label = names[active ?? "en"];
+  const panelId = useId();
+  const switcherRef = useRef<HTMLElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => { if (active && active !== "en") remember(active); }, [active]);
+  useEffect(() => {
+    if (!open) return;
+    function closeOnOutsidePress(event: PointerEvent) {
+      if (event.target instanceof Node && !switcherRef.current?.contains(event.target)) {
+        onOpenChange(false);
+      }
+    }
+    document.addEventListener("pointerdown", closeOnOutsidePress);
+    return () => document.removeEventListener("pointerdown", closeOnOutsidePress);
+  }, [open, onOpenChange]);
+
   return (
-    <nav className={styles.row} aria-label={names[active ?? "en"]} lang={visitorLanguages.find(({ id }) => id === active)?.tag ?? "en"}>
-      <span className={styles.label}>{names[active ?? "en"]}</span>
-      <div className={styles.options}>
-        {visitorLanguages.map(({ id, label, name, tag }) => (
-          <Link
-            key={id}
-            href={languageLink(id, pathname, "", "")}
-            hrefLang={tag}
-            lang={tag}
-            aria-label={name}
-            aria-current={active === id ? "page" : undefined}
-            onClick={(event) => {
-              if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-              event.preventDefault();
-              remember(id);
-              if (active === id) return;
-              window.location.assign(languageLink(id, pathname, window.location.search, window.location.hash));
-            }}
-          >{label}</Link>
-        ))}
-      </div>
-    </nav>
+    <div className={styles.row}>
+      <nav
+        ref={switcherRef}
+        className={styles.switcher}
+        aria-label={label}
+        lang={current?.tag ?? "en"}
+        onBlur={(event) => {
+          if (open && !event.currentTarget.contains(event.relatedTarget)) onOpenChange(false);
+        }}
+        onKeyDown={(event) => {
+          if (!open || event.key !== "Escape") return;
+          event.preventDefault();
+          event.stopPropagation();
+          onOpenChange(false);
+          buttonRef.current?.focus();
+        }}
+      >
+        <button
+          type="button"
+          className={styles.toggle}
+          ref={buttonRef}
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => onOpenChange(!open)}
+        >
+          {label}
+          {current ? <span className={styles.code} aria-hidden="true">{current.label}</span> : null}
+          <span className={styles.chevron} aria-hidden="true" />
+        </button>
+        <ul className={styles.options} id={panelId} hidden={!open}>
+          {visitorLanguages.map(({ id, name, tag }) => (
+            <li key={id}>
+              <Link
+                href={languageLink(id, pathname, "", "")}
+                hrefLang={tag}
+                lang={tag}
+                aria-current={active === id ? "page" : undefined}
+                onClick={(event) => {
+                  if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+                  event.preventDefault();
+                  remember(id);
+                  onOpenChange(false);
+                  if (active === id) {
+                    buttonRef.current?.focus();
+                    return;
+                  }
+                  window.location.assign(languageLink(id, pathname, window.location.search, window.location.hash));
+                }}
+              >{name}</Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
   );
 }

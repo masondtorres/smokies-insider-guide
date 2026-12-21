@@ -51,7 +51,9 @@ body { background: #fff; }
 .standard-site-header { background: #fff; color: var(--ink); border-color: var(--line); backdrop-filter: none; }
 .standard-site-header .standard-site-brand, .standard-site-header .standard-site-nav a { color: var(--ink) !important; }
 .standard-site-header .standard-site-nav a:hover, .standard-site-header .standard-site-nav a[aria-current="page"] { color: var(--pine) !important; }
-.standard-site-header .menu-toggle { color: var(--ink); border-color: var(--line-strong); }
+.standard-site-header .menu-toggle { color: #fff; background: #893a22; border-color: #893a22; padding-inline: .6rem; }
+.standard-site-header .menu-toggle:hover, .standard-site-header .menu-toggle[aria-expanded="true"] { background: #6f2f1c; border-color: #6f2f1c; }
+.standard-site-header .menu-toggle:focus-visible { outline: 3px solid #214936; outline-offset: 2px; }
 .standard-site-header-inner, .standard-site-nav, .standard-site-footer-inner, .standard-site-footer-bottom { width: var(--shell); }
 .standard-site-tagline { display: none; }
 .standard-site-nav-shell { border: 0; }

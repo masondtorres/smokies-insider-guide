@@ -77,6 +77,7 @@ export function GlobalSiteHeader() {
 
 function HeaderForPath({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
+  const [languageOpen, setLanguageOpen] = useState(false);
   const visitorLanguage = useVisitorLanguage();
   const visitorHome = homeForLanguage(visitorLanguage);
   const navHref = (href: string) => href === "/field-guide" ? fieldGuideForLanguage(visitorLanguage) : href;
@@ -141,7 +142,10 @@ function HeaderForPath({ pathname }: { pathname: string }) {
               className="menu-toggle"
               aria-expanded={open}
               aria-controls={drawerId}
-              onClick={() => setOpen((value) => !value)}
+              onClick={() => {
+                setLanguageOpen(false);
+                setOpen((value) => !value);
+              }}
             >
               {open ? "Close" : "Menu"}
             </button>
@@ -149,7 +153,14 @@ function HeaderForPath({ pathname }: { pathname: string }) {
         </div>
       </div>
 
-      <VisitorLanguageSwitcher pathname={pathname} />
+      <VisitorLanguageSwitcher
+        pathname={pathname}
+        open={languageOpen}
+        onOpenChange={(value) => {
+          if (value) setOpen(false);
+          setLanguageOpen(value);
+        }}
+      />
 
       {open ? (
         <button
