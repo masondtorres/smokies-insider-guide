@@ -15,7 +15,7 @@ export const visitorHomes: Record<TranslatedLanguage, VisitorHome> = {
     description: "Elige una salida de tres horas en las Smokies: dónde estacionar, qué hacer y dónde comer. Cambia al plan de lluvia cuando quieras.",
     hero: ["Guía Smoky Insider", "Toma el desvío que vale la pena.", "Un paseo junto al río en vez de otra vuelta por la Parkway. Una visita bajo techo si llueve a cántaros. Empieza con un buen plan y consulta los mapas, el estacionamiento y las ofertas."],
     action: "Encuentra tu próxima parada", fieldGuide: "Abre la guía de la zona",
-    photoAlt: "Amanecer dorado sobre las montañas desde el mirador del valle de Oconaluftee", photoCaption: "Amanecer en el mirador del valle de Oconaluftee", photoCredit: "Foto", quickLabel: "Explora por tema",
+    photoAlt: "Una curva de Newfound Gap Road entre árboles dorados y montañas al fondo", photoCaption: "Newfound Gap Road en otoño", photoCredit: "Foto", quickLabel: "Explora por tema",
     quick: ["Qué hacer", "Dónde comer", "Paisajes y miradores", "Eventos", "Ofertas y visitas gratuitas", "Mapas y tranvías"],
     useful: ["Lo esencial", "Ahórrate un viaje en vano.", "Tres cosas que vale la pena consultar antes de salir."],
     cards: [
@@ -36,7 +36,7 @@ export const visitorHomes: Record<TranslatedLanguage, VisitorHome> = {
     description: "Plane drei Stunden in den Smokies: mit Parkplatz, Ausflugsziel und einem Essen in der Nähe. Für vier Orte gibt es auch einen Regenplan.",
     hero: ["Smoky Insider", "Ein Umweg, der sich lohnt.", "Ein Spaziergang am Fluss statt noch einer Runde auf dem Parkway. Ein Ziel unter Dach, wenn es schüttet. Such dir einen Ausflug aus und schau dann nach Karten, Parkplätzen und Angeboten."],
     action: "Finde deinen nächsten Stopp", fieldGuide: "Zum Reiseführer",
-    photoAlt: "Goldener Sonnenaufgang über Bergkämmen am Aussichtspunkt im Oconaluftee Valley", photoCaption: "Sonnenaufgang am Oconaluftee Valley Overlook", photoCredit: "Foto", quickLabel: "Nach Thema entdecken",
+    photoAlt: "Eine Kurve der Newfound Gap Road zwischen goldenen Herbstbäumen und fernen Bergkämmen", photoCaption: "Newfound Gap Road im Herbst", photoCredit: "Foto", quickLabel: "Nach Thema entdecken",
     quick: ["Aktivitäten", "Essen gehen", "Aussichtspunkte", "Veranstaltungen", "Angebote und Gratisziele", "Karten und Trolleys"],
     useful: ["Praktisch für unterwegs", "Spar dir eine unnötige Fahrt.", "Drei Dinge, die du vor der Abfahrt prüfen solltest."],
     cards: [
@@ -57,7 +57,7 @@ export const visitorHomes: Record<TranslatedLanguage, VisitorHome> = {
     description: "Escolha um passeio de três horas nas Smokies com estacionamento, uma atração e um lugar para comer. Se chover, troque de plano.",
     hero: ["Guia Smoky Insider", "Faça um desvio que vale a pena.", "Uma caminhada à beira do rio em vez de mais uma volta pela Parkway. Um programa coberto quando cair um temporal. Escolha um bom passeio e confira mapas, estacionamento e ofertas."],
     action: "Escolha sua próxima parada", fieldGuide: "Abra o guia da região",
-    photoAlt: "Nascer do sol dourado sobre as montanhas, visto do mirante do vale de Oconaluftee", photoCaption: "Nascer do sol no mirante do vale de Oconaluftee", photoCredit: "Foto", quickLabel: "Explore por tema",
+    photoAlt: "Uma curva da Newfound Gap Road entre árvores douradas e montanhas ao fundo", photoCaption: "Newfound Gap Road no outono", photoCredit: "Foto", quickLabel: "Explore por tema",
     quick: ["O que fazer", "Onde comer", "Mirantes e paisagens", "Eventos", "Ofertas e passeios gratuitos", "Mapas e trolleys"],
     useful: ["O que vale conferir", "Evite uma viagem perdida.", "Três coisas que vale a pena consultar antes de sair."],
     cards: [
@@ -78,7 +78,7 @@ export const visitorHomes: Record<TranslatedLanguage, VisitorHome> = {
     description: "Choisissez une sortie de trois heures dans les Smokies avec une idée de visite, où vous garer et où manger. Passez au programme pluie si besoin.",
     hero: ["Guide Smoky Insider", "Prenez le détour qui en vaut la peine.", "Une balade au bord de l’eau plutôt qu’un tour de plus sur la Parkway. Une visite à l’abri s’il pleut à verse. Choisissez une bonne sortie, puis consultez les cartes, les parkings et les bons plans."],
     action: "Choisir ma prochaine sortie", fieldGuide: "Ouvrir le guide pratique",
-    photoAlt: "Lever de soleil doré sur les crêtes depuis le belvédère de la vallée d’Oconaluftee", photoCaption: "Lever de soleil au belvédère de la vallée d’Oconaluftee", photoCredit: "Photo", quickLabel: "Explorer par thème",
+    photoAlt: "Un virage de Newfound Gap Road entre les arbres dorés et les montagnes au loin", photoCaption: "Newfound Gap Road en automne", photoCredit: "Photo", quickLabel: "Explorer par thème",
     quick: ["Que faire", "Où manger", "Points de vue", "Événements", "Offres et sorties gratuites", "Cartes et navettes"],
     useful: ["À garder sous la main", "Évitez un trajet pour rien.", "Trois choses à vérifier avant de prendre la route."],
     cards: [
