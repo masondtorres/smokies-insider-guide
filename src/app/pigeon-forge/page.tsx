@@ -1,3 +1,5 @@
+import { EditorialPhoto } from "@/components/editorial-photo";
+import { editorialPhotos } from "@/data/editorial-photos";
 import Link from "next/link";
 
 const baseFit = [
@@ -138,14 +140,19 @@ const nextSteps = [
 export default function PigeonForgePage() {
   return (
     <main className="destination-page">
-<section className="destination-hero">
-        <p className="eyebrow">Pigeon Forge guide</p>
+<section className="destination-hero has-editorial-photo">
+        <div className="destination-hero-copy">
+          <p className="eyebrow">Pigeon Forge guide</p>
         <h1>Pigeon Forge Smokies Planning Guide</h1>
         <p>
           Pigeon Forge works best when you want family attractions, shows,
           Dollywood days and Parkway stops. It can also punish overpacked plans
           because traffic, ticket timing and drive time matter.
         </p>
+          <p className="editorial-first-move"><strong>First move:</strong> Decide whether Dollywood is the day or The Island is the evening. Plan meals around that choice so you aren’t crossing the Parkway for every stop.</p>
+          <Link className="editorial-route-link" href="/dollywood-day-plan">Build a Dollywood day</Link>
+        </div>
+        <EditorialPhoto photo={editorialPhotos.wheel} />
       </section>
 
       <section className="destination-section comparison-section">

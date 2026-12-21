@@ -1,15 +1,15 @@
 .page{width:var(--shell);margin-inline:auto;padding:clamp(1.2rem,4vw,3.5rem) 0 4rem;color:var(--ink)}
 .page p{margin:0}
 .page :is(h1,h2,h3){margin:0;letter-spacing:-.037em;font-weight:780}
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);min-height:25rem;border-radius:1.55rem;overflow:hidden;background:var(--pine-deep);color:#e6f1ed}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);min-height:25rem;border-radius:var(--hero-radius);overflow:hidden;background:var(--pine-deep);color:#e6f1ed}
 .heroCopy{padding:clamp(1.45rem,5vw,4rem);align-self:center}
 .eyebrow{font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;color:var(--pine)}
-.hero .eyebrow,.park .eyebrow{color:#ffc78e}
-.hero h1{font-size:clamp(2.65rem,6.2vw,5.2rem);line-height:.98;color:#fff;margin-top:.45rem;text-wrap:balance}
+.hero .eyebrow,.park .eyebrow{color:var(--gold-soft)}
+.hero h1{font-weight:650;font-size:clamp(2.65rem,6.2vw,5.2rem);line-height:.98;color:#fff;margin-top:.45rem;text-wrap:balance}
 .hero h1+p{color:#e6f1ed;font-size:clamp(1.03rem,2vw,1.25rem);max-width:31ch;margin-top:.85rem}
 .jumps{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.24rem}
 .hero .jumps a{display:inline-flex;align-items:center;min-height:44px;border:1px solid #adcbc4;border-radius:999px;padding:.35rem .8rem;color:#fff!important;font-size:.94rem;font-weight:750;text-decoration:none}
-.hero .jumps a:hover,.hero .jumps a:focus-visible{color:var(--pine-deep)!important;background:#ffcf9d;border-color:#ffcf9d}
+.hero .jumps a:hover,.hero .jumps a:focus-visible{color:var(--pine-deep)!important;background:var(--gold-soft);border-color:var(--gold-soft)}
 .photo{min-height:14rem;position:relative;margin:0;isolation:isolate;background:#2d4a42}
 .photo img{object-fit:cover;object-position:50% 45%}
 .photo figcaption{position:absolute;bottom:0;inset-inline:0;padding:2.8rem 1.2rem .85rem;background:linear-gradient(transparent,#071e24e8);color:#fff;font-weight:700;font-size:.92rem}
