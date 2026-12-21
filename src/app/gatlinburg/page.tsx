@@ -146,6 +146,7 @@ export default function GatlinburgPage() {
         </p>
           <p className="editorial-first-move"><strong>First move:</strong> Park once if the group can walk comfortably. If someone needs shorter walks or fewer hills, choose one block of downtown before picking a lot.</p>
           <Link className="editorial-route-link" href="/gatlinburg-without-walking-too-much">Plan a shorter walk</Link>
+          <Link className="editorial-route-link" href="/field-guide#gatlinburg-starter">Gatlinburg Starter Pack</Link>
         </div>
         <EditorialPhoto photo={editorialPhotos.gatlinburg} />
       </section>
