@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Photo Credits",
   description:
-    "Photography sources and licenses used on Smokies Insider, including National Park Service public-domain images, NARA, and credited Wikimedia work.",
+    "Photography sources and licenses used on Smoky Insider, including National Park Service public-domain images, NARA, and credited Wikimedia work.",
   alternates: { canonical: "/photo-credits" },
 };
 
@@ -62,7 +62,7 @@ export default function PhotoCreditsPage() {
       <p className="si-kicker">Rights and sources</p>
       <h1>Photo credits</h1>
       <p>
-        Smokies Insider uses real photographs of Great Smoky Mountains National Park and nearby historic structures. Images are not decorative stock of other mountain ranges. Files may be compressed or cropped for the web; they are not presented as current live conditions.
+        Smoky Insider uses real photographs of Great Smoky Mountains National Park and nearby historic structures. Images are not decorative stock of other mountain ranges. Files may be compressed or cropped for the web; they are not presented as current live conditions.
       </p>
       <div className="si-decision-list" style={{ marginTop: 28 }}>
         {photos.map((photo) => (

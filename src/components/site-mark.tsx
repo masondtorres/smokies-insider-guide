@@ -8,7 +8,7 @@ export function SiteIdentity({ compact = false }: { compact?: boolean }) {
   return (
     <span className={compact ? "site-identity site-identity-compact" : "site-identity"}>
       <SiteMark className="site-identity-mark" />
-      <span className="site-identity-text">Smokies Insider <small className="wordmark-guide">Guide</small></span>
+      <span className="site-identity-text">Smoky Insider</span>
     </span>
   );
 }

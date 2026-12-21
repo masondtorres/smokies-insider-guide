@@ -4,9 +4,9 @@ import { BusinessPageShell, BusinessPathLinks } from "@/components/business-inta
 import { ContactForm } from "@/components/contact-form";
 
 export const metadata: Metadata = {
-  title: "Advertise With Smokies Insider",
+  title: "Advertise With Smoky Insider",
   description:
-    "Request labeled local visibility on independent Smokies Insider. Paid placement never buys editorial judgment, safety claims or rankings.",
+    "Request labeled local visibility on independent Smoky Insider. Paid placement never buys editorial judgment, safety claims or rankings.",
   alternates: { canonical: "/advertise" },
 };
 

@@ -65,7 +65,7 @@ export default function InsiderHome({ locale = "en" }: { locale?: VisitorLanguag
       <section className={styles.heroWrap} aria-labelledby="home-heading">
         <div className={styles.hero}>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>{t?.hero[0] ?? "Smokies Insider Guide"}</p>
+            <p className={styles.eyebrow}>{t?.hero[0] ?? "Smoky Insider"}</p>
             <h1 id="home-heading">{t?.hero[1] ?? "Take the good detour."}</h1>
             <p>{homeRouteCopy[locale][0]}</p>
             <div className={styles.heroActions}>

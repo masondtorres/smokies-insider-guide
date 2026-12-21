@@ -420,7 +420,7 @@ export default function SmokiesWithToddlersPage() {
           <p className="eyebrow">Local businesses</p>
           <h2 id="toddler-business-title">Have an easy stop or family offer for parents with young kids?</h2>
           <p>
-            Smokies Insider will eventually feature useful local options
+            Smoky Insider will eventually feature useful local options
             that help families plan better.
           </p>
         </div>

@@ -3,7 +3,7 @@ import { PolicyPage } from "@/components/PolicyPage";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How browser-saved My Plan data and site analytics are handled by Smokies Insider.",
+  description: "How browser-saved My Plan data and site analytics are handled by Smoky Insider.",
 };
 
 export default function PrivacyPage() {
@@ -13,8 +13,8 @@ export default function PrivacyPage() {
     "Clearing browser storage removes the saved plan.",
     "Vercel Web Analytics collects aggregate page-view information for site performance reporting.",
     "Google Analytics is enabled with Measurement ID G-MPRKPD95C1 to measure page views, traffic sources and engagement. Google Analytics may use cookies or similar identifiers under Google's policies.",
-    "Smokies Insider does not intentionally send names, email addresses, contact-message bodies or saved-plan content to Google Analytics as analytics event properties.",
-    "If you join the email list, Smokies Insider sends the email address you supply to Resend to manage your subscription. You can unsubscribe using the link in each newsletter. You do not need to join to use the trip planner or read the parking guide.",
+    "Smoky Insider does not intentionally send names, email addresses, contact-message bodies or saved-plan content to Google Analytics as analytics event properties.",
+    "If you join the email list, Smoky Insider sends the email address you supply to Resend to manage your subscription. You can unsubscribe using the link in each newsletter. You do not need to join to use the trip planner or read the parking guide.",
     "No custom Google Analytics conversion events are enabled as part of this initial setup.",
     "This policy must be reviewed before adding advertising personalization, account-based tracking or additional analytics data collection.",
   ]} />;

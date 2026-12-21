@@ -8,6 +8,14 @@ import { visitorOutings } from "@/data/visitor-outings";
 import { homeForLanguage, visitorLanguages, type VisitorLanguage } from "@/lib/visitor-language";
 import styles from "@/app/field-guide/field-guide.module.css";
 
+const spiritsTrail = {
+  en: ["Distilleries and wineries", "See the map and walking routes on Coal Bucket Whiskey."],
+  es: ["Destilerías y bodegas", "Consulta el mapa y las rutas a pie en Coal Bucket Whiskey."],
+  de: ["Brennereien und Weingüter", "Karte und Spaziergänge findest du auf Coal Bucket Whiskey."],
+  "pt-br": ["Destilarias e vinícolas", "Veja o mapa e os roteiros a pé no Coal Bucket Whiskey."],
+  fr: ["Distilleries et domaines viticoles", "Retrouvez la carte et les circuits à pied sur Coal Bucket Whiskey."],
+} as const;
+
 const handyPaths = ["/today", "/parking-timing-cheat-sheet", "/deals"] as const;
 
 function OfficialLinks({ links, labels }: { links: ReadonlyArray<{label: string; href: string}>; labels: readonly string[] }) {
@@ -39,6 +47,10 @@ export function FieldGuide({ locale = "en" }: { locale?: VisitorLanguage }) {
     {t.english && <p className={styles.languageNote}>{t.english}</p>}
     <nav className={styles.handy} aria-label={t.quickLabel}>
       {handyPaths.map((href, index) => <Link key={href} href={href}><strong>{t.quick[index][0]} <span aria-hidden="true"> →</span></strong><span>{t.quick[index][1]}</span></Link>)}
+      <a href={`https://coalbucketwhiskey.com${locale === "en" ? "" : `/${locale}`}/trails`}>
+        <strong>{spiritsTrail[locale][0]} <span aria-hidden="true"> →</span></strong>
+        <span>{spiritsTrail[locale][1]}</span>
+      </a>
     </nav>
     <section className={styles.compare} aria-labelledby="compare-title">
       <h2 id="compare-title">{t.comparison[0]}</h2>

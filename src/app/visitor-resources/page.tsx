@@ -29,7 +29,7 @@ const official = [
   },
   {
     title: "Today's conditions desk",
-    text: "Use the Smokies Insider live layer to open the official checks in one place.",
+    text: "Use the Smoky Insider live layer to open the official checks in one place.",
     href: "/today",
     external: false,
   },

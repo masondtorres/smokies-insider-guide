@@ -9,7 +9,7 @@ const subscribe = () => () => {};
 const clientReady = () => true;
 const serverReady = () => false;
 
-const defaultCopy = ["Email address", "Join the list", "Joining…", "By joining, you’re opting in to Smokies Insider emails.", "Privacy policy", "You’re on the list. The free parking guide is ready below.", "We couldn’t confirm your signup. You can try again or open the free guide below."] as const;
+const defaultCopy = ["Email address", "Join the list", "Joining…", "By joining, you’re opting in to Smoky Insider emails.", "Privacy policy", "You’re on the list. The free parking guide is ready below.", "We couldn’t confirm your signup. You can try again or open the free guide below."] as const;
 
 export function NewsletterForm({ copy = defaultCopy }: { copy?: readonly [string, string, string, string, string, string, string] }) {
   const isReady = useSyncExternalStore(subscribe, clientReady, serverReady);

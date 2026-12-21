@@ -58,7 +58,7 @@ export function MyPlan() {
 
   function handleExport() {
     const lines = [
-      "Smokies Insider — My Plan",
+      "Smoky Insider — My Plan",
       `Exported: ${new Date().toISOString()}`,
       "Stored only in this browser. Not a reservation or live conditions source.",
       "",

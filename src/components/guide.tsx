@@ -126,7 +126,7 @@ export function GuidePage({ page, path }: { page: GuidePageData; path: string })
       <SiteHeader />
       <main>
         <section className="page-hero">
-          <p className="eyebrow">Smokies Insider guide</p>
+          <p className="eyebrow">Smoky Insider guide</p>
           <h1>{page.title}</h1>
           <p>{page.description}</p>
         </section>
@@ -161,7 +161,7 @@ export function GuideJsonLd({ data, path }: { data: GuidePageData; path: string 
     description: data.description,
     url: `${siteUrl}${path}`,
     dateModified: data.reviewedOnIso ?? "2026-06-01",
-    publisher: { "@type": "Organization", name: "Smokies Insider", url: siteUrl },
+    publisher: { "@type": "Organization", name: "Smoky Insider", url: siteUrl },
   };
   return <JsonLd data={schema} />;
 }
