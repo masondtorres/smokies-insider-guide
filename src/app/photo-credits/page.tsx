@@ -10,11 +10,12 @@ export const metadata: Metadata = {
 
 const photos = [
   {
-    place: "Sunrise at Oconaluftee Valley Overlook",
-    use: "Homepage hero, resized for web display",
-    credit: "Thom McManus / National Park Service",
-    rights: "Public domain",
-    source: "https://www.flickr.com/photos/greatsmokymountainsnationalpark/40469146905/",
+    place: "Autumn colors 2023 on Newfound Gap Road",
+    use: "Homepage hero, resized, compressed and cropped for web display",
+    credit: "Andrew Heneen",
+    rights: "CC BY 4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Autumn_colors_2023_on_Newfound_Gap_Road.jpg",
+    license: "https://creativecommons.org/licenses/by/4.0/",
   },
   {
     place: "Cades Cove split-rail fences and autumn ridges",

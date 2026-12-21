@@ -74,8 +74,8 @@ export default function InsiderHome({ locale = "en" }: { locale?: VisitorLanguag
             </div>{t && <p className={styles.languageNote}>{t.english}</p>}
           </div>
           <figure className={styles.heroPhoto}>
-            <Image src={photos + "oconaluftee-sunrise.webp"} alt={t?.photoAlt ?? "Golden sunrise over layered Smoky Mountain ridges at Oconaluftee Valley Overlook"} fill sizes="(max-width: 1260px) 96vw, 1184px" preload />
-            <figcaption><span>{t?.photoCaption ?? "Sunrise at Oconaluftee Valley Overlook"}</span><small><Link href="/photo-credits">{t?.photoCredit ?? "Photo"}: Thom McManus / National Park Service</Link></small></figcaption>
+            <Image src={photos + "newfound-gap-road-hero.webp"} alt={t?.photoAlt ?? "A bend in Newfound Gap Road framed by golden autumn trees and distant Smoky Mountain ridges"} fill sizes="(max-width: 1260px) 96vw, 1184px" preload />
+            <figcaption><span>{t?.photoCaption ?? "Newfound Gap Road in autumn"}</span><small><Link href="/photo-credits">{t?.photoCredit ?? "Photo"}: Andrew Heneen</Link></small></figcaption>
           </figure>
         </div>
         <nav className={styles.townJump} aria-labelledby="home-town-jump">

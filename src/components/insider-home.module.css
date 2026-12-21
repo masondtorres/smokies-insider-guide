@@ -99,7 +99,7 @@
 .heroWrap {padding-top:clamp(.65rem,2.1vw,1.65rem)}
 .hero {position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);min-height:clamp(28rem,47vw,36rem);border-radius:1rem 1rem 0 0;background:#192d25}
 .heroPhoto {position:absolute;z-index:-1;inset:0}
-.heroPhoto img {object-position:56% 48%}
+.heroPhoto img {object-position:50% 59%}
 .heroPhoto::after {inset:0;height:auto;background:linear-gradient(90deg,#14251fee 1%,#14251fd9 29%,#14251f88 49%,transparent 71%),linear-gradient(0deg,#11241cc9,transparent 26%)}
 .heroPhoto figcaption {bottom:1.25rem;left:auto;right:1.45rem;max-width:34ch;padding:.55rem .7rem;background:#11251ce8;border-radius:.35rem}
 .heroPhoto figcaption span {font-size:.88rem;line-height:1.25}
@@ -133,7 +133,7 @@
  .heroCopy>p.languageNote {margin-top:.55rem}
  .heroActions {margin-top:1.05rem}
  .heroPhoto {position:relative;z-index:0;min-height:0;aspect-ratio:2.8}
- .heroPhoto img {object-position:50% 52%}
+ .heroPhoto img {object-position:50% 60%}
  .heroPhoto::after {background:linear-gradient(0deg,#12251ed9,transparent 76%)}
  .heroPhoto figcaption {bottom:.55rem;left:.85rem;right:auto;padding:.25rem .45rem}
  .townJump ul {grid-template-columns:repeat(2,minmax(0,1fr))}
