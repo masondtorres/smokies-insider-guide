@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { PrintButton } from "@/components/print-button";
+import { GatlinburgStarter, gatlinburgStarterTitle } from "@/components/gatlinburg-starter";
 import { nationalParkLinks, trailheads } from "@/data/field-guide";
 import { fieldGuideCopy } from "@/data/localized-field-guide";
 import { localCallHref, localCalls, type LocalTown, type LocalWeather } from "@/data/local-calls";
@@ -77,12 +78,14 @@ export function FieldGuide({ locale = "en" }: { locale?: VisitorLanguage }) {
               <Link href={localCallHref(town.id, "outside", home)}>{t.outside}</Link>
               <Link href={localCallHref(town.id, "rain", home)}>{t.rain}</Link>
               <Link href={`/${town.id}`}>{t.townGuide}</Link>
+              {town.id === "gatlinburg" && <a href="#gatlinburg-starter">{gatlinburgStarterTitle(locale)}</a>}
             </div>
             <div className={styles.sourceBox}><p className={styles.eyebrow}>{t.official}</p><OfficialLinks links={town.links} labels={labels} /></div>
           </article>;
         })}
       </div>
     </section>
+    <GatlinburgStarter locale={locale} />
     <section id="national-park" className={styles.park} aria-labelledby="park-title">
       <p className={styles.eyebrow}>{t.park[0]}</p>
       <h2 id="park-title">{t.park[1]}</h2>
