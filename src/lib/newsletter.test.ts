@@ -6,9 +6,9 @@ const segment = "479e3145-dd38-476b-932c-529ceb705947";
 const config = { segment, apiKey: "test-only" };
 
 test("does not enable capture without a dedicated key and valid segment", () => {
-  assert.equal(getNewsletterConfig({}), null);
-  assert.equal(getNewsletterConfig({ SI_NEWSLETTER_RESEND_API_KEY: "test-only", SI_NEWSLETTER_SEGMENT_ID: "x" }), null);
-  assert.deepEqual(getNewsletterConfig({ SI_NEWSLETTER_RESEND_API_KEY: "test-only", SI_NEWSLETTER_SEGMENT_ID: segment }), config);
+  assert.equal(getNewsletterConfig({ NODE_ENV: "test" }), null);
+  assert.equal(getNewsletterConfig({ NODE_ENV: "test", SI_NEWSLETTER_RESEND_API_KEY: "test-only", SI_NEWSLETTER_SEGMENT_ID: "x" }), null);
+  assert.deepEqual(getNewsletterConfig({ NODE_ENV: "test", SI_NEWSLETTER_RESEND_API_KEY: "test-only", SI_NEWSLETTER_SEGMENT_ID: segment }), config);
 });
 
 test("requires consent, a valid address and an empty spam field", () => {

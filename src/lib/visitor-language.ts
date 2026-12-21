@@ -48,7 +48,7 @@ export const fieldGuideAlternates = Object.fromEntries([
   ["x-default", "/field-guide"],
 ]);
 
-export const placeVisitSlugs = ["pancake-pantry-gatlinburg", "anakeesta"] as const;
+export const placeVisitSlugs = ["pancake-pantry-gatlinburg", "anakeesta", "dancing-bear-lodge"] as const;
 export type PlaceVisitSlug = typeof placeVisitSlugs[number];
 
 export function isPlaceVisitSlug(slug: string): slug is PlaceVisitSlug {

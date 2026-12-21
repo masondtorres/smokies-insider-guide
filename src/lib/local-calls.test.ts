@@ -1,3 +1,4 @@
+import { visitSources } from "../data/place-visits";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { getLocalSelection, localCallCards, localCallHref, localCallId, localCalls, localTowns, parkingDirections } from "../data/local-calls";
@@ -36,10 +37,10 @@ test("all translated outings have complete copy and can be shared in their selec
     if (id === "en") continue;
     for (const { id: town } of localTowns) {
       for (const weather of ["outside", "rain"] as const) {
-        const strings = visitorOutings[id][town][weather];
+        const strings: readonly string[] = visitorOutings[id][town][weather];
         assert.equal(strings.length, 8);
         assert.ok(strings.every((item) => item.trim().length > 0));
-        const url = new URL(localCallHref(town, weather, homeForLanguage(id)), "https://www.smokyinsider.com");
+        const url: URL = new URL(localCallHref(town, weather, homeForLanguage(id)), "https://www.smokyinsider.com");
         assert.equal(languageOfPath(url.pathname), id);
         assert.deepEqual(getLocalSelection(url.search), { town, weather });
       }
@@ -98,4 +99,16 @@ test("only the six outings with a verified parking destination offer driving dir
     "local-call-sevierville-rain": "135 Air Museum Way, Sevierville, TN 37862",
     "local-call-townsend-rain": "123 Cromwell Drive, Townsend, TN 37882",
   });
+});
+
+test("Dancing Bear has a Townsend address and separate booking destinations in every language", () => {
+  const venue = visitSources["dancing-bear-lodge"];
+  assert.equal(venue.street, "7140 E. Lamar Alexander Pkwy");
+  assert.match(venue.primary, /dining\/reservations/);
+  assert.match(venue.secondary, /lodging\/bookings/);
+  for (const { id } of visitorLanguages) {
+    assert.ok(venue.copy[id].every((value) => value.trim().length > 0));
+    assert.match(venue.copy[id][0], /Townsend/);
+    assert.doesNotMatch(venue.copy[id].join(" "), /Gatlinburg/);
+  }
 });
