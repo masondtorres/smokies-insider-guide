@@ -1,11 +1,11 @@
 {
-  "name": "Smokies Insider",
-  "short_name": "Smokies Insider",
+  "name": "Smoky Insider",
+  "short_name": "Smoky Insider",
   "description": "Independent Smoky Mountains trip planning for Gatlinburg, Pigeon Forge, Sevierville, Townsend and Great Smoky Mountains National Park.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f6fbfa",
-  "theme_color": "#12273a",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "/smokies-field-guide-icon.svg?v=2",

@@ -112,7 +112,7 @@ function HeaderForPath({ pathname }: { pathname: string }) {
       </a>
       <div className="standard-site-header-visual">
         <div className="standard-site-header-inner">
-          <Link className="standard-site-brand" href={visitorHome} aria-label="Smokies Insider home">
+          <Link className="standard-site-brand" href={visitorHome} aria-label="Smoky Insider home">
             <SiteIdentity />
             <span className="standard-site-tagline">Find your next stop in the Smokies</span>
           </Link>
@@ -213,7 +213,7 @@ export function GlobalSiteFooter() {
         </nav>
       </div>
       <div className="standard-site-footer-bottom">
-        <span>&copy; {new Date().getFullYear()} Smokies Insider</span>
+        <span>&copy; {new Date().getFullYear()} Smoky Insider</span>
         <span>
           Photography: NPS public-domain images, NARA, and{" "}
           <Link href="/photo-credits">credited Wikimedia work</Link>. Kuwohi east view: Acroterion,{" "}

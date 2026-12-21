@@ -327,7 +327,7 @@ export function CategoryPage({ category, embedded = false }: { category: Categor
         <section className="category-hero">
           <div className="category-width category-hero-inner simple">
             <div className="category-hero-copy">
-              <p className="category-eyebrow">Smokies Insider</p>
+              <p className="category-eyebrow">Smoky Insider</p>
               <Title>{info.title}</Title>
               <p>{info.intro}</p>
             </div>

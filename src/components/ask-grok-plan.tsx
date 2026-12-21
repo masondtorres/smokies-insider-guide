@@ -40,7 +40,7 @@ export function AskGrokPlan() {
     const sharedItems = safeItems.slice(0, MAX_SHARED_ITEMS);
     const omitted = safeItems.length - sharedItems.length;
     const prompt = [
-      "I built a trip plan on Smokies Insider and want a second opinion on whether the days are geographically sensible and resilient to common Smokies problems.",
+      "I built a trip plan on Smoky Insider and want a second opinion on whether the days are geographically sensible and resilient to common Smokies problems.",
       "",
       "Privacy-safe plan summary (my private notes, confirmation numbers and free-text fields are NOT included):",
       ...sharedItems.map((item) => `- ${item}`),

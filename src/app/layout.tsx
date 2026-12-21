@@ -15,12 +15,12 @@ const GA_MEASUREMENT_ID = "G-MPRKPD95C1";
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.smokyinsider.com"),
   title: {
-    default: "Smokies Insider | Gatlinburg, Pigeon Forge & Great Smoky Mountains Guide",
-    template: "%s | Smokies Insider",
+    default: "Smoky Insider | Gatlinburg, Pigeon Forge & Great Smoky Mountains Guide",
+    template: "%s | Smoky Insider",
   },
   description:
     "Independent Smoky Mountains trip planning for Gatlinburg, Pigeon Forge, Sevierville, Townsend and Great Smoky Mountains National Park. Current conditions, traffic and parking help, verified local places, official links and practical trip plans.",
-  applicationName: "Smokies Insider",
+  applicationName: "Smoky Insider",
   category: "Travel and Tourism",
   keywords: [
     "Smoky Mountains travel planning",
@@ -34,13 +34,13 @@ export const metadata: Metadata = {
     "Smoky Mountains traffic and parking",
     "Smoky Mountains restaurants and attractions",
   ],
-  authors: [{ name: "Smokies Insider" }],
-  publisher: "Smokies Insider",
+  authors: [{ name: "Smoky Insider" }],
+  publisher: "Smoky Insider",
   manifest: "/site.webmanifest",
   openGraph: {
     type: "website",
-    siteName: "Smokies Insider",
-    title: "Smokies Insider | Gatlinburg, Pigeon Forge & Great Smoky Mountains Guide",
+    siteName: "Smoky Insider",
+    title: "Smoky Insider | Gatlinburg, Pigeon Forge & Great Smoky Mountains Guide",
     description:
       "Find your next stop in the Smokies: where to eat, what to do, and what to see.",
     url: "https://www.smokyinsider.com",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Smokies Insider | Smoky Mountains Trip Guide",
+    title: "Smoky Insider | Smoky Mountains Trip Guide",
     description:
       "Current conditions, traffic help, real places, official links and practical planning for Gatlinburg, Pigeon Forge, Sevierville, Townsend and the national park.",
     images: ["/images/photos/kuwohi-east-view.jpg"],

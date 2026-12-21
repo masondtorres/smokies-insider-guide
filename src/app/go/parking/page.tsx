@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   description: pageDescription,
   alternates: { canonical: "/go/parking" },
   openGraph: {
-    title: `${pageTitle} | Smokies Insider`,
+    title: `${pageTitle} | Smoky Insider`,
     description: pageDescription,
     url: "https://www.smokyinsider.com/go/parking",
   },

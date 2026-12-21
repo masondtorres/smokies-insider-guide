@@ -12,9 +12,9 @@ type FieldGuideCopy = {
 };
 export const fieldGuideCopy: Record<VisitorLanguage, FieldGuideCopy> = {
   en: {
-    title: "Smokies Insider Field Guide: Towns, Maps, Trolleys & Deals",
+    title: "Smoky Insider Field Guide: Towns, Maps, Trolleys & Deals",
     description: "Get your bearings in Gatlinburg, Pigeon Forge, Sevierville and Townsend. Pick an outdoor outing or rain plan and check official parking, trolley and park links.",
-    hero: ["Smokies Insider Guide / Field Guide", "Get your bearings.", "Pick where to park, what to do first and what to switch to if it rains."],
+    hero: ["Smoky Insider / Field Guide", "Get your bearings.", "Pick where to park, what to do first and what to switch to if it rains."],
     nav: "Jump to a town", parkJump: "National park", photo: ["Gregg-Cable House in Cades Cove", "NPS photo"], quickLabel: "Useful trip checks",
     quick: [["Check before you drive", "Check the latest available weather and park notices."], ["Pick your parking first", "Find your first choice and a backup."], ["Find a deal worth using", "Free stops and savings without booking a day around a coupon."]],
     townsHead: ["Four starting points", "Pick one side of town. Stay awhile."],
@@ -32,7 +32,7 @@ export const fieldGuideCopy: Record<VisitorLanguage, FieldGuideCopy> = {
   es: {
     title: "Guía práctica de las Smokies: localidades, mapas y estacionamiento",
     description: "Oriéntate en Gatlinburg, Pigeon Forge, Sevierville y Townsend. Elige un paseo al aire libre o bajo techo y consulta fuentes oficiales.",
-    hero: ["Smokies Insider / Guía práctica", "Encuentra tus puntos de referencia.", "Elige dónde estacionar, qué hacer primero y cómo cambiar de plan si llueve."],
+    hero: ["Smoky Insider / Guía práctica", "Encuentra tus puntos de referencia.", "Elige dónde estacionar, qué hacer primero y cómo cambiar de plan si llueve."],
     nav: "Ir a una localidad", parkJump: "Parque nacional", photo: ["Casa Gregg-Cable en Cades Cove", "Foto del NPS"], quickLabel: "Consultas útiles para el viaje",
     quick: [["Consulta antes de salir", "Revisa la previsión y los avisos disponibles del parque."], ["Elige primero dónde estacionar", "Encuentra una primera opción y una alternativa."], ["Encuentra un buen descuento", "Visitas gratuitas y ahorros sin planificar todo el día en torno a un cupón."]],
     townsHead: ["Cuatro puntos de partida", "Elige una zona y quédate un rato."],
@@ -51,7 +51,7 @@ export const fieldGuideCopy: Record<VisitorLanguage, FieldGuideCopy> = {
   de: {
     title: "Smokies-Reiseführer: Orte, Karten und Parken",
     description: "Finde dich in Gatlinburg, Pigeon Forge, Sevierville und Townsend zurecht. Wähle einen Ausflug für Sonne oder Regen und prüfe offizielle Quellen.",
-    hero: ["Smokies Insider / Reiseführer", "Finde dich zurecht.", "Wo parkst du, was machst du zuerst und wohin gehst du, wenn es regnet?"],
+    hero: ["Smoky Insider / Reiseführer", "Finde dich zurecht.", "Wo parkst du, was machst du zuerst und wohin gehst du, wenn es regnet?"],
     nav: "Zu einem Ort springen", parkJump: "Nationalpark", photo: ["Gregg-Cable House in Cades Cove", "Foto des NPS"], quickLabel: "Praktische Infos für die Fahrt",
     quick: [["Vor dem Losfahren nachsehen", "Prüfe die verfügbaren Wetter- und Parkmeldungen."], ["Erst den Parkplatz auswählen", "Entscheide dich für einen Platz und eine Alternative."], ["Passende Angebote finden", "Kostenlose Ziele und Spartipps, ohne den Tag nach einem Gutschein auszurichten."]],
     townsHead: ["Vier Startpunkte", "Such dir einen Ort aus und bleib eine Weile."],
@@ -70,7 +70,7 @@ export const fieldGuideCopy: Record<VisitorLanguage, FieldGuideCopy> = {
   "pt-br": {
     title: "Guia prático das Smokies: cidades, mapas e estacionamentos",
     description: "Encontre seu caminho em Gatlinburg, Pigeon Forge, Sevierville e Townsend. Escolha um passeio ao ar livre ou para chuva e consulte fontes oficiais.",
-    hero: ["Smokies Insider / Guia prático", "Encontre seu caminho.", "Escolha onde estacionar, o que fazer primeiro e qual plano seguir se chover."],
+    hero: ["Smoky Insider / Guia prático", "Encontre seu caminho.", "Escolha onde estacionar, o que fazer primeiro e qual plano seguir se chover."],
     nav: "Ir para uma cidade", parkJump: "Parque nacional", photo: ["Casa Gregg-Cable em Cades Cove", "Foto do NPS"], quickLabel: "Consultas úteis antes da viagem",
     quick: [["Confira antes de sair", "Veja a previsão e os avisos disponíveis do parque."], ["Escolha onde estacionar primeiro", "Veja uma primeira opção e uma alternativa."], ["Encontre uma boa oferta", "Passeios gratuitos e economia sem montar o dia em torno de um cupom."]],
     townsHead: ["Quatro pontos de partida", "Escolha uma região e fique um pouco."],
@@ -89,7 +89,7 @@ export const fieldGuideCopy: Record<VisitorLanguage, FieldGuideCopy> = {
   fr: {
     title: "Guide pratique des Smokies : villes, cartes et stationnement",
     description: "Trouvez vos repères à Gatlinburg, Pigeon Forge, Sevierville et Townsend. Choisissez une sortie au grand air ou à l’abri et consultez les sources officielles.",
-    hero: ["Smokies Insider / Guide pratique", "Trouvez vos repères.", "Choisissez où stationner, quoi faire en premier et quelle sortie garder sous le coude s’il pleut."],
+    hero: ["Smoky Insider / Guide pratique", "Trouvez vos repères.", "Choisissez où stationner, quoi faire en premier et quelle sortie garder sous le coude s’il pleut."],
     nav: "Aller à une ville", parkJump: "Parc national", photo: ["Maison Gregg-Cable à Cades Cove", "Photo du NPS"], quickLabel: "Infos utiles avant le départ",
     quick: [["Vérifiez avant de prendre la route", "Consultez la météo et les derniers avis disponibles du parc."], ["Choisissez d’abord votre parking", "Trouvez une première option et une solution de secours."], ["Trouvez un bon plan", "Des sorties gratuites et des réductions sans organiser la journée autour d’un coupon."]],
     townsHead: ["Quatre points de départ", "Choisissez un quartier et restez un moment."],

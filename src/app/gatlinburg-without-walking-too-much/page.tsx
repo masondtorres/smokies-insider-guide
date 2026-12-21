@@ -365,7 +365,7 @@ export default function GatlinburgWithoutWalkingTooMuchPage() {
           <p>
             Have an easy-access Gatlinburg stop, family-friendly meal, useful
             offer or attraction that helps visitors plan a lower-walking day?
-            Smokies Insider will eventually feature local options that
+            Smoky Insider will eventually feature local options that
             help visitors choose better.
           </p>
         </div>

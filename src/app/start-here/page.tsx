@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/guide";
 import { breadcrumbSchema, webPageSchema } from "@/lib/seoSchema";
 
 export const metadata: Metadata = {
-  title: "Start Here | Smokies Insider",
+  title: "Start Here | Smoky Insider",
   description:
     "Start planning a Smokies trip by trip shape or area, then use the interactive planner when you want a more tailored starting point.",
   alternates: { canonical: "/start-here" },
@@ -121,9 +121,9 @@ export default function StartHerePage() {
 
       <footer className="foundation-footer">
         <div>
-          <strong>Smokies Insider</strong>
+          <strong>Smoky Insider</strong>
           <span>Independent trip-planning help for the Smoky Mountains.</span>
-          <small>&copy; 2026 Smokies Insider</small>
+          <small>&copy; 2026 Smoky Insider</small>
         </div>
         <nav className="foundation-footer-links" aria-label="Policy and information links">
           {footerLinks.map(([label, href]) => (
