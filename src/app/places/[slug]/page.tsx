@@ -9,6 +9,8 @@ import { mapsUrl, placeBySlug, places } from "@/data/places";
 
 type Params = { slug: string };
 
+export const revalidate = 3600;
+
 export function generateStaticParams() {
   return places.map((place) => ({ slug: place.slug }));
 }
