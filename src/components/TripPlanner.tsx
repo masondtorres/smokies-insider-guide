@@ -61,9 +61,22 @@ function scoreCard(card: GuideCard, answers: Answers) {
   return score;
 }
 
+function fitsTripScope(card: GuideCard, answers: Answers) {
+  if (card.utility) return false;
+  if (answers.time === "Half day" && card.duration === "full-day") return false;
+
+  // Short visits and requests to avoid driving must stay in the selected town.
+  // Generic cards can be used locally; park-wide or other-town cards cannot be assumed nearby.
+  const base = answers.base;
+  if (base && base !== "Not sure" && (answers.time === "Half day" || answers.avoid === "Long drives")) {
+    return card.area === base || card.area === `${base} side` || ["One town", "Any area", "Any base", "One area"].includes(card.area);
+  }
+  return true;
+}
+
 function getRecommendations(answers: Answers) {
   const ranked = cards
-    .filter((card) => !card.utility)
+    .filter((card) => fitsTripScope(card, answers))
     .map((card, index) => ({ card, index, score: scoreCard(card, answers) }))
     .sort((a, b) => b.score - a.score || a.index - b.index);
   const selected: GuideCard[] = [];
@@ -142,7 +155,7 @@ export function TripPlanner() {
             <p>Answer all five questions, then build a recommendation mix you can save to My Plan.</p>
           ) : (
             <>
-              <p>Save the cards that fit. Treat the mix as a flexible starting point, not a timed itinerary.</p>
+              <p>Save the cards that fit. Short or low-driving trips stay in your selected town; you may see fewer than five choices. This is a flexible starting point, not a timed itinerary.</p>
               <div className="recommendation-grid">
                 {recommendations.map((card) => (
                   <article key={card.id}>
