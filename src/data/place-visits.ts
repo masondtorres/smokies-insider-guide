@@ -198,3 +198,54 @@ export const visitSources = {
     copy: anakeesta,
   },
 } as const;
+
+// Date-limited, venue-posted hours for the 2026 holiday period. Routes use
+// hourly revalidation, so the seasonal block drops out after New Year's Day.
+export const holidayHoursUntil = "2027-01-02T05:00:00.000Z";
+export const holidayHoursSource = "https://anakeesta.com/events/month/2026-12/";
+export const holidayHoursFaq = "https://anakeesta.com/faq/";
+export const holidayHoursReviewedOn = "2026-12-22";
+
+type HolidayHours = { heading: string; rows: [string, string][]; note: string; calendar: string; faq: string };
+
+export const anakeestaHolidayHours: Record<VisitorLanguage, HolidayHours> = {
+  en: {
+    heading: "Holiday hours · 2026–27",
+    rows: [["Dec. 24", "9 a.m.–6 p.m."], ["Dec. 25", "Closed"], ["Dec. 26", "9 a.m.–10 p.m."], ["Dec. 31", "9 a.m.–1 a.m. (Jan. 1)"], ["Jan. 1", "9 a.m.–9 p.m."]],
+    note: "All times are local to Gatlinburg. Check the park’s calendar before leaving; weather or capacity can affect entry.",
+    calendar: "Official December calendar",
+    faq: "Official holiday FAQ",
+  },
+  es: {
+    heading: "Horario de fiestas · 2026–27",
+    rows: [["24 dic.", "9:00–18:00"], ["25 dic.", "Cerrado"], ["26 dic.", "9:00–22:00"], ["31 dic.", "9:00–1:00 (1 ene.)"], ["1 ene.", "9:00–21:00"]],
+    note: "Todos los horarios son locales de Gatlinburg. Consulta el calendario del parque antes de salir; el clima o el aforo pueden afectar el acceso.",
+    calendar: "Calendario oficial de diciembre",
+    faq: "Preguntas oficiales sobre las fiestas",
+  },
+  de: {
+    heading: "Öffnungszeiten an Feiertagen · 2026–27",
+    rows: [["24. Dez.", "9–18 Uhr"], ["25. Dez.", "Geschlossen"], ["26. Dez.", "9–22 Uhr"], ["31. Dez.", "9–1 Uhr (1. Jan.)"], ["1. Jan.", "9–21 Uhr"]],
+    note: "Alle Zeiten gelten in Gatlinburg. Prüfe vor der Abfahrt den Parkkalender; Wetter oder Auslastung können den Einlass beeinflussen.",
+    calendar: "Offizieller Dezemberkalender",
+    faq: "Offizielle Feiertags-FAQ",
+  },
+  "pt-br": {
+    heading: "Horários de fim de ano · 2026–27",
+    rows: [["24 dez.", "9h–18h"], ["25 dez.", "Fechado"], ["26 dez.", "9h–22h"], ["31 dez.", "9h–1h (1º jan.)"], ["1º jan.", "9h–21h"]],
+    note: "Todos os horários são locais de Gatlinburg. Confira o calendário do parque antes de sair; o clima ou a lotação podem afetar a entrada.",
+    calendar: "Calendário oficial de dezembro",
+    faq: "Perguntas oficiais sobre os feriados",
+  },
+  fr: {
+    heading: "Horaires des fêtes · 2026–27",
+    rows: [["24 déc.", "9 h–18 h"], ["25 déc.", "Fermé"], ["26 déc.", "9 h–22 h"], ["31 déc.", "9 h–1 h (1ᵉʳ janv.)"], ["1ᵉʳ janv.", "9 h–21 h"]],
+    note: "Toutes les heures sont celles de Gatlinburg. Consultez le calendrier du parc avant de partir ; la météo ou l’affluence peuvent limiter l’accès.",
+    calendar: "Calendrier officiel de décembre",
+    faq: "FAQ officielle des fêtes",
+  },
+};
+
+export function holidayHoursActive(now: Date = new Date()): boolean {
+  return now.getTime() < Date.parse(holidayHoursUntil);
+}

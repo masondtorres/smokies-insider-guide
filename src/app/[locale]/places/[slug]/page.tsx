@@ -6,6 +6,8 @@ import { isPlaceVisitSlug, isVisitorLanguage, placeVisitSlugs, visitorLanguages 
 type Page = { params: Promise<{ locale: string; slug: string }> };
 export const dynamicParams = false;
 
+export const revalidate = 3600;
+
 export function generateStaticParams() {
   return visitorLanguages.filter(({ id }) => id !== "en").flatMap(({ id }) =>
     placeVisitSlugs.map((slug) => ({ locale: id, slug })));

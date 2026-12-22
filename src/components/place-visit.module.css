@@ -45,3 +45,13 @@
   .actions a,.next a {width:100%}
   .hero h1 {font-size:clamp(1.75rem,8.6vw,2.1rem)}
 }
+
+.holiday {margin:1.1rem 0 0;padding:.8rem .95rem;border-left:3px solid var(--pine);background:#fff;border-radius:.3rem;max-width:32rem}
+.holiday h2 {font-size:1.14rem;line-height:1.25;margin:0 0 .48rem;color:var(--pine)}
+.holiday dl {margin:0;padding:0;font-size:.98rem}
+.holiday dl>div {display:grid;grid-template-columns:minmax(5rem,.8fr) minmax(0,1.2fr);gap:.55rem;padding:.32rem 0;border-bottom:1px solid var(--line)}
+.holiday dt {font-weight:700}
+.holiday dd {margin:0;overflow-wrap:anywhere}
+.holiday p {margin:.65rem 0 .25rem;font-size:.91rem;line-height:1.45}
+.holidaySources {display:flex;flex-wrap:wrap;gap:.15rem .75rem}
+.holidaySources a {display:inline-flex;align-items:center;min-height:44px;color:var(--pine);text-decoration:underline;text-underline-offset:.16em;font-size:.91rem;overflow-wrap:anywhere}

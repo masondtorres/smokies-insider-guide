@@ -36,10 +36,10 @@ test("all translated outings have complete copy and can be shared in their selec
     if (id === "en") continue;
     for (const { id: town } of localTowns) {
       for (const weather of ["outside", "rain"] as const) {
-        const strings = visitorOutings[id][town][weather];
+        const strings: readonly string[] = visitorOutings[id][town][weather];
         assert.equal(strings.length, 8);
         assert.ok(strings.every((item) => item.trim().length > 0));
-        const url = new URL(localCallHref(town, weather, homeForLanguage(id)), "https://www.smokyinsider.com");
+        const url: URL = new URL(localCallHref(town, weather, homeForLanguage(id)), "https://www.smokyinsider.com");
         assert.equal(languageOfPath(url.pathname), id);
         assert.deepEqual(getLocalSelection(url.search), { town, weather });
       }
