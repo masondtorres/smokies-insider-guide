@@ -341,3 +341,46 @@ body { background: #fff; }
     grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
   }
 }
+
+
+/* Regional travel network: a restrained editorial directory, not a second menu. */
+.smokies-network {
+  width: var(--shell); margin: clamp(1.5rem, 4vw, 3rem) auto;
+  padding: 1.35rem 0; border-block: 1px solid #9bac9f;
+  background: #fff; color: var(--ink); font-family: var(--font-ui), system-ui, sans-serif;
+}
+.smokies-network-heading { margin-bottom: .75rem; }
+.smokies-network-title {
+  font-family: var(--font-display), Georgia, serif; font-size: clamp(1.55rem, 3vw, 2.15rem);
+  font-weight: 620; line-height: 1.12; color: #192d25; letter-spacing: -.035em;
+}
+.smokies-network-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+.smokies-network-current, .smokies-network-link { min-width: 0; padding: .65rem 1rem; }
+.smokies-network-current { background: #f0f5f1; border-left: 3px solid #275343; }
+.smokies-network-link {
+  display: flex; align-items: center; justify-content: space-between; gap: .6rem;
+  text-decoration: none; color: #20342a !important; border-left: 1px solid #d6e2d9;
+  min-height: 64px; transition: background-color .15s ease;
+}
+.smokies-network-link:hover { background: #f0f5f1; }
+.smokies-network-link:focus-visible { outline: 3px solid #275343; outline-offset: 2px; }
+.smokies-network-name { display: block; font-size: 1.12rem; font-weight: 750; line-height: 1.2; }
+.smokies-network-description { display: block; margin-top: .2rem; font-size: .95rem; line-height: 1.35; color: #384b42; }
+.smokies-network-status { color: #275343; font-weight: 650; }
+.smokies-network-arrow { flex: none; font-size: 1.4rem; color: #943c17; }
+.smokies-network-compact { margin: 0 auto 1.5rem; padding: 1rem 0; }
+.smokies-network-compact .smokies-network-title { font-size: 1.5rem; }
+.standard-site-footer .smokies-network { background: transparent; color: inherit; }
+.standard-site-footer .smokies-network-title,
+.standard-site-footer .smokies-network-link,
+.standard-site-footer .smokies-network-description,
+.standard-site-footer .smokies-network-status,
+.standard-site-footer .smokies-network-arrow { color: inherit !important; }
+.standard-site-footer .smokies-network-current { background: transparent; border-left: 3px solid currentColor; }
+.standard-site-footer .smokies-network-link:hover { background: #ffffff14; text-decoration: underline; }
+.standard-site-footer .smokies-network-link:focus-visible { outline-color: currentColor; }
+@media (max-width: 740px) {
+  .smokies-network-items { grid-template-columns: 1fr; }
+  .smokies-network-current, .smokies-network-link { padding: .8rem .85rem; }
+  .smokies-network-link { border-left: 0; border-top: 1px solid #d6e2d9; }
+}

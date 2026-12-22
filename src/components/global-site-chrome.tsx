@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { SiteIdentity } from "@/components/site-mark";
 import { VisitorLanguageSwitcher, useVisitorLanguage } from "./visitor-language-switcher";
-import { fieldGuideForLanguage, homeForLanguage } from "@/lib/visitor-language";
+import { fieldGuideForLanguage, homeForLanguage, visitorLanguages, type VisitorLanguage } from "@/lib/visitor-language";
 
 const primaryNav = [
   { label: "Eat", href: "/eat" },
@@ -194,10 +194,42 @@ function HeaderForPath({ pathname }: { pathname: string }) {
   );
 }
 
+const networkCopy: Record<VisitorLanguage, { title: string; descriptions: [string, string, string]; current: string }> = {
+  en: { title: "Explore the Smokies", descriptions: ["Whole-trip guide", "Trails & outdoors", "Spirits Trail"], current: "You’re here" },
+  es: { title: "Descubre los Smokies", descriptions: ["Guía para todo el viaje", "Senderos y naturaleza", "Ruta de destilerías y bodegas"], current: "Estás aquí" },
+  de: { title: "Entdecke die Smokies", descriptions: ["Reiseführer für den ganzen Urlaub", "Wanderwege und Natur", "Brennereien und Weingüter"], current: "Du bist hier" },
+  "pt-br": { title: "Explore os Smokies", descriptions: ["Guia para a viagem toda", "Trilhas e natureza", "Rota de destilarias e vinícolas"], current: "Você está aqui" },
+  fr: { title: "Explorez les Smokies", descriptions: ["Guide de voyage complet", "Randonnées et nature", "Route des distilleries et vignobles"], current: "Vous êtes ici" },
+};
+
+export function SmokiesNetwork({ locale, compact = false }: { locale: VisitorLanguage; compact?: boolean }) {
+  const copy = networkCopy[locale];
+  const suffix = locale === "en" ? "/" : `/${locale}/`;
+  const languageTag = visitorLanguages.find(({ id }) => id === locale)?.tag ?? "en";
+  return (
+    <nav className={`smokies-network${compact ? " smokies-network-compact" : ""}`} aria-label={copy.title} lang={languageTag}>
+      <div className="smokies-network-heading"><span className="smokies-network-title">{copy.title}</span></div>
+      <div className="smokies-network-items">
+        <div className="smokies-network-current">
+          <span className="smokies-network-name">Smoky Insider</span>
+          <span className="smokies-network-description">{copy.descriptions[0]} <span className="smokies-network-status">· {copy.current}</span></span>
+        </div>
+        <a className="smokies-network-link" href={`https://hikesmoky.com${suffix}`}>
+          <span><span className="smokies-network-name">HikeSmoky</span><span className="smokies-network-description">{copy.descriptions[1]}</span></span><span aria-hidden="true" className="smokies-network-arrow">↗</span>
+        </a>
+        <a className="smokies-network-link" href={`https://coalbucketwhiskey.com${suffix}`}>
+          <span><span className="smokies-network-name">Coal Bucket Whiskey</span><span className="smokies-network-description">{copy.descriptions[2]}</span></span><span aria-hidden="true" className="smokies-network-arrow">↗</span>
+        </a>
+      </div>
+    </nav>
+  );
+}
+
 export function GlobalSiteFooter() {
   const visitorLanguage = useVisitorLanguage();
   return (
     <footer className="standard-site-footer">
+      <SmokiesNetwork locale={visitorLanguage} compact />
       <div className="standard-site-footer-inner">
         <div className="standard-site-footer-brand">
           <SiteIdentity compact />
