@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BusinessPageShell, BusinessPathLinks, inquiryHref } from "@/components/business-intake";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/business-listings/claim" },
   title: "Claim Your Smokies Business Listing",
   description: "Request ownership review or corrections for a Smoky Insider business listing.",
 };

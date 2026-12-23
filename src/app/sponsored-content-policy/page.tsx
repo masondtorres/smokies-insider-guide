@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PolicyPage } from "@/components/PolicyPage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/sponsored-content-policy" },
   title: "Sponsored Content Policy",
   description: "How Smoky Insider labels and separates sponsored placements.",
 };
