@@ -39,6 +39,7 @@ const footerLinkGroups = [
       { label: "See", href: "/see" },
       { label: "Eat", href: "/eat" },
       { label: "Stay", href: "/stay" },
+      { label: "Smoky Insider on YouTube", href: "https://www.youtube.com/@SmokyInsider" },
     ],
   },
   {
@@ -50,6 +51,7 @@ const footerLinkGroups = [
       { label: "Report a correction", href: "/corrections" },
       { label: "Photo credits", href: "/photo-credits" },
       { label: "Privacy", href: "/privacy" },
+      { label: "Vols4Vets", href: "https://vols4vets.com/" },
     ],
   },
   {
@@ -246,7 +248,11 @@ export function GlobalSiteFooter() {
           {footerLinkGroups.map((group) => (
             <div className="standard-site-footer-group" key={group.title}>
               <p className="standard-site-footer-heading">{group.title}</p>
-              {group.links.map((link) => (
+              {group.links.map((link) => link.href.startsWith("https://") ? (
+                <a href={link.href} key={link.href}>
+                  {link.href.includes("youtube.com") ? (visitorLanguage === "es" ? "Smoky Insider en YouTube" : link.label) : (visitorLanguage === "es" ? "Vols4Vets: recursos para veteranos" : "Vols4Vets: veteran resources")}
+                </a>
+              ) : (
                 <Link href={link.href === "/field-guide" ? fieldGuideForLanguage(visitorLanguage) : link.href} key={link.href}>
                   {link.label}
                 </Link>
