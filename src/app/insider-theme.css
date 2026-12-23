@@ -384,3 +384,22 @@ body { background: #fff; }
   .smokies-network-current, .smokies-network-link { padding: .8rem .85rem; }
   .smokies-network-link { border-left: 0; border-top: 1px solid #d6e2d9; }
 }
+
+
+/* Shared travel links: same compact dark row as HikeSmoky and Coal Bucket. */
+.masthead-network { background:#121612; color:#f2f4ee; border-block:1px solid #343d33; font:400 .8rem/1.25 Arial,Helvetica,sans-serif; }
+.masthead-network-inner { width:var(--shell); margin-inline:auto; display:flex; align-items:center; gap:20px; min-height:44px; justify-content:flex-start; }
+.masthead-network-label { font-weight:700; color:#cbdac7; text-transform:uppercase; font-size:.64rem; letter-spacing:.06em; white-space:nowrap; }
+.masthead-network a { min-height:44px; display:flex; align-items:center; gap:6px; padding:8px 0; border-bottom:2px solid transparent; text-decoration:none; color:#e7eee4!important; font-weight:700; }
+.masthead-network a small { font-size:.68rem; font-weight:400; color:#b9c6b5; }
+.masthead-network a[aria-current] { border-bottom-color:#9fba7e; color:#fff!important; }
+.masthead-network a:hover { text-decoration:underline; color:#fff!important; }
+.masthead-network a:focus-visible { outline:2px solid #cbdac7; outline-offset:-3px; }
+@media (max-width:1050px) {
+  .masthead-network-label,.masthead-network a small { display:none; }
+  .masthead-network-inner { justify-content:center; }
+}
+@media (max-width:760px) {
+  .masthead-network-inner { width:calc(100% - 16px); justify-content:space-around; gap:6px; }
+  .masthead-network a { min-width:0; justify-content:center; padding:8px 3px; text-align:center; font-size:.77rem; line-height:1.2; }
+}

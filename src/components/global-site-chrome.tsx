@@ -190,6 +190,7 @@ function HeaderForPath({ pathname }: { pathname: string }) {
           ))}
         </nav>
       </div>
+      <MastheadNetwork locale={visitorLanguage} />
     </header>
   );
 }
@@ -201,6 +202,22 @@ const networkCopy: Record<VisitorLanguage, { title: string; descriptions: [strin
   "pt-br": { title: "Explore os Smokies", descriptions: ["Guia para a viagem toda", "Trilhas e natureza", "Rota de destilarias e vinícolas"], current: "Você está aqui" },
   fr: { title: "Explorez les Smokies", descriptions: ["Guide de voyage complet", "Randonnées et nature", "Route des distilleries et vignobles"], current: "Vous êtes ici" },
 };
+
+function MastheadNetwork({ locale }: { locale: VisitorLanguage }) {
+  const copy = networkCopy[locale];
+  const suffix = locale === "en" ? "/" : `/${locale}/`;
+  const tag = visitorLanguages.find(({ id }) => id === locale)?.tag ?? "en";
+  return (
+    <nav className="masthead-network" aria-label={copy.title} lang={tag}>
+      <div className="masthead-network-inner">
+        <span className="masthead-network-label">{copy.title}</span>
+        <Link href={homeForLanguage(locale)} aria-current="true">Smoky Insider <small>{copy.descriptions[0]}</small></Link>
+        <a href={`https://hikesmoky.com${suffix}`}>HikeSmoky <small>{copy.descriptions[1]}</small></a>
+        <a href={`https://coalbucketwhiskey.com${suffix}`}>Coal Bucket Whiskey <small>{copy.descriptions[2]}</small></a>
+      </div>
+    </nav>
+  );
+}
 
 export function SmokiesNetwork({ locale, compact = false }: { locale: VisitorLanguage; compact?: boolean }) {
   const copy = networkCopy[locale];
