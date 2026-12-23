@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { SiteIdentity } from "@/components/site-mark";
 import { VisitorLanguageSwitcher, useVisitorLanguage } from "./visitor-language-switcher";
-import { fieldGuideForLanguage, homeForLanguage, languageOfPath, visitorLanguages, type VisitorLanguage } from "@/lib/visitor-language";
+import { fieldGuideForLanguage, homeForLanguage, visitorLanguages, type VisitorLanguage } from "@/lib/visitor-language";
 
 const primaryNav = [
   { label: "Eat", href: "/eat" },
@@ -85,13 +85,6 @@ function HeaderForPath({ pathname }: { pathname: string }) {
   const navHref = (href: string) => href === "/field-guide" ? fieldGuideForLanguage(visitorLanguage) : href;
   const drawerId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
-
-  // Keep browser document language aligned with the actual route, not a saved preference.
-  // Localized main elements also carry their own language in server-rendered HTML.
-  useEffect(() => {
-    const routeLanguage = languageOfPath(pathname) ?? "en";
-    document.documentElement.lang = visitorLanguages.find(({ id }) => id === routeLanguage)?.tag ?? "en";
-  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
