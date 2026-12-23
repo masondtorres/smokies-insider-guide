@@ -1,5 +1,4 @@
 import { localCallHref, localTowns } from "@/data/local-calls";
-import { SmokiesNetwork } from "./global-site-chrome";
 import { LocalCall } from "./local-call";
 import { NewsletterForm } from "./newsletter-form";
 import { getNewsletterConfig } from "@/lib/newsletter";
@@ -90,8 +89,6 @@ export default function InsiderHome({ locale = "en" }: { locale?: VisitorLanguag
       </section>
 
       <LocalCall locale={locale} />
-
-      <SmokiesNetwork locale={locale} />
 
       <div className={styles.wrap}>
         <nav className={styles.quick} aria-label={t?.quickLabel ?? "Explore by interest"}>
