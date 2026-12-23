@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PolicyPage } from "@/components/PolicyPage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/affiliate-disclosure" },
   title: "Affiliate Disclosure",
   description: "How possible future affiliate links are handled on Smoky Insider.",
 };

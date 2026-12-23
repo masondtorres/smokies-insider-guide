@@ -4,6 +4,7 @@ import { BusinessPageShell, BusinessPathLinks, inquiryHref } from "@/components/
 import { businessListingFields, publishedBusinessListings } from "@/data/business-listings";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/business-listings" },
   title: "Smokies Business Directory and Listing Requests",
   description: "Request or claim a verified Smokies business listing for a restaurant, cabin, attraction, shop, guide, photographer, venue or service business.",
 };

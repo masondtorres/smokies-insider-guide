@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PolicyPage } from "@/components/PolicyPage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/editorial-policy" },
   title: "Editorial Policy",
   description: "How Smoky Insider keeps visitor-first planning separate from sponsored visibility.",
 };

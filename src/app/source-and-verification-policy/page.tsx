@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PolicyPage } from "@/components/PolicyPage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/source-and-verification-policy" },
   title: "Source and Verification Policy",
   description: "How Smoky Insider matches changing travel claims to appropriate sources.",
 };

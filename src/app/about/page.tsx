@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "About Smoky Insider and Our Editorial Standards",
+  description: "Meet the independent East Tennessee trip guide, founder and editor Mason Torres, and our standards for useful, verified travel information.",
+  alternates: { canonical: "/about" },
+};
 
 const pageStandards = [
   {
