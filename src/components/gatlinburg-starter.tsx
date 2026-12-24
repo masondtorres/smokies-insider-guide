@@ -14,6 +14,7 @@ type StarterCopy = {
   stops: readonly [Stop, Stop, Stop];
   hunt: string;
   photos: readonly [string, string, string];
+  trolleyAccess?: readonly [detail: string, policyLabel: string];
 };
 
 const copy: Record<VisitorLanguage, StarterCopy> = {
@@ -21,10 +22,11 @@ const copy: Record<VisitorLanguage, StarterCopy> = {
     title: "Gatlinburg Starter Pack",
     intro: "Pick one of these stops for your first few hours. Save the others for another day rather than crossing town three times.",
     stops: [
-      ["Skip the downtown parking search", "Coming from Pigeon Forge? Start at the free Park & Ride at the Gatlinburg Welcome Center on Banner Road. Check the trolley map and your return trip before you board.", "Trolley map and Park & Ride"],
+      ["Skip the downtown parking search", "Coming from Pigeon Forge? Start at the free Park & Ride at the Gatlinburg Welcome Center on Banner Road. From November through April, the published system schedule is 10:30 a.m.–10 p.m.; May through October it is 8:30 a.m.–midnight. Check your route, holiday service and the last return before boarding.", "Trolley map and Park & Ride"],
       ["Give kids a playground break", "Trade your next attraction for a stop at Mynatt Park on Historic Nature Trail. The city playground has an inclusive spinning ride and specially designed swings. It’s a good stop when the kids need room to play, not another line.", "City playground details"],
       ["Pick two craft stops, not the whole loop", "Use the Arts & Crafts Community map to choose two nearby studios on the eight-mile loop. Check their hours individually and confirm demonstrations before counting on one.", "Arts & Crafts Community map"],
     ],
+    trolleyAccess: ["All city trolleys have wheelchair lifts and can be boarded at marked stops. The official map and hours were checked December 23, 2026; check current service before travel.", "Accessibility and route policies"],
     hunt: "Three things to spot on foot",
     photos: ["A trolley at a marked stop", "A handmade shop sign", "A reflection in the river from a public walkway"],
   },
@@ -32,10 +34,11 @@ const copy: Record<VisitorLanguage, StarterCopy> = {
     title: "Gatlinburg para empezar",
     intro: "Elige una de estas paradas para tus primeras horas. Guarda las demás para otro día en vez de cruzar la ciudad tres veces.",
     stops: [
-      ["Evita buscar estacionamiento en el centro", "¿Vienes de Pigeon Forge? Deja el auto en el estacionamiento gratuito del Gatlinburg Welcome Center, en Banner Road. Consulta el mapa del tranvía y confirma cómo volver antes de subir.", "Mapa del tranvía y estacionamientos"],
+      ["Evita buscar estacionamiento en el centro", "¿Vienes de Pigeon Forge? Deja el auto en el estacionamiento gratuito del Gatlinburg Welcome Center, en Banner Road. De noviembre a abril, el horario general publicado es de 10:30 a. m. a 10 p. m.; de mayo a octubre, de 8:30 a. m. a medianoche. Confirma tu ruta, el servicio en días festivos y la última salida de regreso antes de subir.", "Mapa del tranvía y estacionamientos"],
       ["Haz una pausa para que jueguen los niños", "Cambia la siguiente atracción por Mynatt Park, en Historic Nature Trail. La zona de juegos municipal tiene un juego giratorio inclusivo y columpios adaptados. Es una buena opción si los niños necesitan jugar en vez de volver a hacer fila.", "Información municipal sobre la zona de juegos"],
       ["Elige dos talleres, no toda la ruta", "Usa el mapa de Arts & Crafts Community para elegir dos talleres cercanos en el circuito de ocho millas. Consulta los horarios de cada uno y confirma si habrá demostraciones.", "Mapa de Arts & Crafts Community"],
     ],
+    trolleyAccess: ["Todos los tranvías municipales tienen elevadores para sillas de ruedas y se puede subir en las paradas señalizadas. Consultamos el mapa y el horario oficiales el 23 de diciembre de 2026; verifica el servicio actual antes de salir.", "Accesibilidad y normas del tranvía"],
     hunt: "Tres cosas que puedes buscar a pie",
     photos: ["Un tranvía en una parada señalizada", "Un letrero hecho a mano", "Un reflejo en el río desde un paseo público"],
   },
@@ -83,6 +86,9 @@ export function GatlinburgStarter({ locale }: { locale: VisitorLanguage }) {
       {t.stops.map(([name, detail, sourceLabel], i) => <li key={sources[i]}>
         <strong>{name}</strong> <span>{detail}</span>{" "}
         <a href={sources[i]}>{sourceLabel}</a>
+        {i === 0 && t.trolleyAccess && <p>{t.trolleyAccess[0]}{" "}
+          <a href="https://www.gatlinburg.com/things-to-do/trolley/policies/">{t.trolleyAccess[1]}</a>
+        </p>}
       </li>)}
     </ol>
     <fieldset>
