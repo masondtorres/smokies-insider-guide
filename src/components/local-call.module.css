@@ -41,3 +41,10 @@
 @media(max-width:960px) and (min-width:701px){.panel{grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr)}.result .stops{grid-template-columns:minmax(0,1fr);gap:.65rem}}
 @media(max-width:700px){.panel{grid-template-columns:minmax(0,1fr);border-radius:1.2rem}.panel .side h2{max-width:none}.pitch{max-width:38ch;margin-bottom:1rem}}
 @media(max-width:540px){.result .stops{grid-template-columns:minmax(0,1fr);gap:.75rem;margin-block:1.15rem}}
+
+/* Clean white planning workspace, matching the destination editorial masthead. */
+.outer .panel{border-radius:0;background:white;border-color:#d8e1e8}
+.outer .side{background:#082e40;color:white}
+.outer .result{background:#fff}
+.outer .watch{background:#fff;border-left-color:#c83a1d;border-radius:0}
+.outer .side button,.outer .share,.outer .stops .directions{border-radius:0}

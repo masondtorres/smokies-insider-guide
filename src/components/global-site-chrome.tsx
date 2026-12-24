@@ -8,9 +8,10 @@ import { VisitorLanguageSwitcher, useVisitorLanguage } from "./visitor-language-
 import { fieldGuideForLanguage, homeForLanguage, visitorLanguages, type VisitorLanguage } from "@/lib/visitor-language";
 
 const primaryNav = [
+  { label: "Explore", href: "/see" },
+  { label: "Events", href: "/events" },
   { label: "Eat", href: "/eat" },
   { label: "Do", href: "/do" },
-  { label: "See", href: "/see" },
   { label: "Today", href: "/today" },
   { label: "Guide", href: "/field-guide" },
   { label: "Plan", href: "/start-planning" },
@@ -36,8 +37,7 @@ const footerLinkGroups = [
     links: [
       { label: "Go", href: "/go" },
       { label: "Do", href: "/do" },
-      { label: "See", href: "/see" },
-      { label: "Eat", href: "/eat" },
+          { label: "Eat", href: "/eat" },
       { label: "Stay", href: "/stay" },
       { label: "Smoky Insider on YouTube", href: "https://www.youtube.com/@SmokyInsider" },
     ],
@@ -94,7 +94,7 @@ function HeaderForPath({ pathname }: { pathname: string }) {
         toggleRef.current?.focus();
       }
     };
-    const desktop = window.matchMedia("(min-width: 861px)");
+    const desktop = window.matchMedia("(min-width: 1061px)");
     const onResize = (event: MediaQueryListEvent) => {
       if (event.matches) setOpen(false);
     };
@@ -109,61 +109,53 @@ function HeaderForPath({ pathname }: { pathname: string }) {
   }, [open]);
 
   return (
-    <header className="standard-site-header">
+    <header className="standard-site-header signature-header">
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
-      <div className="standard-site-header-visual">
-        <div className="standard-site-header-inner">
-          <Link className="standard-site-brand" href={visitorHome} aria-label="Smoky Insider home">
-            <SiteIdentity />
-            <span className="standard-site-tagline">Find your next stop in the Smokies</span>
-          </Link>
-
-          <nav className="standard-site-nav-shell" aria-label="Primary navigation">
-            <div className="standard-site-nav">
-              {primaryNav.filter((link) => link.href !== "/my-plan").map((link) => (
-                <Link
-                  aria-current={isCurrent(pathname, navHref(link.href)) ? "page" : undefined}
-                  href={navHref(link.href)}
-                  key={link.href}
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
+      <div className="signature-header-grid">
+        <Link className="signature-brand" href={visitorHome} aria-label="Smoky Insider home">
+          <svg className="signature-mark" aria-hidden="true" viewBox="0 0 92 100" fill="none">
+            <circle cx="63" cy="23" r="11" fill="#f3a138" />
+            <path d="M6 65 34 29 51 51 63 38 87 65" stroke="#fff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="m7 76 25-16 20 9 17-13 18 20M14 86l23-7 19 6 17-4" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M18 94h55" stroke="#f3a138" strokeWidth="3" strokeLinecap="round" />
+          </svg>
+          <span className="signature-wordmark">
+            <span>SMOKY</span><span>INSIDER</span>
+            <small>{visitorLanguage === "es" ? "TU GUÍA DE LOS SMOKIES" : "YOUR SMOKIES GUIDE"}</small>
+          </span>
+        </Link>
+        <div className="signature-utility">
+          <nav aria-label={visitorLanguage === "es" ? "Sitios asociados" : "Related sites and social channels"}>
+            <a className="signature-veterans" href="https://vols4vets.com/">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V2m1 2c5-4 8 3 14-1v12c-6 4-9-3-14 1" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /><path d="M6 7h5M6 10h5m3-3 4-1m-4 4 4-1m-4 4 4-1" fill="none" stroke="currentColor" strokeWidth="1.2" /></svg>
+              {visitorLanguage === "es" ? "Veteranos" : "Veterans"}
+            </a>
+            <a href={`https://hikesmoky.com${visitorLanguage === "en" ? "/" : "/" + visitorLanguage + "/"}`}>HikeSmoky</a>
+            <a href={`https://coalbucketwhiskey.com${visitorLanguage === "en" ? "/" : "/" + visitorLanguage + "/"}`}>Coal Bucket Whiskey</a>
+            <Link className="signature-my-plan" href="/my-plan">{visitorLanguage === "es" ? "Mi plan" : "My Plan"}</Link>
+            <a href="https://www.youtube.com/@SmokyInsider"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3" fill="#ff5a42" /><path d="m10 9 6 3-6 3z" fill="white" /></svg>YouTube</a>
           </nav>
-
-          <div className="standard-site-header-actions">
-            <Link className="standard-site-action standard-site-action-primary" href="/my-plan" aria-current={isCurrent(pathname, "/my-plan") ? "page" : undefined}>
-              My Plan
-            </Link>
-            <button
-              type="button"
-              ref={toggleRef}
-              className="menu-toggle"
-              aria-expanded={open}
-              aria-controls={drawerId}
-              onClick={() => {
-                setLanguageOpen(false);
-                setOpen((value) => !value);
-              }}
-            >
-              {open ? "Close" : "Menu"}
-            </button>
-          </div>
+          <VisitorLanguageSwitcher pathname={pathname} open={languageOpen} onOpenChange={(value) => { if (value) setOpen(false); setLanguageOpen(value); }} />
+        </div>
+        <nav className="signature-main-nav" aria-label={visitorLanguage === "es" ? "Navegación principal" : "Primary navigation"}>
+          {[
+            { href: "/see", en: "Explore", es: "Explorar" },
+            { href: "/do", en: "Things to do", es: "Qué hacer" },
+            { href: "/eat", en: "Eat & drink", es: "Comer y beber" },
+            { href: "/stay", en: "Places to stay", es: "Alojamiento" },
+            { href: "/events", en: "Events", es: "Eventos" },
+          ].map((link) => <Link key={link.href} href={link.href} aria-current={isCurrent(pathname, link.href) ? "page" : undefined}>{visitorLanguage === "es" ? link.es : link.en}</Link>)}
+        </nav>
+        <div className="signature-actions">
+          <button type="button" ref={toggleRef} className="signature-menu" aria-expanded={open} aria-controls={drawerId}
+            onClick={() => { setLanguageOpen(false); setOpen((value) => !value); }}>
+            {open ? (visitorLanguage === "es" ? "Cerrar" : "Close") : (visitorLanguage === "es" ? "Menú" : "Menu")}
+          </button>
+          <Link className="signature-free" href={fieldGuideForLanguage(visitorLanguage)}>{visitorLanguage === "es" ? "RECURSOS GRATIS" : "FREE RESOURCES"}</Link>
         </div>
       </div>
-
-      <VisitorLanguageSwitcher
-        pathname={pathname}
-        open={languageOpen}
-        onOpenChange={(value) => {
-          if (value) setOpen(false);
-          setLanguageOpen(value);
-        }}
-      />
-
       {open ? (
         <button
           type="button"

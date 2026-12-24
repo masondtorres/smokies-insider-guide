@@ -7,6 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./insider-home.module.css";
 import { visitorHomes } from "@/data/visitor-home";
+import { editorialPhotos } from "@/data/editorial-photos";
 import { fieldGuideForLanguage, homeForLanguage, visitorLanguages, type TranslatedLanguage, type VisitorLanguage } from "@/lib/visitor-language";
 
 const photos = "/images/photos/";
@@ -60,23 +61,25 @@ function Icon({ name }: { name: string }) {
 
 export default function InsiderHome({ locale = "en" }: { locale?: VisitorLanguage }) {
   const t = locale === "en" ? null : visitorHomes[locale as TranslatedLanguage];
+  const editorial = locale === "en" || locale === "es";
+  const townPhotos = [editorialPhotos.gatlinburg, editorialPhotos.mill, editorialPhotos.courthouse, editorialPhotos.wye];
   const lang = visitorLanguages.find(({ id }) => id === locale)?.tag ?? "en";
   return (
-    <main className={styles.home} lang={lang}>
+    <main className={styles.home + (editorial ? " " + styles.editorialHome : "")} lang={lang}>
       <section className={styles.heroWrap} aria-labelledby="home-heading">
         <div className={styles.hero}>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>{t?.hero[0] ?? "Smoky Insider"}</p>
-            <h1 id="home-heading">{t?.hero[1] ?? "Take the good detour."}</h1>
-            <p>{homeRouteCopy[locale][0]}</p>
+            <p className={styles.eyebrow}>{editorial ? (locale === "es" ? "Grandes Montañas Humeantes · Tennessee" : "Great Smoky Mountains · East Tennessee") : t?.hero[0]}</p>
+            <h1 id="home-heading">{editorial ? (locale === "es" ? <>Ven por las montañas.<span>Quédate por mucho más.</span></> : <>Come for the mountains.<span>Stay for more.</span></>) : t?.hero[1]}</h1>
+            <p>{editorial ? (locale === "es" ? "Descubre Gatlinburg, Pigeon Forge, Sevierville y Townsend. Encuentra lugares para visitar, restaurantes y un plan que puedes usar hoy." : "The best of Gatlinburg, Pigeon Forge, Sevierville and Townsend. Find your next adventure, discover local favorites and make a plan that gets you there.") : homeRouteCopy[locale][0]}</p>
             <div className={styles.heroActions}>
-              <a className={styles.primary} href="#local-picks">{t?.action ?? "Pick my next stop"}</a>
+              <a className={styles.primary} href="#local-picks">{editorial ? (locale === "es" ? "Planea tu próxima salida" : "Plan your next outing") : t?.action}</a>
               <Link className={styles.secondary} href={fieldGuideForLanguage(locale)}>{homeRouteCopy[locale][1]}</Link>
             </div>{t && <p className={styles.languageNote}>{t.english}</p>}
           </div>
           <figure className={styles.heroPhoto}>
-            <Image src={photos + "newfound-gap-road-hero.webp"} alt={t?.photoAlt ?? "A bend in Newfound Gap Road framed by golden autumn trees and distant Smoky Mountain ridges"} fill sizes="(max-width: 1260px) 96vw, 1184px" preload />
-            <figcaption><span>{t?.photoCaption ?? "Newfound Gap Road in autumn"}</span><small><Link href="/photo-credits">{t?.photoCredit ?? "Photo"}: Andrew Heneen</Link></small></figcaption>
+            <Image src={photos + (editorial ? "kuwohi-east-view.webp" : "newfound-gap-road-hero.webp")} alt={editorial ? (locale === "es" ? "Cordilleras azules vistas desde Kuwohi" : "Blue mountain ridges seen from Kuwohi") : t?.photoAlt ?? "Newfound Gap Road"} fill sizes={editorial ? "(max-width: 760px) 94vw, 54vw" : "(max-width: 1260px) 96vw, 1184px"} preload />
+            <figcaption><span>{editorial ? (locale === "es" ? "Vista desde Kuwohi" : "View from Kuwohi") : t?.photoCaption}</span><small><Link href="/photo-credits">{t?.photoCredit ?? "Photo"}: {editorial ? "Acroterion · CC BY-SA 4.0" : "Andrew Heneen"}</Link></small></figcaption>
           </figure>
         </div>
         <nav className={styles.townJump} aria-labelledby="home-town-jump">
@@ -87,6 +90,15 @@ export default function InsiderHome({ locale = "en" }: { locale?: VisitorLanguag
             </a></li>
           ))}</ul>
         </nav>
+      </section>
+
+      <section className={styles.townSection} aria-labelledby="town-heading">
+        <div className={styles.wrap}>
+          <header className={styles.sectionHeader}><div><p className={styles.eyebrow}>{t?.towns[0] ?? "Explore by town"}</p><h2 id="town-heading">{t?.towns[1] ?? "Four towns. Four different days."}</h2><p>{t?.towns[2] ?? "Pick the town that fits your mood, not the one with the most pins on a map."}</p></div></header>
+          <div className={styles.towns}>
+            {towns.map(({name,line,href}, index) => <Link key={href} href={href}>{editorial ? <figure className={styles.destinationPhoto}><Image src={photos + townPhotos[index].file + ".webp"} alt={locale === "es" ? "" : townPhotos[index].caption} fill sizes="(max-width: 700px) 90vw, 33vw" /><figcaption>{townPhotos[index].credit} · {townPhotos[index].rights}</figcaption></figure> : <Icon name="mountain"/>}<h3>{name}</h3><p>{t?.townLines[index] ?? line}</p></Link>)}
+          </div>
+        </div>
       </section>
 
       <LocalCall locale={locale} />
@@ -109,15 +121,14 @@ export default function InsiderHome({ locale = "en" }: { locale?: VisitorLanguag
         </div>
       </section>
 
-      <section className={styles.townSection} aria-labelledby="town-heading">
-        <div className={styles.wrap}>
-          <header className={styles.sectionHeader}><div><p className={styles.eyebrow}>{t?.towns[0] ?? "Explore by town"}</p><h2 id="town-heading">{t?.towns[1] ?? "Four towns. Four different days."}</h2><p>{t?.towns[2] ?? "Pick the town that fits your mood, not the one with the most pins on a map."}</p></div></header>
-          <div className={styles.towns}>
-            {towns.map(({name,line,href}, index) => <Link key={href} href={href}><Icon name="mountain"/><h3>{name}</h3><p>{t?.townLines[index] ?? line}</p></Link>)}
-          </div>
+      {editorial && <section className={styles.wrap + " " + styles.videoFeature} aria-labelledby="video-heading">
+        <figure className={styles.destinationPhoto}><Image src={photos + "townsend-wye.webp"} alt={locale === "es" ? "Río Little River en Townsend" : "Little River at Townsend Wye"} fill sizes="(max-width: 760px) 94vw, 50vw" /><figcaption>David Ratledge · CC BY 4.0</figcaption></figure>
+        <div><p className={styles.eyebrow}>{locale === "es" ? "Conoce los Smokies" : "See the Smokies"}</p>
+          <h2 id="video-heading">{locale === "es" ? "Los Smokies en movimiento." : "See the Smokies in motion."}</h2>
+          <p>{locale === "es" ? "Encuentra Smoky Insider en YouTube y explora las montañas antes de tu visita." : "Find Smoky Insider on YouTube, and explore the mountains before your visit."}</p>
+          <a className={styles.primary} href="https://www.youtube.com/@SmokyInsider">{locale === "es" ? "Visita nuestro canal" : "Visit our YouTube channel"}</a>
         </div>
-      </section>
-
+      </section>}
       <section className={styles.wrap + " " + styles.signupSection} aria-labelledby="trip-notes-heading">
         <div className={styles.signup}>
           <div>

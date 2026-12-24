@@ -9,6 +9,7 @@ import "./globals.css";
 import "./brand-system.css";
 import "./places.css";
 import "./insider-theme.css";
+import "./signature-header.css";
 
 const GA_MEASUREMENT_ID = "G-MPRKPD95C1";
 
@@ -86,6 +87,7 @@ export default function RootLayout({
         </div>
         <GlobalSiteFooter />
         <MobileBottomNav />
+        {process.env.VERCEL_ENV !== "preview" && <>
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
           strategy="afterInteractive"
@@ -100,6 +102,7 @@ export default function RootLayout({
           `}
         </Script>
         <Analytics />
+        </>}
       </body>
     </html>
   );
