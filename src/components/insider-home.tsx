@@ -78,10 +78,10 @@ export default function InsiderHome({ locale = "en" }: { locale?: VisitorLanguag
               <Link className={styles.secondary} href={fieldGuideForLanguage(locale)}>{homeRouteCopy[locale][1]}</Link>
             </div>{editorial && <a className={styles.watchJump} href="#watch-smokies">{locale === "es" ? "▶ Mira los Smokies en video" : "▶ Watch the Smokies"}</a>}{t && <p className={styles.languageNote}>{t.english}</p>}
           </div>
-          <figure className={styles.heroPhoto}>
-            <Image src={photos + (editorial ? "kuwohi-east-view.webp" : "newfound-gap-road-hero.webp")} alt={editorial ? (locale === "es" ? "Cordilleras azules vistas desde Kuwohi" : "Blue mountain ridges seen from Kuwohi") : t?.photoAlt ?? "Newfound Gap Road"} fill sizes={editorial ? "100vw" : "(max-width: 1260px) 96vw, 1184px"} unoptimized={editorial} preload />
-            <figcaption><span>{editorial ? (locale === "es" ? "Vista desde Kuwohi" : "View from Kuwohi") : t?.photoCaption}</span><small><Link href="/photo-credits">{t?.photoCredit ?? "Photo"}: {editorial ? "Acroterion · CC BY-SA 4.0" : "Andrew Heneen"}</Link></small></figcaption>
-          </figure>
+          {!editorial && <figure className={styles.heroPhoto}>
+            <Image src={photos + "newfound-gap-road-hero.webp"} alt={t?.photoAlt ?? "Newfound Gap Road"} fill sizes="(max-width: 1260px) 96vw, 1184px" preload />
+            <figcaption><span>{t?.photoCaption}</span><small><Link href="/photo-credits">{t?.photoCredit ?? "Photo"}: Andrew Heneen</Link></small></figcaption>
+          </figure>}
         </div>
         <nav className={styles.townJump} aria-labelledby="home-town-jump">
           <p id="home-town-jump">{townJumpLabel[locale]}</p>
