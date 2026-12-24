@@ -37,6 +37,7 @@ export function FieldGuide({ locale = "en" }: { locale?: VisitorLanguage }) {
         <h1>{t.hero[1]}</h1>
         <p>{t.hero[2]}</p>
         <nav aria-label={t.nav} className={styles.jumps}>
+          {(locale === "en" || locale === "es") && <a href="#free-resources">{locale === "en" ? "Free resources" : "Recursos gratis"}</a>}
           {trailheads.map((town) => <a key={town.id} href={`#${town.id}`}>{town.name}</a>)}
           {(locale === "en" || locale === "es") && <a href="#gatlinburg-craft-loop">{locale === "en" ? "Crafts & city parks" : "Artesanías y parques"}</a>}
           <a href="#national-park">{t.parkJump}</a>
@@ -48,6 +49,18 @@ export function FieldGuide({ locale = "en" }: { locale?: VisitorLanguage }) {
       </figure>
     </header>
     {t.english && <p className={styles.languageNote}>{t.english}</p>}
+    {(locale === "en" || locale === "es") && <section id="free-resources" className={styles.freeResources} aria-labelledby="free-resources-title">
+      <h2 id="free-resources-title">{locale === "en" ? "Free Resources" : "Recursos gratis"}</h2>
+      <h3>{locale === "en" ? "Family picture hunt" : "Búsqueda de fotos familiar"}</h3>
+      <p>{locale === "en" ? "Choose a language and print one letter-size page: eight little things to notice together, with room to sketch. No signup, purchase or prize." : "Elige un idioma e imprime una página tamaño carta: ocho detalles para descubrir juntos, con espacio para dibujar. Sin registro, compras ni premios."}</p>
+      <div className={styles.freeDownloadLinks}>
+        {(locale === "en" ? ["en", "es"] : ["es", "en"]).map((language) => (
+          <a key={language} href={`/resources/smoky-insider-family-picture-hunt-${language}.pdf`} download lang={language}>
+            {language === "en" ? "English PDF · 1 page" : "PDF en español · 1 página"}
+          </a>
+        ))}
+      </div>
+    </section>}
     <nav className={styles.handy} aria-label={t.quickLabel}>
       {handyPaths.map((href, index) => <Link key={href} href={href}><strong>{t.quick[index][0]} <span aria-hidden="true"> →</span></strong><span>{t.quick[index][1]}</span></Link>)}
       <a href={`https://coalbucketwhiskey.com${locale === "en" ? "" : `/${locale}`}/trails`}>
