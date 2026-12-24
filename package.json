@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --test src/lib/contact.test.ts src/lib/rainy-day.test.ts src/lib/conditions.test.ts src/lib/newsletter.test.ts src/lib/local-calls.test.ts src/data/place-visits.test.ts"
+    "test": "tsx --test src/lib/contact.test.ts src/lib/rainy-day.test.ts src/lib/conditions.test.ts src/lib/newsletter.test.ts src/lib/local-calls.test.ts src/data/place-visits.test.ts src/data/visitor-events.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "5.3.2",

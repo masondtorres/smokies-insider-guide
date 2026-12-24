@@ -82,7 +82,7 @@ function HeaderForPath({ pathname }: { pathname: string }) {
   const [languageOpen, setLanguageOpen] = useState(false);
   const visitorLanguage = useVisitorLanguage();
   const visitorHome = homeForLanguage(visitorLanguage);
-  const navHref = (href: string) => href === "/field-guide" ? fieldGuideForLanguage(visitorLanguage) : href;
+  const navHref = (href: string) => href === "/field-guide" ? fieldGuideForLanguage(visitorLanguage) : href === "/events" && visitorLanguage === "es" ? "/es/events" : href;
   const drawerId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -146,7 +146,7 @@ function HeaderForPath({ pathname }: { pathname: string }) {
             { href: "/eat", en: "Eat & drink", es: "Comer y beber" },
             { href: "/stay", en: "Places to stay", es: "Alojamiento" },
             { href: "/events", en: "Events", es: "Eventos" },
-          ].map((link) => <Link key={link.href} href={link.href} aria-current={isCurrent(pathname, link.href) ? "page" : undefined}>{visitorLanguage === "es" ? link.es : link.en}</Link>)}
+          ].map((link) => <Link key={link.href} href={navHref(link.href)} aria-current={isCurrent(pathname, navHref(link.href)) ? "page" : undefined}>{visitorLanguage === "es" ? link.es : link.en}</Link>)}
         </nav>
         <div className="signature-actions">
           <button type="button" ref={toggleRef} className="signature-menu" aria-expanded={open} aria-controls={drawerId}
