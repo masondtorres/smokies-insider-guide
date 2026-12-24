@@ -1,3 +1,4 @@
+import { PublishedLodgingListing } from "@/components/published-lodging-listing";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BusinessPageShell, BusinessPathLinks } from "@/components/business-intake";
@@ -23,13 +24,15 @@ export default function BusinessListingsPage() {
         <div>
           <p className="eyebrow">Directory status</p>
           <h2>{publishedBusinessListings.length} verified listings published</h2>
-          <p>The public directory remains empty until real submissions are reviewed. Requesting a listing does not guarantee publication, ranking or featured status.</p>
+          <p>{publishedBusinessListings.length === 0 ? "The public directory remains empty until real submissions are reviewed. " : "Standard listings are free and not sponsored. "}Requesting a listing does not guarantee publication, ranking or featured status.</p>
         </div>
         <div className="business-action-row">
           <a className="business-primary-action" href="#listing-request">Request a basic listing</a>
           <Link className="business-secondary-action" href="/business-listings/claim">Claim your business</Link>
         </div>
       </section>
+
+      <PublishedLodgingListing />
 
       <ListingRequestForm />
 

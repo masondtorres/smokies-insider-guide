@@ -57,5 +57,28 @@ export const businessListingFields = [
   "claim option",
 ] as const;
 
-// Listings stay empty until a real business is submitted and its details are verified.
-export const publishedBusinessListings: BusinessListing[] = [];
+// Publish only real, reviewed submissions. Unconfirmed fields remain null.
+export const publishedBusinessListings: BusinessListing[] = [{
+  id: "smoky-mountains-lodge",
+  name: "Smoky Mountains Lodge",
+  category: "cabin or lodging",
+  location: "Wears Valley, Tennessee",
+  address: null,
+  phone: null,
+  website: "https://smokymountainslodge.com/",
+  hours: null,
+  description: "Three-bedroom mountain cabin sleeping up to ten, with three bathrooms, a game room and a covered outdoor hot tub.",
+  photos: ["/images/listings/smoky-mountains-lodge-exterior.webp", "/images/listings/smoky-mountains-lodge-hot-tub.webp"],
+  map: null,
+  coupons: null,
+  featuredOffer: null,
+  tags: ["Wears Valley", "cabin", "game room", "hot tub"],
+  familyFriendlyStatus: "yes",
+  localNotes: "Two king bedrooms and one queen bedroom; four twin beds share the game room. Seasonal community pool access; confirm dates with the host.",
+  priceRange: null,
+  bookingLink: "https://smokymountainslodge.com/",
+  socialLinks: [],
+  placementStatus: "standard",
+  claimStatus: "unknown",
+  verifiedAt: "2026-12-24",
+}];
