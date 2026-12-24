@@ -85,3 +85,10 @@
 .localStopLinks a:focus-visible{outline:3px solid #a74a1e;outline-offset:3px}
 @media(max-width:640px){.localStop{display:block}.localStop p{margin-top:.35rem}}
 @media print{.localStop{break-inside:avoid}}
+
+.freeResources{scroll-margin-top:6rem;margin:1rem 0 0;padding:clamp(1rem,3.2vw,1.8rem);border:1px solid var(--line);border-radius:1rem;background:#fff}
+.freeResources h3{margin-top:.7rem;font-size:1.2rem;line-height:1.3}
+.freeResources p{margin-top:.45rem;color:var(--body);max-width:65ch}
+.freeDownloadLinks{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1rem}
+.freeDownloadLinks a{display:inline-flex;align-items:center;min-height:44px;padding:.55rem .9rem;border:1px solid var(--pine);border-radius:.4rem;background:#fff;color:var(--pine);font-weight:750;text-decoration:underline;text-underline-offset:.18em}
+.freeDownloadLinks a:focus-visible{outline:3px solid #a74a1e;outline-offset:3px}

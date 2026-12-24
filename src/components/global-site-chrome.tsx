@@ -153,7 +153,7 @@ function HeaderForPath({ pathname }: { pathname: string }) {
             onClick={() => { setLanguageOpen(false); setOpen((value) => !value); }}>
             {open ? (visitorLanguage === "es" ? "Cerrar" : "Close") : (visitorLanguage === "es" ? "Menú" : "Menu")}
           </button>
-          <Link className="signature-free" href={fieldGuideForLanguage(visitorLanguage)}>{visitorLanguage === "es" ? "RECURSOS GRATIS" : "FREE RESOURCES"}</Link>
+          <Link className="signature-free" href={fieldGuideForLanguage(visitorLanguage) + (visitorLanguage === "en" || visitorLanguage === "es" ? "#free-resources" : "")}>{visitorLanguage === "es" ? "RECURSOS GRATIS" : "FREE RESOURCES"}</Link>
         </div>
       </div>
       {open ? (
