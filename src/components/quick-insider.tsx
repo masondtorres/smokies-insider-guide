@@ -17,16 +17,16 @@ export function QuickLane({lane,query,children}:{lane:Lane;query:Query;children?
 const town = towns.find(([id])=>id===query.town);
 const craving = cravings.find(([id])=>id===query.want);
 const activity = fun.find(([id])=>id===query.want);
-const ids = lane==="eat" ? (town ? food[town[0]][craving?.[0]??"any"] : []) : lane==="do" ? activities[activity?.[0]??"kids"] : sights;
+const ids = lane==="eat" ? (town ? food[town[0]][craving?.[0]??"any"] : ["food","bennett","applewood","peace"]) : lane==="do" ? activities[activity?.[0]??"kids"] : sights;
 return <main className={s.shell}><nav className={s.trail} aria-label="Quick guide"><Link href="/">Home</Link>{doors.map(([key,name])=><Link key={key} href={"/"+key} aria-current={key===lane?"page":undefined}>{name}</Link>)}</nav>
 <section className={s.intro}><p className={s.tag}>Find your next stop</p><h1>{lane==="eat"?"Where are you eating?":lane==="do"?"What sounds fun?":"What’s worth a stop?"}</h1>
-<p>{lane==="eat" ? "Choose a town and we’ll show a few places worth checking, close to where you’re spending the day." :
+<p>{lane==="eat" ? "Browse a few local picks below, or choose your town to narrow the list." :
   lane==="do" ? "Pick what your group is in the mood for. Start with one good stop instead of crossing town all day." :
   "Start with a river walk, mountain view or a scenic stop you can fit into the day you already have."}</p>
 {lane==="eat"&&<Chips label="Choose a town" items={towns} active={town?.[0]} href={id=>"/eat?town="+id+(craving?"&want="+craving[0]:"")}/>}
 {lane==="do"&&<Chips label="Choose something to do" items={fun} active={activity?.[0]??"kids"} href={id=>"/do?want="+id}/>}</section>
-{lane==="eat"&&town&&<section className={s.step}><h2>What sounds good?</h2><Chips label="Choose a craving" items={cravings} active={craving?.[0]??"any"} href={id=>"/eat?town="+town[0]+"&want="+id}/></section>}
-{ids.length>0&&<section className={s.results}><h2>{lane==="eat"? `${craving&&craving[0]!=="any"?craving[1]:"Places to eat"} in ${town?.[1]}`:lane==="do"?(activity?.[1]??"Shows with little kids"):"A few stops to start with"}</h2><Picks ids={ids}/><p className={s.note}>Check hours, tickets and prices before you go. <Link href="/deals">Look for current offers</Link>.</p></section>}
+{lane==="eat"&&town&&<section className={s.step}><h2>What sounds good?</h2><Chips label="Choose a craving" items={cravings} active={craving?.[0]??"any"} href={id=>"/eat?town="+town[0]+"&want="+id}/><div className={s.actions}><Link href="/eat">See picks in all four towns</Link></div></section>}
+{ids.length>0&&<section className={s.results}><h2>{lane==="eat"? (town ? `${craving&&craving[0]!=="any"?craving[1]:"Places to eat"} in ${town[1]}` : "One place to start in each town"):lane==="do"?(activity?.[1]??"Shows with little kids"):"A few stops to start with"}</h2><Picks ids={ids}/><p className={s.note}>{lane==="eat"?"Check today’s hours, menu and wait before you go.":"Check hours, tickets and prices before you go."} <Link href="/deals">Look for current offers</Link>.</p></section>}
 {lane==="eat"&&town&&ids.length===0&&<section className={s.step}><h2>No confirmed match in {town[1]} yet.</h2><p>{craving?.[0]==="vegan"?"We don’t list a dish as vegan unless we can confirm it. Try the Pigeon Forge vegan option below, or see all food picks for this town.":"Try another craving, or see all food picks for this town."}</p><div className={s.actions}><Link href={"/eat?town="+town[0]}>All food picks in {town[1]}</Link>{craving?.[0]==="vegan"&&town[0]!=="pigeon-forge"&&<Link href="/eat?town=pigeon-forge&want=vegan">Vegan option in Pigeon Forge</Link>}</div></section>}
 <nav className={s.guideLinks} aria-label="Keep planning">
   <Link href="/today">Check today’s conditions</Link>

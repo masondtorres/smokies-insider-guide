@@ -4,7 +4,7 @@ export const fun = [["kids","Show with little kids"],["laughs","Show with more l
 export const food: Record<string, Record<string,string[]>> = {
  gatlinburg:{any:["jimmy","gatbbq","food"],bbq:["gatbbq"],quick:[],vegan:[],breakfast:["food"]},
  "pigeon-forge":{any:["deli","bennett","hogg"],bbq:["bennett","hogg"],quick:["deli"],vegan:["mellow"],breakfast:[]},
- sevierville:{any:["tofu"],bbq:[],quick:[],vegan:[],breakfast:[]},
+ sevierville:{any:["applewood","tofu"],bbq:[],quick:[],vegan:[],breakfast:["applewood"]},
  townsend:{any:["peace"],bbq:[],quick:[],vegan:[],breakfast:[]}
 };
 export const activities: Record<string,string[]> = { kids:["stampede","feud"], laughs:["feud","stampede"], coaster:["coaster"] };
@@ -51,7 +51,7 @@ export const picks:Record<string,Pick> = {
     "why": "Already downtown and in the mood for pancakes? Open the menu first and see if it fits your group.",
     "url": "https://pancakepantry.com/menus/",
     "cta": "See menu & hours",
-    "address": "Pancake Pantry Tennessee"
+    "address": "628 Parkway, Gatlinburg TN"
   },
   "deli": {
     "label": "Pigeon Forge • Sandwiches",
@@ -92,6 +92,14 @@ export const picks:Record<string,Pick> = {
     "url": "https://www.bennetts-bbq.com/",
     "cta": "Menu and hours",
     "address": "714 River Rd, Gatlinburg TN"
+  },
+  "applewood": {
+    "label": "Sevierville • Southern cooking",
+    "name": "Applewood Farmhouse Restaurant",
+    "why": "For a sit-down country meal on Apple Valley Road. The restaurant serves breakfast, lunch and dinner.",
+    "url": "https://www.applewoodfarmhouserestaurant.com/",
+    "cta": "Menu and hours",
+    "address": "240 Apple Valley Road, Sevierville TN"
   },
   "tofu": {
     "label": "Sevierville • Thai",
