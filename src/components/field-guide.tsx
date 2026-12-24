@@ -61,6 +61,15 @@ export function FieldGuide({ locale = "en" }: { locale?: VisitorLanguage }) {
           </a>
         ))}
       </div>
+      <h3>{locale === "en" ? "Three-day Smokies family plan" : "Plan familiar de tres días en los Smokies"}</h3>
+      <p>{locale === "en" ? "Plan three days on one letter-size sheet. Fill it in on your device with a PDF reader, save a copy, or print and write by hand. Make your own choices, with space for weather backups." : "Organiza tres días en una sola hoja tamaño carta. Rellénala con un lector de PDF, guarda una copia o imprímela y escribe a mano. Elige tus propias paradas y anota alternativas por si llueve."}</p>
+      <div className={styles.freeDownloadLinks}>
+        {(locale === "en" ? ["en", "es"] : ["es", "en"]).map((language) => (
+          <a key={language} href={`/resources/smoky-insider-three-day-family-plan-${language}.pdf`} download lang={language}>
+            {language === "en" ? "English fillable PDF · 1 page" : "PDF rellenable en español · 1 página"}
+          </a>
+        ))}
+      </div>
       <FamilyOutingVideo locale={locale} />
     </section>}
     <nav className={styles.handy} aria-label={t.quickLabel}>
