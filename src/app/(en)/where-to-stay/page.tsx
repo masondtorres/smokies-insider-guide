@@ -4,9 +4,28 @@ import type { Metadata } from "next";
 import { DirectAnswer, JsonLd, LastUpdated, SiteFooter, SiteHeader, SourceBox } from "@/components/guide";
 import { guidePages, towns } from "@/lib/smokiesData";
 
+const title = "Where to Stay in the Smokies: Compare Gatlinburg, Pigeon Forge, Sevierville and Townsend";
+const description = guidePages["/where-to-stay"].description;
+
 export const metadata: Metadata = {
-  title: "Where to Stay in the Smokies: Compare Gatlinburg, Pigeon Forge, Sevierville and Townsend",
-  description: guidePages["/where-to-stay"].description,
+  title,
+  description,
+  alternates: { canonical: "/where-to-stay" },
+  openGraph: {
+    type: "website",
+    siteName: "Smoky Insider",
+    title: `${title} | Smoky Insider`,
+    description,
+    url: "/where-to-stay",
+    locale: "en_US",
+    images: [{ url: "/images/photos/kuwohi-east-view.jpg", width: 1583, height: 1000, alt: "View east from Kuwohi, photographed by Acroterion (CC BY-SA 4.0)" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${title} | Smoky Insider`,
+    description,
+    images: ["/images/photos/kuwohi-east-view.jpg"],
+  },
 };
 
 const tripTypes = [
