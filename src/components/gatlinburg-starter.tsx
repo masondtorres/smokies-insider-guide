@@ -96,6 +96,10 @@ export function GatlinburgStarter({ locale }: { locale: VisitorLanguage }) {
       <legend>{t.hunt}</legend>
       {t.photos.map((photo) => <label key={photo}><input type="checkbox" /> {photo}</label>)}
     </fieldset>
+    {(locale === "en" || locale === "es") && <div className={styles.localStopLinks}>
+      <a href="/resources/smoky-insider-family-picture-hunt.pdf" download aria-describedby="family-picture-hunt-description">{locale === "en" ? "Download the free family picture hunt (PDF)" : "Descarga gratis la búsqueda de fotos familiar (PDF)"}</a>
+      <p id="family-picture-hunt-description">{locale === "en" ? "Two letter-size pages: English on page 1, Spanish on page 2. Eight things to notice together, with space to sketch. Print only the language you need. No signup, purchase or prize." : "Dos páginas tamaño carta: inglés en la página 1 y español en la página 2. Ocho detalles para descubrir juntos, con espacio para dibujar. Imprime solo tu idioma. Sin registro, compras ni premios."}</p>
+    </div>}
   </section>;
 }
 
