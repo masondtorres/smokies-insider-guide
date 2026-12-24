@@ -193,3 +193,12 @@
 @media(max-width:760px){.editorialHome .heroCopy{display:block;padding:1.25rem 0 1.4rem}.editorialHome .hero h1{font-size:clamp(2.7rem,8.4vw,4rem);max-width:18ch}.editorialHome .heroCopy>p:not(.eyebrow){font-size:1.06rem;margin:.75rem 0 0}.editorialHome .townJump{margin-top:.5rem;gap:.25rem}.editorialHome .towns{grid-template-columns:1fr 1fr;gap:1.25rem .8rem}.editorialHome .towns a:first-child{grid-row:auto;grid-column:1/3}.editorialHome .towns a:first-child .destinationPhoto{aspect-ratio:1.8;min-height:0}.editorialHome .destinationPhoto{min-height:7.5rem}.editorialHome .towns a:nth-child(4){grid-column:1/3}.editorialHome .towns h3{font-size:1.8rem}.editorialHome .towns a:first-child h3{font-size:2.2rem}.editorialHome .towns p{font-size:.97rem}.editorialHome .videoFeature{grid-template-columns:1fr;gap:1.1rem;padding-block:1.5rem 2.4rem}.editorialHome .videoFeature .destinationPhoto{min-height:12rem}}
 
 .editorialHome .watchJump{display:inline-flex;align-items:center;min-height:44px;color:#102e44;text-decoration:underline;text-underline-offset:.25em;font-weight:750;margin-top:.65rem}.editorialHome .videoLinks{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}.editorialHome .videoLinks a{min-height:44px;display:inline-flex;align-items:center}.editorialHome .videoFeature{scroll-margin-top:10rem;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}@media(max-width:760px){.editorialHome .videoFeature{grid-template-columns:minmax(0,1fr);scroll-margin-top:6rem}}
+
+/* The approved short film sits beside the trip introduction, rather than pushing it down. */
+.editorialHome .videoHero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,4vw,4rem);width:min(83rem,calc(100% - 3.6rem));margin-inline:auto;padding:clamp(1.4rem,3vw,2.5rem) 0 0}
+.editorialHome .videoHero .heroCopy{display:block;width:100%;padding:0;margin:0}
+.editorialHome .videoHero .heroCopy>p:not(.eyebrow){margin-top:.85rem}
+.editorialHome .heroFilm{min-width:0;width:100%;max-width:34rem;justify-self:end;color:#344b5d}
+.editorialHome .heroFilm a{color:#102e44;font-weight:700;text-decoration:underline;text-underline-offset:.15em}
+@media(max-width:980px){.editorialHome .videoHero{width:calc(100% - 2rem);gap:1.5rem}}
+@media(max-width:760px){.editorialHome .videoHero{grid-template-columns:minmax(0,1fr);gap:1.1rem}.editorialHome .heroFilm{max-width:none;justify-self:stretch}}
