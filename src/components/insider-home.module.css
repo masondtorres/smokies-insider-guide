@@ -191,3 +191,42 @@
 .editorialHome .videoFeature .destinationPhoto{min-height:15rem}
 @media(max-width:980px){.editorialHome .wrap,.editorialHome .heroWrap{width:calc(100% - 2rem)}.editorialHome .hero{gap:1.35rem;min-height:27rem}.editorialHome .heroPhoto{min-height:25rem}.editorialHome .hero h1{font-size:clamp(3.25rem,6.4vw,4.5rem)}}
 @media(max-width:760px){.editorialHome .hero{display:flex;flex-direction:column;gap:0;min-height:0}.editorialHome .heroCopy{padding:.7rem 0 1.4rem}.editorialHome .hero h1{font-size:clamp(3.4rem,10vw,4.6rem)}.editorialHome .heroPhoto{min-height:0;aspect-ratio:1.65}.editorialHome .heroCopy>p:not(.eyebrow){font-size:1.06rem}.editorialHome .townJump{margin-top:.5rem;gap:.25rem}.editorialHome .towns{grid-template-columns:1fr 1fr;gap:1.25rem .8rem}.editorialHome .towns a:first-child{grid-row:auto;grid-column:1/3}.editorialHome .towns a:first-child .destinationPhoto{aspect-ratio:1.8;min-height:0}.editorialHome .destinationPhoto{min-height:7.5rem}.editorialHome .towns a:nth-child(4){grid-column:1/3}.editorialHome .towns h3{font-size:1.8rem}.editorialHome .towns a:first-child h3{font-size:2.2rem}.editorialHome .towns p{font-size:.97rem}.editorialHome .videoFeature{grid-template-columns:1fr;gap:1.1rem;padding-block:1.5rem 2.4rem}.editorialHome .videoFeature .destinationPhoto{min-height:12rem}}
+
+/* Immersive destination photography and an airy magazine-style seasonal spread. */
+.editorialHome .heroWrap{width:min(96rem,100%);padding-top:0}
+.editorialHome .hero{position:relative;display:grid;grid-template-columns:1fr;min-height:clamp(26rem,37vw,35rem);gap:0;overflow:hidden;background:#102e44}
+.editorialHome .heroPhoto{position:absolute;inset:0;min-height:0;z-index:0;margin:0}
+.editorialHome .heroPhoto img{object-position:center 43%}
+.editorialHome .heroPhoto::after{inset:0;height:auto;background:linear-gradient(90deg,#082e40cc 0%,#082e408f 28%,#082e4030 58%,transparent 84%),linear-gradient(0deg,#082e4050,transparent 33%)}
+.editorialHome .heroPhoto figcaption{z-index:3;background:#082e40e0;right:1.25rem;bottom:.8rem}
+.editorialHome .heroCopy{position:relative;z-index:1;max-width:50rem;padding:clamp(2.5rem,5.5vw,5rem);align-self:center}
+.editorialHome .hero .eyebrow{color:#ffd38a;letter-spacing:.14em;font-size:.9rem}
+.editorialHome .hero h1{color:white;font-family:var(--font-ui),sans-serif;font-weight:800;text-transform:none;font-size:clamp(3rem,5.7vw,5.2rem);line-height:.99;letter-spacing:-.035em;text-shadow:0 2px 12px #082e4090}
+.editorialHome .heroCopy>p:not(.eyebrow){color:#fff;font-size:1.23rem;max-width:43ch;text-shadow:0 2px 9px #082e40}
+.editorialHome .hero .primary{background:#f3ab43;border-color:#f3ab43;color:#082e40;font-size:1.06rem}
+.editorialHome .hero .primary:hover{background:#ffd080}
+.editorialHome .hero .secondary{background:#082e408f;border:2px solid white;color:#fff}
+.editorialHome .hero .secondary:hover{background:#082e40;color:#fff}
+.editorialHome .townJump{width:min(83rem,calc(100% - 3.6rem));margin:1rem auto 0}
+.editorialHome .seasonFeature{padding:clamp(2rem,4.2vw,4rem) 0 1.4rem}
+.editorialHome .seasonIntro{max-width:57rem;margin:0 auto clamp(2.3rem,4.5vw,4.25rem);text-align:center}
+.editorialHome .seasonIntro h2{font:750 clamp(2.6rem,4.6vw,4.4rem)/1.04 var(--font-ui),sans-serif;letter-spacing:-.04em;text-transform:none}
+.editorialHome .seasonIntro>p:not(.eyebrow){font-size:1.16rem;line-height:1.5;color:#344b5d;max-width:61ch;margin:.8rem auto 1.5rem}
+.editorialHome .experienceLinks{display:flex;justify-content:center;flex-wrap:wrap;gap:.7rem 1.7rem}
+.editorialHome .experienceLinks a{display:inline-flex;align-items:center;min-height:44px;font-size:1.05rem;font-weight:750;color:#102e44;border-bottom:2px solid #b7351c;text-decoration:none}
+.editorialHome .experienceLinks a:hover{color:#b7351c}
+.editorialHome .seasonStory{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(1.4rem,4.4vw,4.25rem);align-items:center}
+.editorialHome .seasonStory figure{margin:0;min-height:clamp(21rem,32vw,31rem);position:relative;background:#102e44;overflow:hidden}
+.editorialHome .seasonStory figure img{object-fit:cover;object-position:55% 46%}
+.editorialHome .seasonStory figcaption{position:absolute;bottom:0;right:0;left:0;background:linear-gradient(transparent,#082e40e6);padding:1.25rem .65rem .5rem;text-align:right;color:#fff;font-size:.8rem}
+.editorialHome .seasonCopy h3{font:750 clamp(2.05rem,3.2vw,3.25rem)/1.06 var(--font-ui),sans-serif;letter-spacing:-.035em}
+.editorialHome .seasonCopy>p:not(.eyebrow){font-size:1.12rem;margin:.65rem 0 1.1rem}
+.editorialHome .seasonCopy ul{list-style:none;padding:0;margin:0 0 .9rem}
+.editorialHome .seasonCopy li{padding:.85rem 0;border-top:1px solid #d0dbe4;display:flex;flex-direction:column;gap:.22rem}
+.editorialHome .seasonCopy li a{font-size:1.12rem;color:#102e44;font-weight:750;text-decoration:underline;text-underline-offset:.15em}
+.editorialHome .seasonCopy li span{font-size:.96rem;font-weight:600;color:#b7351c}
+.editorialHome .seasonCopy small{display:block;color:#536470;font-size:.84rem;line-height:1.4;margin-top:.65rem}
+.editorialHome .parkNote{border-top:1px solid #d8e1e8;border-bottom:1px solid #d8e1e8;padding:.95rem 0;margin:2rem 0 0;font-size:1rem;color:#344b5d;display:flex;flex-wrap:wrap;gap:.25rem .5rem;align-items:baseline}
+.editorialHome .parkNote a{font-weight:750;text-underline-offset:.13em}
+.editorialHome .parkNote strong{color:#102e44}
+@media(max-width:760px){.editorialHome .heroWrap{width:100%}.editorialHome .hero{min-height:30rem;display:grid;grid-template-columns:1fr}.editorialHome .heroCopy{padding:2.1rem 1.25rem 3.3rem;align-self:center}.editorialHome .hero h1{font-size:clamp(2.9rem,8.5vw,4.25rem);max-width:14ch}.editorialHome .heroCopy>p:not(.eyebrow){font-size:1.05rem;max-width:35ch}.editorialHome .heroPhoto{position:absolute;inset:0;aspect-ratio:auto;min-height:0}.editorialHome .heroPhoto img{object-position:58% center}.editorialHome .heroPhoto::after{background:linear-gradient(90deg,#082e40d9,#082e4075 70%,#082e402c),linear-gradient(0deg,#082e4080,transparent 35%)}.editorialHome .heroPhoto figcaption{bottom:.45rem;right:.45rem;max-width:80%;font-size:.75rem}.editorialHome .hero .eyebrow{font-size:.8rem}.editorialHome .townJump{width:calc(100% - 2rem)}.editorialHome .seasonStory{grid-template-columns:1fr;gap:1.3rem}.editorialHome .seasonStory figure{min-height:15rem;aspect-ratio:1.56}.editorialHome .seasonIntro{text-align:left;margin-bottom:2rem}.editorialHome .experienceLinks{justify-content:flex-start;gap:.4rem 1.25rem}.editorialHome .seasonIntro h2{font-size:2.55rem}.editorialHome .parkNote{display:block}.editorialHome .parkNote span,.editorialHome .parkNote a{display:block;margin-top:.3rem}}

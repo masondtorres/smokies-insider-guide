@@ -70,8 +70,8 @@ export default function InsiderHome({ locale = "en" }: { locale?: VisitorLanguag
         <div className={styles.hero}>
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>{editorial ? (locale === "es" ? "Grandes Montañas Humeantes · Tennessee" : "Great Smoky Mountains · East Tennessee") : t?.hero[0]}</p>
-            <h1 id="home-heading">{editorial ? (locale === "es" ? <>Ven por las montañas.<span>Quédate por mucho más.</span></> : <>Come for the mountains.<span>Stay for more.</span></>) : t?.hero[1]}</h1>
-            <p>{editorial ? (locale === "es" ? "Descubre Gatlinburg, Pigeon Forge, Sevierville y Townsend. Encuentra lugares para visitar, restaurantes y un plan que puedes usar hoy." : "The best of Gatlinburg, Pigeon Forge, Sevierville and Townsend. Find your next adventure, discover local favorites and make a plan that gets you there.") : homeRouteCopy[locale][0]}</p>
+            <h1 id="home-heading">{editorial ? (locale === "es" ? <>Descubre las Grandes<br/>Montañas Humeantes</> : <>Discover the<br/>Great Smoky Mountains</>) : t?.hero[1]}</h1>
+            <p>{editorial ? (locale === "es" ? "Paisajes de montaña, pueblos con encanto y aventuras en familia. Planea tu visita a Gatlinburg, Pigeon Forge, Sevierville y Townsend." : "Mountain views, small-town discoveries and family adventures. Plan your visit to Gatlinburg, Pigeon Forge, Sevierville and Townsend.") : homeRouteCopy[locale][0]}</p>
             <div className={styles.heroActions}>
               <a className={styles.primary} href="#local-picks">{editorial ? (locale === "es" ? "Planea tu próxima salida" : "Plan your next outing") : t?.action}</a>
               <Link className={styles.secondary} href={fieldGuideForLanguage(locale)}>{homeRouteCopy[locale][1]}</Link>
@@ -92,6 +92,34 @@ export default function InsiderHome({ locale = "en" }: { locale?: VisitorLanguag
         </nav>
       </section>
 
+      {editorial && <section className={styles.wrap + " " + styles.seasonFeature} aria-labelledby="season-heading">
+        <header className={styles.seasonIntro}>
+          <p className={styles.eyebrow}>{locale === "es" ? "TU ESCAPADA A LAS MONTAÑAS" : "YOUR SMOKY MOUNTAIN GETAWAY"}</p>
+          <h2 id="season-heading">{locale === "es" ? "Las montañas son solo el principio." : "The mountains are just the beginning."}</h2>
+          <p>{locale === "es" ? "Desde paseos por el parque hasta una noche de luces y una cena en familia, encuentra experiencias que puedes combinar sin perder el día en el auto." : "From a quiet morning in the national park to an evening of family fun, find the experiences that fit together without spending your day in the car."}</p>
+          <div className={styles.experienceLinks}>
+            <Link href="/do">{locale === "es" ? "Qué hacer" : "Things to do"}</Link>
+            <Link href="/eat">{locale === "es" ? "Comer y beber" : "Food & drink"}</Link>
+            <Link href="/stay">{locale === "es" ? "Dónde alojarte" : "Places to stay"}</Link>
+            <Link href={fieldGuideForLanguage(locale)}>{locale === "es" ? "Guía gratuita" : "Free field guide"}</Link>
+          </div>
+        </header>
+        <article className={styles.seasonStory}>
+          <figure><Image src={photos + editorialPhotos.wheel.file + ".webp"} alt={locale === "es" ? "Noria Great Smoky Mountain Wheel en Pigeon Forge" : "Great Smoky Mountain Wheel in Pigeon Forge"} fill sizes="(max-width: 760px) 94vw, 46vw" /><figcaption>Sarah Stierch · CC0 · {locale === "es" ? "foto de archivo" : "archive photo"}</figcaption></figure>
+          <div className={styles.seasonCopy}>
+            <p className={styles.eyebrow}>{locale === "es" ? "INVIERNO 2026–27" : "WINTER 2026–27"}</p>
+            <h3>{locale === "es" ? "Las noches se iluminan." : "Make a night of the lights."}</h3>
+            <p>{locale === "es" ? "Dos ciudades celebran el invierno con recorridos de luces. Elige una para no pasar la noche en el tráfico." : "Two towns light up the winter. Pick one for the evening instead of spending it in traffic."}</p>
+            <ul role="list">
+              <li><a href="https://www.mypigeonforge.com/blog/winterfest-wonders-of-light-walking-trail/">{locale === "es" ? "Pigeon Forge: paseo de luces gratuito" : "Pigeon Forge: free Wonders of Light walking trail"}</a><span>{locale === "es" ? "6 nov. 2026–31 ene. 2027 · 17:00–1:00" : "Nov 6, 2026–Jan 31, 2027 · 5 p.m.–1 a.m."}</span></li>
+              <li><a href="https://www.gatlinburg.com/event/gatlinburg-winter-magic/26/">{locale === "es" ? "Gatlinburg: Winter Magic" : "Gatlinburg: Winter Magic light displays"}</a><span>{locale === "es" ? "5 nov. 2026–15 feb. 2027" : "Nov 5, 2026–Feb 15, 2027"}</span></li>
+            </ul>
+            <Link className={styles.inlineLink} href="/events">{locale === "es" ? "Más eventos y consejos de temporada" : "More events and seasonal ideas"}</Link>
+            <small>{locale === "es" ? "Fechas según los sitios oficiales de turismo, consultados el 23 dic. 2026. Confirma horarios y condiciones antes de salir." : "Dates from the official tourism guides, checked Dec 23, 2026. Confirm hours and conditions before leaving."}</small>
+          </div>
+        </article>
+        <div className={styles.parkNote}><strong>{locale === "es" ? "¿Planeas visitar el parque en invierno?" : "Visiting the national park in winter?"}</strong> <span>{locale === "es" ? "Los cierres de carreteras pueden cambiar por la nieve y el hielo." : "Road access can change with snow and ice."}</span> <a href="https://www.nps.gov/grsm/planyourvisit/conditions.htm">{locale === "es" ? "Consulta avisos oficiales del parque" : "Check official park alerts"}</a></div>
+      </section>}
       <section className={styles.townSection} aria-labelledby="town-heading">
         <div className={styles.wrap}>
           <header className={styles.sectionHeader}><div><p className={styles.eyebrow}>{t?.towns[0] ?? "Explore by town"}</p><h2 id="town-heading">{t?.towns[1] ?? "Four towns. Four different days."}</h2><p>{t?.towns[2] ?? "Pick the town that fits your mood, not the one with the most pins on a map."}</p></div></header>
