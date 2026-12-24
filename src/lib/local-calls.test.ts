@@ -25,7 +25,10 @@ test("all eight saved outings reopen the exact town and weather choice", () => {
 
 test("language links preserve an outing without altering English-only routes", () => {
   assert.equal(languageOfPath("/pt-br"), "pt-br");
-  assert.equal(languageOfPath("/today"), null);
+  assert.equal(languageOfPath("/today"), "en");
+  assert.equal(languageOfPath("/es/today"), "es");
+  assert.equal(languageLink("es", "/today", "", ""), "/es/today");
+  assert.equal(languageLink("en", "/es/today", "", ""), "/today");
   assert.equal(languageLink("es", "/de", "?town=pigeon-forge&weather=rain", "#local-picks"), "/es?town=pigeon-forge&weather=rain#local-picks");
   assert.equal(languageLink("en", "/es", "?town=townsend", "#local-picks"), "/?town=townsend#local-picks");
   assert.equal(languageLink("de", "/today", "?unrelated=1", "#road"), "/de");
