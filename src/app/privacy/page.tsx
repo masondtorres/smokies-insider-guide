@@ -16,6 +16,7 @@ export default function PrivacyPage() {
     "Google Analytics is enabled with Measurement ID G-MPRKPD95C1 to measure page views, traffic sources and engagement. Google Analytics may use cookies or similar identifiers under Google's policies.",
     "Smoky Insider does not intentionally send names, email addresses, contact-message bodies or saved-plan content to Google Analytics as analytics event properties.",
     "If you join the email list, Smoky Insider sends the email address you supply to Resend to manage your subscription. You can unsubscribe using the link in each newsletter. You do not need to join to use the trip planner or read the parking guide.",
+    "The featured YouTube video uses privacy-enhanced embedding and loads only when you choose Play video. At that point your browser connects to YouTube and YouTube may process information under its own privacy policy. Closing the video removes the player.",
     "No custom Google Analytics conversion events are enabled as part of this initial setup.",
     "This policy must be reviewed before adding advertising personalization, account-based tracking or additional analytics data collection.",
   ]} />;

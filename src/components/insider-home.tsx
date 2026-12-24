@@ -1,6 +1,7 @@
 import { localCallHref, localTowns } from "@/data/local-calls";
 import { SmokiesNetwork } from "./global-site-chrome";
 import { LocalCall } from "./local-call";
+import { SmokiesVideo } from "./smokies-video";
 import { NewsletterForm } from "./newsletter-form";
 import { getNewsletterConfig } from "@/lib/newsletter";
 import Image from "next/image";
@@ -75,7 +76,7 @@ export default function InsiderHome({ locale = "en" }: { locale?: VisitorLanguag
             <div className={styles.heroActions}>
               <a className={styles.primary} href="#local-picks">{editorial ? (locale === "es" ? "Planea tu próxima salida" : "Plan your next outing") : t?.action}</a>
               <Link className={styles.secondary} href={fieldGuideForLanguage(locale)}>{homeRouteCopy[locale][1]}</Link>
-            </div>{t && <p className={styles.languageNote}>{t.english}</p>}
+            </div>{editorial && <a className={styles.watchJump} href="#watch-smokies">{locale === "es" ? "▶ Mira los Smokies en video" : "▶ Watch the Smokies"}</a>}{t && <p className={styles.languageNote}>{t.english}</p>}
           </div>
           <figure className={styles.heroPhoto}>
             <Image src={photos + (editorial ? "kuwohi-east-view.webp" : "newfound-gap-road-hero.webp")} alt={editorial ? (locale === "es" ? "Cordilleras azules vistas desde Kuwohi" : "Blue mountain ridges seen from Kuwohi") : t?.photoAlt ?? "Newfound Gap Road"} fill sizes={editorial ? "(max-width: 760px) 94vw, 54vw" : "(max-width: 1260px) 96vw, 1184px"} preload />
@@ -103,6 +104,18 @@ export default function InsiderHome({ locale = "en" }: { locale?: VisitorLanguag
 
       <LocalCall locale={locale} />
 
+      {editorial && <section id="watch-smokies" className={styles.wrap + " " + styles.videoFeature} aria-labelledby="video-heading">
+        <SmokiesVideo spanish={locale === "es"} />
+        <div><p className={styles.eyebrow}>{locale === "es" ? "Mira antes de viajar" : "Watch before you go"}</p>
+          <h2 id="video-heading">{locale === "es" ? "Un paseo por los Smokies." : "Take a walk in the Smokies."}</h2>
+          <p>{locale === "es" ? "Recorre Little River Trail con este video de Visit Gatlinburg: naturaleza, agua y bosque, sin música. Después, consulta las condiciones del parque para preparar tu propia aventura." : "Follow Little River Trail in this video from Visit Gatlinburg: real forest, flowing water and natural sounds, without music. Then check park conditions to plan your own adventure."}</p>
+          <div className={styles.videoLinks}>
+            <a className={styles.primary} href="https://hikesmoky.com/">{locale === "es" ? "Explora los senderos" : "Explore hiking trails"}</a>
+            <a className={styles.inlineLink} href="https://www.youtube.com/@SmokyInsider">{locale === "es" ? "Canal de Smoky Insider" : "Smoky Insider on YouTube"}</a>
+          </div>
+        </div>
+      </section>}
+
       <SmokiesNetwork locale={locale} />
 
       <div className={styles.wrap}>
@@ -121,14 +134,6 @@ export default function InsiderHome({ locale = "en" }: { locale?: VisitorLanguag
         </div>
       </section>
 
-      {editorial && <section className={styles.wrap + " " + styles.videoFeature} aria-labelledby="video-heading">
-        <figure className={styles.destinationPhoto}><Image src={photos + "townsend-wye.webp"} alt={locale === "es" ? "Río Little River en Townsend" : "Little River at Townsend Wye"} fill sizes="(max-width: 760px) 94vw, 50vw" /><figcaption>David Ratledge · CC BY 4.0</figcaption></figure>
-        <div><p className={styles.eyebrow}>{locale === "es" ? "Conoce los Smokies" : "See the Smokies"}</p>
-          <h2 id="video-heading">{locale === "es" ? "Los Smokies en movimiento." : "See the Smokies in motion."}</h2>
-          <p>{locale === "es" ? "Encuentra Smoky Insider en YouTube y explora las montañas antes de tu visita." : "Find Smoky Insider on YouTube, and explore the mountains before your visit."}</p>
-          <a className={styles.primary} href="https://www.youtube.com/@SmokyInsider">{locale === "es" ? "Visita nuestro canal" : "Visit our YouTube channel"}</a>
-        </div>
-      </section>}
       <section className={styles.wrap + " " + styles.signupSection} aria-labelledby="trip-notes-heading">
         <div className={styles.signup}>
           <div>
