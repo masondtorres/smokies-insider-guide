@@ -1,10 +1,11 @@
 "use client";
 
 import { FormEvent, useMemo, useState } from "react";
+import { createEmailDraft } from "@/lib/email-draft";
+import { EmailDraftActions } from "./email-draft-actions";
 
 type FormState = "idle" | "submitting" | "success" | "error" | "email_fallback";
 
-const CONTACT_EMAIL = "masondtorres@duck.com";
 
 const reasons = [
   "General question",
@@ -51,7 +52,7 @@ function subjectForVariant(variant: ContactFormProps["variant"]) {
   return "Smoky Insider Contact";
 }
 
-function buildMailto(variant: ContactFormProps["variant"], fields: FieldValues) {
+function buildDraft(variant: ContactFormProps["variant"], fields: FieldValues) {
   const labels: Array<[string, string]> = [
     ["Name", fields.name],
     ["Email", fields.email],
@@ -68,14 +69,14 @@ function buildMailto(variant: ContactFormProps["variant"], fields: FieldValues) 
     .filter(([, value]) => value.trim())
     .map(([label, value]) => `${label}:\n${value.trim()}`)
     .join("\n\n");
-  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subjectForVariant(variant))}&body=${encodeURIComponent(body)}`;
+  return createEmailDraft(subjectForVariant(variant), body);
 }
 
 export function ContactForm({ variant = "contact" }: ContactFormProps) {
   const [state, setState] = useState<FormState>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [fields, setFields] = useState<FieldValues>(emptyFields);
-  const mailtoHref = useMemo(() => buildMailto(variant, fields), [variant, fields]);
+  const draft = useMemo(() => buildDraft(variant, fields), [variant, fields]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -133,16 +134,17 @@ export function ContactForm({ variant = "contact" }: ContactFormProps) {
         setState("email_fallback");
         return;
       }
-      if (!response.ok) {
+      if (!response.ok || result?.ok !== true || typeof result?.id !== "string" || !result.id.trim()) {
         setState("error");
-        setErrorMessage(result?.error || "Something went wrong. You can use the email option below instead.");
+        setErrorMessage(result?.error || "Delivery could not be confirmed. You can use the email option below instead.");
         return;
       }
       setState("success");
       setFields(emptyFields);
       form.reset();
     } catch {
-      setState("email_fallback");
+      setState("error");
+      setErrorMessage("Delivery could not be confirmed. You can use the email option below instead.");
     }
   }
 
@@ -158,11 +160,12 @@ export function ContactForm({ variant = "contact" }: ContactFormProps) {
 
   if (state === "email_fallback") {
     return (
-      <div className="contact-form-status" role="status">
-        <h2>Open your email to finish sending</h2>
-        <p>The website email service is not connected yet. Your information is preserved below in a pre-addressed email draft. Review it in your email app and press send.</p>
-        <p><a className="button button-primary" href={mailtoHref}>Open email draft</a></p>
-        <p>If no email app opens, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+      <div className="contact-form-status">
+        <div role="status">
+          <h2>Your message has not been sent</h2>
+          <p>Online delivery is unavailable. Open the prepared draft or copy the request into your usual email service. Review it before sending.</p>
+        </div>
+        <EmailDraftActions draft={draft} />
         <button type="button" className="button button-secondary" onClick={() => setState("idle")}>Edit form</button>
       </div>
     );
@@ -204,13 +207,13 @@ export function ContactForm({ variant = "contact" }: ContactFormProps) {
         <label className="contact-form-full">Message <span aria-hidden="true">*</span><textarea name="message" rows={6} required maxLength={5000} defaultValue={fields.message} /></label>
       </div>
       {state === "error" && (
-        <div role="alert">
-          <p className="contact-form-error">{errorMessage}</p>
-          <p><a href={mailtoHref}>Email {CONTACT_EMAIL} instead</a></p>
+        <div>
+          <p className="contact-form-error" role="alert">{errorMessage}</p>
+          <EmailDraftActions draft={draft} />
         </div>
       )}
       <button type="submit" className="button button-primary" disabled={state === "submitting"}>{state === "submitting" ? "Sending" : "Send message"}</button>
-      <p className="contact-form-help">If website delivery is unavailable, this form will give you a pre-addressed email draft instead of pretending your message was sent.</p>
+      <p className="contact-form-help">If online delivery is unavailable, you can copy your request and send it using your regular email service.</p>
     </form>
   );
 }

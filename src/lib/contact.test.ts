@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { getContactConfig, validateContactInput } from "./contact";
+import { CONTACT_EMAIL, createEmailDraft } from "./email-draft";
+import { createListingContact, listingEmailDraft } from "./listing-request";
 
 describe("validateContactInput", () => {
   it("rejects missing required fields", () => {
@@ -88,5 +90,34 @@ describe("getContactConfig", () => {
     process.env.RESEND_API_KEY = prev.RESEND_API_KEY;
     process.env.CONTACT_EMAIL = prev.CONTACT_EMAIL;
     process.env.EMAIL_FROM = prev.EMAIL_FROM;
+  });
+});
+
+describe("manual email fallback", () => {
+  it("keeps visible text and mailto fields equivalent, including special characters", () => {
+    const subject = "Inquiry: café / cabin?";
+    const body = "Name: Alex\nMessage: A & B + 100%\nhttps://example.test/?a=1&b=2";
+    const draft = createEmailDraft(subject, body);
+    const url = new URL(draft.href);
+    assert.equal(url.pathname, CONTACT_EMAIL);
+    assert.equal(url.searchParams.get("subject"), subject);
+    assert.equal(url.searchParams.get("body"), body);
+    assert.equal(draft.text, "Subject: " + subject + "\n\n" + body);
+  });
+
+  it("preserves the verified listing request, including authority and optional photo credit", () => {
+    const result = createListingContact({
+      name: "Test Representative", email: "sample@example.test", businessName: "Example Café",
+      category: "Restaurant or food business", town: "Townsend", website: "https://example.test",
+      role: "Representante", description: "Actividades para visitantes", photoCredit: "Photo: Sample",
+      permission: true, hpWebsite: "",
+    });
+    assert.equal(result.ok, true);
+    if (!result.ok) return;
+    const draft = listingEmailDraft(result.payload);
+    for (const value of ["Test Representative", "sample@example.test", "Example Café", "Townsend", "Representante", "Actividades para visitantes", "Photo: Sample", "Requester confirmed authority"]) {
+      assert.ok(draft.text.includes(value));
+      assert.ok(decodeURIComponent(draft.href).includes(value));
+    }
   });
 });
