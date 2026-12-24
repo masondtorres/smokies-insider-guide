@@ -3,7 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/guide";
 import { breadcrumbSchema, webPageSchema } from "@/lib/seoSchema";
 import { PrintButton } from "./print-button";
-import "./cheat-sheet.css";
+import "@/app/parking-timing-cheat-sheet/cheat-sheet.css";
 
 export const metadata: Metadata = {
   title: "2026 Smokies Parking and Timing Cheat Sheet",

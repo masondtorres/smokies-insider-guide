@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/guide";
 import { formatCheckedAt, getTodayConditions } from "@/lib/conditions";
 import { breadcrumbSchema, webPageSchema } from "@/lib/seoSchema";
 import { todayAlternates } from "@/lib/visitor-language";
-import "../decision-tools.css";
+import "@/app/decision-tools.css";
 
 export const revalidate = 900;
 

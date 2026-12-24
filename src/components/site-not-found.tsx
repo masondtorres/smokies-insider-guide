@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="si-width" style={{ padding: "64px 0 80px" }}>
+    <main lang="en" className="si-width" style={{ padding: "64px 0 80px" }}>
       <p className="si-kicker">Page not found</p>
       <h1>That route is not on this map.</h1>
       <p>

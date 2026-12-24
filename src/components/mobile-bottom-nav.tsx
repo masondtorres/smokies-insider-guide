@@ -19,7 +19,7 @@ export function MobileBottomNav() {
 
   return (
     <div className={styles.shell}>
-      <nav className={styles.nav} aria-label="Mobile primary navigation">
+      <nav className={styles.nav} aria-label="Mobile primary navigation" lang="en">
         {links.map((link) => {
           const href = locale === "es" && link.href === "/today" ? "/es/today" : link.href;
           const current = pathname === href || pathname.startsWith(`${href}/`);
@@ -28,6 +28,7 @@ export function MobileBottomNav() {
               className={`${styles.link}${current ? ` ${styles.current}` : ""}`}
               href={href}
               key={link.href}
+              lang={locale === "es" && link.href === "/today" ? "es" : "en"}
               aria-current={current ? "page" : undefined}
             >
               {locale === "es" && link.href === "/today" ? "Hoy" : link.label}
