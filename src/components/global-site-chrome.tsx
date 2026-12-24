@@ -7,17 +7,33 @@ import { SiteIdentity } from "@/components/site-mark";
 import { VisitorLanguageSwitcher, useVisitorLanguage } from "./visitor-language-switcher";
 import { fieldGuideForLanguage, homeForLanguage, visitorLanguages, type VisitorLanguage } from "@/lib/visitor-language";
 
+const portfolioSites = [
+  { label: "Smoky Insider", href: "https://www.smokyinsider.com/" },
+  { label: "HikeSmoky", href: "https://hikesmoky.com/" },
+  { label: "Coal Bucket Whiskey", href: "https://coalbucketwhiskey.com/" },
+  { label: "Vols4Vets", href: "https://www.vols4vets.com/" },
+  { label: "GT Playbook", href: "https://www.gtplaybook.com/" },
+  { label: "Towers Books", href: "https://towersbooks.com/" },
+  { label: "Mason D. Torres", href: "https://masondtorres.com/" },
+  { label: "Local Trade Garden", href: "https://localtradegarden.com/" },
+] as const;
+
+const socialChannels = [
+  { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61597707012903" },
+  { label: "YouTube", href: "https://www.youtube.com/@SmokyInsider" },
+] as const;
+
 const primaryNav = [
   { label: "Explore", href: "/see" },
-  { label: "Events", href: "/events" },
+  { label: "Things to do", href: "/do" },
+  { label: "Hike", href: "https://hikesmoky.com/" },
   { label: "Eat", href: "/eat" },
   { label: "Drink", href: "https://coalbucketwhiskey.com/" },
-  { label: "Hike", href: "https://hikesmoky.com/" },
-  { label: "Do", href: "/do" },
+  { label: "Stay", href: "/stay" },
+  { label: "Events", href: "/events" },
   { label: "Today", href: "/today" },
   { label: "Guide", href: "/field-guide" },
   { label: "Plan", href: "/start-planning" },
-  { label: "Stay", href: "/stay" },
   { label: "My Plan", href: "/my-plan" },
 ];
 
@@ -136,16 +152,24 @@ function HeaderForPath({ pathname }: { pathname: string }) {
           </span>
         </Link>
         <div className="signature-utility">
-          <nav aria-label={visitorLanguage === "es" ? "Sitios asociados" : "Related sites and social channels"}>
-            <a className="signature-veterans" href="https://vols4vets.com/">
+          <nav aria-label={visitorLanguage === "es" ? "Sitios asociados y redes sociales" : "Related sites and social channels"}>
+            <details className="portfolio-disclosure" onToggle={(event) => { if (event.currentTarget.open) event.currentTarget.parentElement?.querySelectorAll<HTMLDetailsElement>("details.portfolio-disclosure").forEach((item) => { if (item !== event.currentTarget) item.open = false; }); }} onKeyDown={(event) => { if (event.key === "Escape") { event.currentTarget.open = false; event.currentTarget.querySelector("summary")?.focus(); } }}>
+              <summary>{visitorLanguage === "es" ? "Nuestros sitios" : "Our Websites"}</summary>
+              <ul className="portfolio-panel" aria-label={visitorLanguage === "es" ? "Nuestros sitios" : "Our Websites"}>
+                {portfolioSites.map((site) => <li key={site.href}><a href={site.href} aria-current={site.label === "Smoky Insider" ? "page" : undefined}>{site.label}</a></li>)}
+              </ul>
+            </details>
+            <a className="signature-veterans" href="https://www.vols4vets.com/">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V2m1 2c5-4 8 3 14-1v12c-6 4-9-3-14 1" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /><path d="M6 7h5M6 10h5m3-3 4-1m-4 4 4-1m-4 4 4-1" fill="none" stroke="currentColor" strokeWidth="1.2" /></svg>
               {visitorLanguage === "es" ? "Veteranos" : "Veterans"}
             </a>
-            <a href={`https://hikesmoky.com${visitorLanguage === "en" ? "/" : "/" + visitorLanguage + "/"}`}>HikeSmoky</a>
-            <a href={`https://coalbucketwhiskey.com${visitorLanguage === "en" ? "/" : "/" + visitorLanguage + "/"}`}>Coal Bucket Whiskey</a>
+            <details className="portfolio-disclosure portfolio-follow" onToggle={(event) => { if (event.currentTarget.open) event.currentTarget.parentElement?.querySelectorAll<HTMLDetailsElement>("details.portfolio-disclosure").forEach((item) => { if (item !== event.currentTarget) item.open = false; }); }} onKeyDown={(event) => { if (event.key === "Escape") { event.currentTarget.open = false; event.currentTarget.querySelector("summary")?.focus(); } }}>
+              <summary>{visitorLanguage === "es" ? "Síguenos" : "Follow"}</summary>
+              <ul className="portfolio-panel" aria-label={visitorLanguage === "es" ? "Síguenos" : "Follow"}>
+                {socialChannels.map((channel) => <li key={channel.href}><a href={channel.href} target="_blank" rel="noopener noreferrer">{channel.label}</a></li>)}
+              </ul>
+            </details>
             <Link className="signature-my-plan" href="/my-plan">{visitorLanguage === "es" ? "Mi plan" : "My Plan"}</Link>
-            <a href="https://www.facebook.com/profile.php?id=61597707012903" aria-label={visitorLanguage === "es" ? "Smoky Insider en Facebook" : "Smoky Insider on Facebook"}>Facebook</a>
-            <a href="https://www.youtube.com/@SmokyInsider"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3" fill="#ff5a42" /><path d="m10 9 6 3-6 3z" fill="white" /></svg>YouTube</a>
           </nav>
           <VisitorLanguageSwitcher pathname={pathname} open={languageOpen} onOpenChange={(value) => { if (value) setOpen(false); setLanguageOpen(value); }} />
         </div>
@@ -153,9 +177,9 @@ function HeaderForPath({ pathname }: { pathname: string }) {
           {[
             { href: "/see", en: "Explore", es: "Explorar" },
             { href: "/do", en: "Things to do", es: "Qué hacer" },
+            { href: "https://hikesmoky.com/", en: "Hike", es: "Senderismo" },
             { href: "/eat", en: "Eat", es: "Comer" },
             { href: "https://coalbucketwhiskey.com/", en: "Drink", es: "Beber" },
-            { href: "https://hikesmoky.com/", en: "Hike", es: "Senderismo" },
             { href: "/stay", en: "Places to stay", es: "Alojamiento" },
             { href: "/events", en: "Events", es: "Eventos" },
           ].map((link) => link.href === "https://coalbucketwhiskey.com/" ? <a key={link.href} href={drinkHref} aria-label={drinkAccessLabel}>{drinkLabel}</a> : link.href === "https://hikesmoky.com/" ? <a key={link.href} href={hikeHref} aria-label={hikeAccessLabel}>{hikeLabel}</a> : <Link key={link.href} href={navHref(link.href)} aria-current={isCurrent(pathname, navHref(link.href)) ? "page" : undefined}>{visitorLanguage === "es" ? link.es : link.en}</Link>)}
@@ -198,7 +222,7 @@ function HeaderForPath({ pathname }: { pathname: string }) {
               key={`mobile-${link.href}`}
               onClick={() => setOpen(false)}
             >
-              {visitorLanguage === "es" && link.href === "/today" ? "Hoy" : link.href === "/eat" && visitorLanguage === "es" ? "Comer" : link.label}
+              {visitorLanguage === "es" && link.href === "/today" ? "Hoy" : link.href === "/eat" && visitorLanguage === "es" ? "Comer" : visitorLanguage === "es" && link.href === "/do" ? "Qué hacer" : link.label}
             </Link>
           ))}
         </nav>
