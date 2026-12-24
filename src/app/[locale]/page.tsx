@@ -21,7 +21,8 @@ async function localeFor(params: LocalePage["params"]) {
 
 export async function generateMetadata({ params }: LocalePage): Promise<Metadata> {
   const locale = await localeFor(params);
-  return visitorMetadata({ locale, page: "home", ...visitorHomes[locale] });
+  const metadata = visitorMetadata({ locale, page: "home", ...visitorHomes[locale] });
+  return { ...metadata, title: { absolute: `${visitorHomes[locale].title} | Smoky Insider` } };
 }
 
 export default async function LocalizedHome({ params }: LocalePage) {
