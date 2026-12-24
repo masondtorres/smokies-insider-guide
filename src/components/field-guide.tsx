@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { FamilyOutingVideo } from "@/components/family-outing-video";
 import { PrintButton } from "@/components/print-button";
+import { GatlinburgParkingChoice } from "@/components/gatlinburg-parking-choice";
 import { GatlinburgLocalStops } from "@/components/gatlinburg-local-stops";
 import { GatlinburgStarter, gatlinburgStarterTitle } from "@/components/gatlinburg-starter";
 import { nationalParkLinks, trailheads } from "@/data/field-guide";
@@ -105,12 +106,14 @@ export function FieldGuide({ locale = "en" }: { locale?: VisitorLanguage }) {
               <Link href={localCallHref(town.id, "rain", home)}>{t.rain}</Link>
               <Link href={`/${town.id}`}>{t.townGuide}</Link>
               {town.id === "gatlinburg" && <a href="#gatlinburg-starter">{gatlinburgStarterTitle(locale)}</a>}
+              {town.id === "gatlinburg" && (locale === "en" || locale === "es") && <Link href={locale === "es" ? "#gatlinburg-parking-choice" : "/parking-traffic#gatlinburg-parking-choice"}>{locale === "es" ? "Elige dónde estacionar" : "Choose a parking garage"}</Link>}
             </div>
             <div className={styles.sourceBox}><p className={styles.eyebrow}>{t.official}</p><OfficialLinks links={town.links} labels={labels} /></div>
           </article>;
         })}
       </div>
     </section>
+    {locale === "es" && <GatlinburgParkingChoice locale="es" />}
     <GatlinburgStarter locale={locale} />
     {(locale === "en" || locale === "es") && <GatlinburgLocalStops locale={locale} />}
     <section id="national-park" className={styles.park} aria-labelledby="park-title">

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/guide";
+import { GatlinburgParkingChoice } from "@/components/gatlinburg-parking-choice";
 import { ParkingStrategyTool } from "@/components/parking-strategy-tool";
 import {
   LAST_CLUSTER_CHECK,
@@ -34,6 +35,8 @@ export default function ParkingTrafficPage() {
       <p className="home-note">
         Cluster last reviewed {LAST_CLUSTER_CHECK}. Prices, hours, tag rules and closures belong to the official source, not this page.
       </p>
+
+      <GatlinburgParkingChoice locale="en" />
 
       <section style={{ marginTop: 28 }}>
         <h2>By situation</h2>
@@ -85,7 +88,7 @@ export default function ParkingTrafficPage() {
           path: "/parking-traffic",
           title: pageTitle,
           description: pageDescription,
-          dateModified: "2026-09-10",
+          dateModified: "2026-12-24",
         })}
       />
       <JsonLd
