@@ -1,0 +1,17 @@
+.listing { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); padding: clamp(1rem, 3vw, 2rem); margin-block: 2rem; border: 1px solid #cbd5df; background: #fff; color: #172a40; scroll-margin-top: 1rem; }
+.photos { display: grid; gap: .75rem; align-content: start; min-width: 0; }
+.photos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.copy { min-width: 0; }
+.copy h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.1; margin: .3rem 0 .6rem; color: #172a40; }
+.copy p, .facts { font-size: 1.075rem; line-height: 1.55; }
+.kicker { color: #204d73; font-weight: 750; }
+.badge { color: #3d4c5d; font-weight: 700; }
+.facts { padding-left: 1.2rem; }
+.facts li { margin-block: .4rem; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.2rem; margin: 1.25rem 0; }
+.actions a { display: inline-flex; align-items: center; min-height: 44px; gap: .5rem; text-decoration: underline; color: #164d83; font-weight: 700; }
+.actions .primary { background: #164d83; color: #fff; padding: .7rem 1rem; text-decoration: none; }
+.actions a:focus-visible { outline: 3px solid #c04e16; outline-offset: 3px; }
+.copy small { display: block; font-size: .9rem; line-height: 1.5; color: #48586b; }
+@media (max-width: 700px) { .listing { grid-template-columns: 1fr; } .photos { grid-template-columns: 1fr 1fr; gap: .5rem; } }
+@media (max-width: 390px) { .photos { grid-template-columns: 1fr; } }

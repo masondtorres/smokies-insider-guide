@@ -1,3 +1,4 @@
+import { PublishedLodgingListing } from "@/components/published-lodging-listing";
 import Link from "next/link";
 import Image from "next/image";
 import { FamilyOutingVideo } from "@/components/family-outing-video";
@@ -113,6 +114,8 @@ export function FieldGuide({ locale = "en" }: { locale?: VisitorLanguage }) {
         })}
       </div>
     </section>
+    {locale === "es" && <PublishedLodgingListing locale="es" />}
+
     {locale === "es" && <GatlinburgParkingChoice locale="es" />}
     <GatlinburgStarter locale={locale} />
     {(locale === "en" || locale === "es") && <GatlinburgLocalStops locale={locale} />}

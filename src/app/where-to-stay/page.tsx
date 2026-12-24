@@ -1,3 +1,4 @@
+import { PublishedLodgingListing } from "@/components/published-lodging-listing";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { DirectAnswer, JsonLd, LastUpdated, SiteFooter, SiteHeader, SourceBox } from "@/components/guide";
@@ -58,6 +59,8 @@ export default function WhereToStayPage() {
             </table>
           </div>
         </section>
+
+        <PublishedLodgingListing />
 
         <section className="choose-by-trip" aria-labelledby="trip-type-title">
           <div>
