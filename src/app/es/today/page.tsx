@@ -1,0 +1,89 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { JsonLd } from "@/components/guide";
+import { getTodayConditions, type WeatherPlace } from "@/lib/conditions";
+import { todayAlternates } from "@/lib/visitor-language";
+import { breadcrumbSchema, webPageSchema } from "@/lib/seoSchema";
+import "../../decision-tools.css";
+
+export const revalidate = 900;
+const title = "Hoy en los Smokies: clima, cierres y estacionamiento";
+const description = "Antes de salir hacia Gatlinburg, Pigeon Forge o el parque nacional, consulta el pronóstico por altitud, avisos, cierres, tráfico y transporte en sus fuentes oficiales.";
+export const metadata: Metadata = { title, description, alternates: { canonical: "/es/today", languages: todayAlternates }, openGraph: { title, description, url: "/es/today", locale: "es_US" } };
+
+function checked(iso: string) {
+  return new Intl.DateTimeFormat("es-US", { timeZone: "America/New_York", dateStyle: "medium", timeStyle: "short" }).format(new Date(iso)) + " (hora del Este)";
+}
+const sourceCopy: Record<string, [string, string]> = {
+  "park-roads": ["Carreteras y senderos del parque", "Confirma que estén abiertos tanto tu destino como la carretera de acceso."],
+  "parking-tag": ["Permiso de estacionamiento del parque", "Si estacionas más de 15 minutos dentro del parque, revisa los requisitos vigentes. El permiso no garantiza un espacio."],
+  tdot: ["Tráfico en las carreteras estatales", "Consulta los incidentes y la circulación antes de salir hacia otra localidad."],
+  "gatlinburg-parking": ["Estacionamiento de Gatlinburg", "Consulta la información municipal antes de entrar al centro. Ten un estacionamiento alternativo."],
+  "events-pf": ["Eventos de Pigeon Forge", "Comprueba si hay desfiles, festivales u otros eventos que puedan cambiar tu recorrido."],
+  "events-gatlinburg": ["Eventos de Gatlinburg", "Confirma fecha, lugar y horario del evento directamente con el organizador."],
+  dollywood: ["Calendario de Dollywood", "Revisa el horario de la fecha en que piensas visitar el parque."],
+  "trolley-gburg": ["Trolley de Gatlinburg", "Confirma la ruta y el último viaje de regreso antes de dejar el auto."],
+  "trolley-pf": ["Trolley de Pigeon Forge", "Comprueba la ruta vigente y si funciona el día de tu visita."],
+};
+
+function Weather({ weather, heading }: { weather: WeatherPlace; heading: string }) {
+  const period = weather.status === "available" ? weather.period : null;
+  return <div>
+    <h2>{heading}</h2>
+    {period ? <p><strong lang="en">{period.shortForecast}</strong>{period.temperature != null ? <span> · {period.temperature} °{period.temperatureUnit}</span> : null}<br/><small>Pronóstico original del NWS en inglés.</small></p> :
+      <p>No se pudo actualizar el pronóstico. Consulta directamente la fuente oficial.</p>}
+    <p className="today-meta">Consulta: {checked(weather.checkedAt)}. <a href={weather.sourceUrl}>Oficina del Servicio Meteorológico Nacional (NWS)</a>.</p>
+  </div>;
+}
+
+export default async function SpanishTodayPage() {
+  const conditions = await getTodayConditions();
+  return <main className="today-page" lang="es">
+    <header className="today-hero">
+      <p className="home-kicker">Antes de salir</p>
+      <h1>¿Qué debo comprobar hoy en los Smokies?</h1>
+      <p>Compara el pronóstico del pueblo con el de la montaña. Luego confirma el acceso, el estacionamiento y los horarios del destino. No des por abierto un camino solo porque aparece en el mapa.</p>
+      <p className="today-checked">Último intento de consulta meteorológica: {checked(conditions.checkedAt)}. No es un informe de tráfico en vivo. Los datos originales del NWS y algunos sitios oficiales están en inglés.</p>
+      <p><Link href="/today" hrefLang="en" lang="en">English version</Link></p>
+    </header>
+    <div className="today-board">
+      <section className="today-weather" aria-label="Pronóstico por altitud">
+        <Weather weather={conditions.weatherTown} heading="Gatlinburg (zona baja)" />
+        <Weather weather={conditions.weatherHighCountry} heading="Newfound Gap (alta montaña)" />
+      </section>
+      <section className="today-block">
+        <p className="today-flag">Avisos meteorológicos</p>
+        <h2>Alertas del NWS para la zona de Gatlinburg (TNZ074)</h2>
+        {conditions.alertsStatus === "unavailable" ? <p>No se pudo consultar la lista de alertas. Comprueba la fuente antes de viajar.</p> :
+          conditions.alerts.length === 0 ? <p>En la última consulta, el NWS no devolvió alertas activas para esta zona. Esto no garantiza que el camino esté libre de peligro.</p> :
+          <ul lang="en">{conditions.alerts.map((alert, index) => <li key={index}><strong>{alert.event}.</strong> {alert.headline}</li>)}</ul>}
+        <p className="today-meta"><a href={conditions.alertsSourceUrl}>Consulta los avisos vigentes en el NWS de Morristown</a>.</p>
+      </section>
+      <section className="today-block">
+        <p className="today-flag">Antes de conducir</p>
+        <h2>La montaña puede tener condiciones distintas al pueblo</h2>
+        <p>Si hay hielo, tormentas o un cierre, no sigas hacia una carretera restringida. Comprueba el acceso al sendero antes de perder la señal del teléfono.</p>
+        <p><a href="https://hikesmoky.com/es/">Consulta los senderos en HikeSmoky</a> y utiliza las fuentes oficiales para decidir si puedes hacer la excursión.</p>
+      </section>
+      <section className="today-block">
+        <p className="today-flag">Fuentes oficiales</p>
+        <h2>Comprueba lo que podría cambiar tu plan</h2>
+        <div className="today-checks">
+          {conditions.officialChecks.map(item => {
+            const copy = sourceCopy[item.id];
+            return copy ? <article key={item.id}><h3>{copy[0]}</h3><p>{copy[1]}</p><p className="today-meta"><a href={item.sourceUrl}>Abrir fuente: {item.sourceName}</a> · No se actualiza automáticamente aquí.</p></article> : null;
+          })}
+        </div>
+      </section>
+      <section className="today-block today-backup">
+        <p className="today-flag">Plan alternativo</p>
+        <h2>No pierdas el día por un cierre o por mal tiempo</h2>
+        <p>Elige una alternativa en la misma localidad antes de salir. Revisa las opciones para lluvia y el estacionamiento de Gatlinburg en nuestra guía en español.</p>
+        <p><Link href="/es/field-guide">Abrir la guía de viaje en español</Link></p>
+        <p><Link href="/es/field-guide#gatlinburg-parking-choice">Comparar los estacionamientos de Gatlinburg</Link></p>
+      </section>
+    </div>
+    <JsonLd data={{ ...webPageSchema({path:"/es/today", title, description, dateModified:"2026-12-24"}), inLanguage:"es" }} />
+    <JsonLd data={breadcrumbSchema([{name:"Inicio",url:"/es"},{name:"Hoy",url:"/es/today"}])} />
+  </main>;
+}

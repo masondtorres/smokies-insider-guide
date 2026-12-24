@@ -3,6 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/guide";
 import { formatCheckedAt, getTodayConditions } from "@/lib/conditions";
 import { breadcrumbSchema, webPageSchema } from "@/lib/seoSchema";
+import { todayAlternates } from "@/lib/visitor-language";
 import "../decision-tools.css";
 
 export const revalidate = 900;
@@ -10,7 +11,7 @@ export const revalidate = 900;
 export const metadata: Metadata = {
   title: "Today in the Smokies | What to Check Before You Leave",
   description: "Morning checks for Great Smoky Mountains roads, weather, traffic, parking, events and a same-town backup. Official sources stay in control of changing facts.",
-  alternates: { canonical: "/today" },
+  alternates: { canonical: "/today", languages: todayAlternates },
 };
 
 export default async function TodayPage() {
@@ -22,6 +23,7 @@ export default async function TodayPage() {
         <h1>What should I check before I pull out?</h1>
         <p>Weather can be refreshed from the National Weather Service. Roads, lots, trolleys, tickets and town events stay with the official source.</p>
         <p className="today-checked">Conditions layer last checked {formatCheckedAt(conditions.checkedAt)}. This is not a live traffic feed and it does not replace the National Park Service.</p>
+        <p><Link href="/es/today" hrefLang="es" lang="es">Consultar en español</Link></p>
       </header>
       <div className="today-board">
         <section className="today-weather">

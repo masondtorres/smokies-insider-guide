@@ -7,6 +7,7 @@ import { indexableRoutes, siteUrl } from "@/lib/site-routes";
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = indexableRoutes.map((route) => ({
     url: `${siteUrl}${route === "/" ? "" : route}`,
+    ...(route === "/today" ? { alternates: { languages: { en: siteUrl + "/today", es: siteUrl + "/es/today", "x-default": siteUrl + "/today" } } } : {}),
     ...(route === "/events" ? { alternates: { languages: { en: siteUrl + "/events", es: siteUrl + "/es/events", "x-default": siteUrl + "/events" } } } : {}),
   }));
 
@@ -26,5 +27,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: siteUrl + placeVisitPath(id, slug), lastModified: visitReviewedOn, alternates: { languages },
     }));
   });
-  return [...staticRoutes, ...translatedRoutes, ...placeRoutes, ...translatedVisits, { url: siteUrl + "/es/events", alternates: { languages: { en: siteUrl + "/events", es: siteUrl + "/es/events", "x-default": siteUrl + "/events" } } }];
+  return [...staticRoutes, ...translatedRoutes, ...placeRoutes, ...translatedVisits, { url: siteUrl + "/es/today", alternates: { languages: { en: siteUrl + "/today", es: siteUrl + "/es/today", "x-default": siteUrl + "/today" } } }, { url: siteUrl + "/es/events", alternates: { languages: { en: siteUrl + "/events", es: siteUrl + "/es/events", "x-default": siteUrl + "/events" } } }];
 }

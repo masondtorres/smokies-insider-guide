@@ -74,7 +74,7 @@ export function FieldGuide({ locale = "en" }: { locale?: VisitorLanguage }) {
       <FamilyOutingVideo locale={locale} />
     </section>}
     <nav className={styles.handy} aria-label={t.quickLabel}>
-      {handyPaths.map((href, index) => <Link key={href} href={href}><strong>{t.quick[index][0]} <span aria-hidden="true"> →</span></strong><span>{t.quick[index][1]}</span></Link>)}
+      {handyPaths.map((href, index) => <Link key={href} href={href === "/today" && locale === "es" ? "/es/today" : href}><strong>{t.quick[index][0]} <span aria-hidden="true"> →</span></strong><span>{t.quick[index][1]}</span></Link>)}
       <a href={`https://coalbucketwhiskey.com${locale === "en" ? "" : `/${locale}`}/trails`}>
         <strong>{spiritsTrail[locale][0]} <span aria-hidden="true"> →</span></strong>
         <span>{spiritsTrail[locale][1]}</span>

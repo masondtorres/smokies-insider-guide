@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useVisitorLanguage } from "./visitor-language-switcher";
 import styles from "@/components/mobile-bottom-nav.module.css";
 
 const links = [
@@ -14,20 +15,22 @@ const links = [
 
 export function MobileBottomNav() {
   const pathname = usePathname();
+  const locale = useVisitorLanguage();
 
   return (
     <div className={styles.shell}>
       <nav className={styles.nav} aria-label="Mobile primary navigation">
         {links.map((link) => {
-          const current = pathname === link.href || pathname.startsWith(`${link.href}/`);
+          const href = locale === "es" && link.href === "/today" ? "/es/today" : link.href;
+          const current = pathname === href || pathname.startsWith(`${href}/`);
           return (
             <Link
               className={`${styles.link}${current ? ` ${styles.current}` : ""}`}
-              href={link.href}
+              href={href}
               key={link.href}
               aria-current={current ? "page" : undefined}
             >
-              {link.label}
+              {locale === "es" && link.href === "/today" ? "Hoy" : link.label}
             </Link>
           );
         })}

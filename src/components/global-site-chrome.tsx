@@ -91,7 +91,7 @@ function HeaderForPath({ pathname }: { pathname: string }) {
   const hikeAccessLabel = visitorLanguage === "es" ? "Senderismo: HikeSmoky (sitio asociado)" : "Hike: HikeSmoky (sister site)";
   const drinkLabel = visitorLanguage === "es" ? "Beber" : "Drink";
   const drinkAccessLabel = visitorLanguage === "es" ? "Beber: Coal Bucket Whiskey (sitio asociado)" : "Drink: Coal Bucket Whiskey (sister site)";
-  const navHref = (href: string) => href === "/field-guide" ? fieldGuideForLanguage(visitorLanguage) : href === "/events" && visitorLanguage === "es" ? "/es/events" : href;
+  const navHref = (href: string) => href === "/field-guide" ? fieldGuideForLanguage(visitorLanguage) : href === "/events" && visitorLanguage === "es" ? "/es/events" : href === "/today" && visitorLanguage === "es" ? "/es/today" : href;
   const drawerId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -198,7 +198,7 @@ function HeaderForPath({ pathname }: { pathname: string }) {
               key={`mobile-${link.href}`}
               onClick={() => setOpen(false)}
             >
-              {link.href === "/eat" && visitorLanguage === "es" ? "Comer" : link.label}
+              {visitorLanguage === "es" && link.href === "/today" ? "Hoy" : link.href === "/eat" && visitorLanguage === "es" ? "Comer" : link.label}
             </Link>
           ))}
         </nav>
@@ -266,8 +266,8 @@ export function GlobalSiteFooter() {
                     : visitorLanguage === "es" ? "Vols4Vets: recursos para veteranos" : "Vols4Vets: veteran resources"}
                 </a>
               ) : (
-                <Link href={link.href === "/field-guide" ? fieldGuideForLanguage(visitorLanguage) : link.href} key={link.href}>
-                  {link.label}
+                <Link href={link.href === "/field-guide" ? fieldGuideForLanguage(visitorLanguage) : link.href === "/today" && visitorLanguage === "es" ? "/es/today" : link.href} key={link.href}>
+                  {link.href === "/today" && visitorLanguage === "es" ? "Condiciones de hoy" : link.label}
                 </Link>
               ))}
             </div>

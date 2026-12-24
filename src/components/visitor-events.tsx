@@ -87,7 +87,7 @@ export function VisitorEvents({ locale }: { locale: EventLanguage }) {
         <p>{t.tip}</p>
         <div className="destination-actions">
           <Link href={locale === "en" ? "/field-guide" : "/es/field-guide"}>{t.guide}</Link>
-          <Link href="/today">{t.today}</Link>
+          <Link href={locale === "es" ? "/es/today" : "/today"}>{t.today}</Link>
         </div>
         <p style={{ marginTop: "1.5rem" }}><Link href="/contact">{t.submit}</Link></p>
       </section>
