@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { PrintButton } from "@/components/print-button";
+import { GatlinburgLocalStops } from "@/components/gatlinburg-local-stops";
 import { GatlinburgStarter, gatlinburgStarterTitle } from "@/components/gatlinburg-starter";
 import { nationalParkLinks, trailheads } from "@/data/field-guide";
 import { fieldGuideCopy } from "@/data/localized-field-guide";
@@ -37,6 +38,7 @@ export function FieldGuide({ locale = "en" }: { locale?: VisitorLanguage }) {
         <p>{t.hero[2]}</p>
         <nav aria-label={t.nav} className={styles.jumps}>
           {trailheads.map((town) => <a key={town.id} href={`#${town.id}`}>{town.name}</a>)}
+          {(locale === "en" || locale === "es") && <a href="#gatlinburg-craft-loop">{locale === "en" ? "Crafts & city parks" : "Artesanías y parques"}</a>}
           <a href="#national-park">{t.parkJump}</a>
         </nav>
       </div>
@@ -86,6 +88,7 @@ export function FieldGuide({ locale = "en" }: { locale?: VisitorLanguage }) {
       </div>
     </section>
     <GatlinburgStarter locale={locale} />
+    {(locale === "en" || locale === "es") && <GatlinburgLocalStops locale={locale} />}
     <section id="national-park" className={styles.park} aria-labelledby="park-title">
       <p className={styles.eyebrow}>{t.park[0]}</p>
       <h2 id="park-title">{t.park[1]}</h2>

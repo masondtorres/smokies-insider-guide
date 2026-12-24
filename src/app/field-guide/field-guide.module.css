@@ -67,3 +67,21 @@
 .starter :is(input,a):focus-visible{outline:3px solid #a74a1e;outline-offset:3px}
 @media(max-width:850px){.starter ol{grid-template-columns:minmax(0,1fr)}.starter label{display:flex;margin:0}}
 @media print{.starter{background:#fff}.starter li,.starter label{break-inside:avoid}}
+
+/* Source-grounded town choices: a readable list instead of another set of cards. */
+.localStops{scroll-margin-top:5rem;margin:1.5rem 0;padding:clamp(1rem,3.2vw,2rem);border:1px solid var(--line);border-radius:1rem;background:#fff}
+.localStops h2{margin-bottom:1.2rem}
+.localStops h3{scroll-margin-top:5rem;margin-top:1.4rem;margin-bottom:.5rem}
+.localStops > p{max-width:72ch;margin:.6rem 0;color:var(--body)}
+.localStopList{border-top:1px solid var(--line);margin-top:.5rem}
+.localStop{padding:.9rem 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);column-gap:1.2rem;align-items:start}
+.localStop h4{font-size:1.12rem;font-weight:750;line-height:1.25;margin:0}
+.localStop p{margin:0;line-height:1.5}
+.localStopLocation{grid-column:1;grid-row:2;font-size:.9rem;color:var(--body)}
+.localStop p:not(.localStopLocation){grid-row:1;grid-column:2}
+.localStopLinks{display:flex;flex-wrap:wrap;align-items:center;column-gap:1rem;row-gap:.15rem;margin:.25rem 0}
+.localStop .localStopLinks{grid-column:2;grid-row:2}
+.localStopLinks a{display:inline-flex;align-items:center;min-height:44px;color:var(--pine);font-weight:750;text-decoration:underline;text-underline-offset:.18em}
+.localStopLinks a:focus-visible{outline:3px solid #a74a1e;outline-offset:3px}
+@media(max-width:640px){.localStop{display:block}.localStop p{margin-top:.35rem}}
+@media print{.localStop{break-inside:avoid}}

@@ -86,6 +86,7 @@ export function GatlinburgStarter({ locale }: { locale: VisitorLanguage }) {
       {t.stops.map(([name, detail, sourceLabel], i) => <li key={sources[i]}>
         <strong>{name}</strong> <span>{detail}</span>{" "}
         <a href={sources[i]}>{sourceLabel}</a>
+        {i === 2 && (locale === "en" || locale === "es") && <p><a href="#gatlinburg-craft-loop">{locale === "en" ? "Choose actual studios and park stops" : "Elige talleres y parques concretos"}</a></p>}
         {i === 0 && t.trolleyAccess && <p>{t.trolleyAccess[0]}{" "}
           <a href="https://www.gatlinburg.com/things-to-do/trolley/policies/">{t.trolleyAccess[1]}</a>
         </p>}

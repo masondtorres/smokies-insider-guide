@@ -33,6 +33,13 @@ const baseFit = [
 
 const tripShapes = [
   {
+    title: "Arts & Crafts day east of downtown",
+    goodIf: "You would rather browse local makers than another downtown attraction.",
+    planAround: "Glades Road is part of an eight-mile route; choose two nearby makers and a city park or ice cream stop.",
+    next: "See the craft loop and city parks",
+    href: "/field-guide#gatlinburg-craft-loop",
+  },
+  {
     title: "Downtown walking day",
     goodIf: "You want food, shops and short-distance stops.",
     planAround: "Parking and how much walking your group can handle.",

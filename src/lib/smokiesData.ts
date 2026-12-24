@@ -1040,9 +1040,10 @@ export const guidePages: Record<string, GuidePageData> = {
   },
   "/things-to-do/gatlinburg": {
     title: "Things to Do in Gatlinburg",
-    description: "Plan Gatlinburg by walkability, park access, rainy-day categories, food nearby, kids and parking reality.",
+    description: "Plan Gatlinburg by walkability, the Arts & Crafts loop, city parks, rainy-day choices, food nearby and parking reality.",
     directAnswer: "Gatlinburg works best when you park once, keep the plan walkable and pair downtown stops with food or park access. It is not the easiest fit for visitors who hate crowds or want wide, simple parking at every stop.",
     sections: [
+      { title: "Visit the Arts & Crafts Community", body: "Take US 321 east of downtown toward Glades Road. Choose nearby makers, such as Ogle Broom Shop and Ownby’s Woodcrafts, or take the kids to a city park. Our field guide has independently sourced stop choices, directions and current official links." },
       { title: "Walkable downtown logic", body: "Use the Parkway and nearby walkable areas as one route instead of moving the car for each stop." },
       { title: "Park access", body: "Gatlinburg is a strong TN-side park gateway, but verify current road and parking conditions." },
       { title: "Rainy-day options by category", body: "Indoor attractions, food, shopping and covered pauses can work when grouped tightly." },
@@ -1051,7 +1052,7 @@ export const guidePages: Record<string, GuidePageData> = {
       { title: "Skip if", body: "Skip a Gatlinburg-heavy day if your group hates tight streets, walking or peak downtown crowds." },
       { title: "Parking note", body: "Park once if you can. Moving repeatedly can waste the day." },
     ],
-    links: related("/restaurants/gatlinburg", "/gatlinburg-vs-pigeon-forge", "/rainy-day", "/start-planning"),
+    links: [{ title: "Arts & Crafts loop and city parks", href: "/field-guide#gatlinburg-craft-loop", description: "Choose named local makers and park stops with directions." }, ...related("/restaurants/gatlinburg", "/gatlinburg-vs-pigeon-forge", "/rainy-day", "/start-planning")],
   },
   "/things-to-do/pigeon-forge": {
     title: "Things to Do in Pigeon Forge",
