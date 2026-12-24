@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BusinessPageShell, BusinessPathLinks, inquiryHref } from "@/components/business-intake";
+import { BusinessPageShell, BusinessPathLinks } from "@/components/business-intake";
 import { businessListingFields, publishedBusinessListings } from "@/data/business-listings";
+import { ListingRequestForm } from "@/components/listing-request-form";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/business-listings" },
@@ -9,21 +10,12 @@ export const metadata: Metadata = {
   description: "Request or claim a verified Smokies business listing for a restaurant, cabin, attraction, shop, guide, photographer, venue or service business.",
 };
 
-const requestHref = inquiryHref("Business listing request - Smoky Insider", [
-  "Category",
-  "Town or area",
-  "Website",
-  "Your name and role",
-  "Best contact email",
-  "Details you want considered",
-]);
-
 export default function BusinessListingsPage() {
   return (
     <BusinessPageShell
       eyebrow="Local business directory"
-      title="A verified Smokies directory, built one real business at a time"
-      intro="Restaurants, cabins, attractions, shops, guides, photographers, venues and service businesses can request a listing. No business is published from invented or scraped details."
+      title="Help travelers discover your Smokies business"
+      intro="Request a verified basic listing. Share your official website, town and the details visitors need before they arrive. Requesting a listing does not commit you to advertising."
     >
       <BusinessPathLinks />
 
@@ -34,10 +26,12 @@ export default function BusinessListingsPage() {
           <p>The public directory remains empty until real submissions are reviewed. Requesting a listing does not guarantee publication, ranking or featured status.</p>
         </div>
         <div className="business-action-row">
-          <a className="business-primary-action" href={requestHref}>Request listing</a>
+          <a className="business-primary-action" href="#listing-request">Request a basic listing</a>
           <Link className="business-secondary-action" href="/business-listings/claim">Claim your business</Link>
         </div>
       </section>
+
+      <ListingRequestForm />
 
       <section className="business-intake-section">
         <p className="eyebrow">Who can request a listing</p>

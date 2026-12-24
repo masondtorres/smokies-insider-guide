@@ -11,7 +11,8 @@ export const runtime = "nodejs";
 export async function POST(request: NextRequest) {
   const config = getContactConfig();
 
-  if (!config.configured) {
+  // Protected preview builds never submit real contact emails.
+  if (process.env.VERCEL_ENV === "preview" || !config.configured) {
     return NextResponse.json(
       {
         error: "Contact form is not yet configured by the site owner.",

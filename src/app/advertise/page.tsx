@@ -15,7 +15,8 @@ const advertiseHref = "#request-rates";
 const packages = [
   {
     name: "Verified Local Listing",
-    price: "Rate by request",
+    price: "Request a basic listing",
+    href: "/business-listings#listing-request",
     items: [
       "Business name, category and town",
       "Website and contact link",
@@ -25,7 +26,8 @@ const packages = [
   },
   {
     name: "Featured Local Listing",
-    price: "Rate by request",
+    price: "Ask about placement",
+    href: advertiseHref,
     items: [
       "Everything in the verified listing",
       "Featured placement in one relevant category",
@@ -35,7 +37,8 @@ const packages = [
   },
   {
     name: "Guide Partner",
-    price: "Rate by request",
+    price: "Ask about placement",
+    href: advertiseHref,
     items: [
       "Everything in the featured listing",
       "One labeled placement in a relevant planning guide",
@@ -50,7 +53,7 @@ export default function AdvertisePage() {
     <BusinessPageShell
       eyebrow="Local advertising"
       title="Advertise with clear labels"
-      intro="Smokies businesses can buy useful visibility without buying editorial judgment. Packages below describe the inventory. Current rates are provided on request. No traffic, ranking or performance result is guaranteed or published here."
+      intro="Start with a verified basic listing to help travelers discover your business. A listing request does not commit you to advertising; optional featured placements are separate and clearly labeled. No traffic or ranking is guaranteed."
     >
       <BusinessPathLinks />
 
@@ -65,12 +68,12 @@ export default function AdvertisePage() {
               <ul className="business-check-list">
                 {pkg.items.map((item) => <li key={item}>{item}</li>)}
               </ul>
-              <Link className="business-primary-action" href={advertiseHref}>Ask about {pkg.name}</Link>
+              <Link className="business-primary-action" href={pkg.href}>{pkg.name === "Verified Local Listing" ? "Request a basic listing" : "Ask about " + pkg.name}</Link>
             </article>
           ))}
         </div>
         <p>
-          Ask for current rates. Existing paid terms are honored for the agreed period.
+          Optional commercial terms are handled separately. Existing paid terms are honored for the agreed period.
           Paid placement cannot buy a safety claim, a fake local endorsement or editorial ranking.
         </p>
       </section>
@@ -81,12 +84,12 @@ export default function AdvertisePage() {
           <h2>Tell us what your business helps visitors do</h2>
           <p>
             In your message, include your town, what visitors can do at your business,
-            and which package you’re considering. We’ll confirm the fit and send current rates.
+            and what you’re considering. We’ll confirm the fit and discuss optional commercial terms separately.
           </p>
         </div>
         <div className="business-action-row">
           <Link className="business-primary-action" href={advertiseHref}>Request a package</Link>
-          <Link className="business-secondary-action" href="/business-listings">Request a listing</Link>
+          <Link className="business-secondary-action" href="/business-listings#listing-request">Request a basic listing</Link>
         </div>
       </section>
 
