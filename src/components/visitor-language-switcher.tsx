@@ -95,7 +95,7 @@ export function VisitorLanguageSwitcher({
           <span className={styles.chevron} aria-hidden="true" />
         </button>
         <ul className={styles.options} id={panelId} hidden={!open}>
-          {visitorLanguages.map(({ id, name, tag }) => (
+          {visitorLanguages.filter(({ id }) => id === "en" || id === "es").map(({ id, name, tag }) => (
             <li key={id}>
               <Link
                 href={languageLink(id, pathname, "", "")}
