@@ -120,7 +120,7 @@ export default function InsiderHome({ locale = "en" }: { locale?: VisitorLanguag
 
       <div className={styles.wrap}>
         <nav className={styles.quick} aria-label={t?.quickLabel ?? "Explore by interest"}>
-          {quickLinks.map(({label, type, href}, index) => <Link key={href} href={href === "/field-guide" ? fieldGuideForLanguage(locale) : href}><Icon name={type}/><span>{t?.quick[index] ?? label}</span></Link>)}
+          {quickLinks.map(({label, type, href}, index) => <Link key={href} href={href === "/field-guide" ? fieldGuideForLanguage(locale) : href === "/events" && locale === "es" ? "/es/events" : href}><Icon name={type}/><span>{t?.quick[index] ?? label}</span></Link>)}
         </nav>
       </div>
 

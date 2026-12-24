@@ -17,7 +17,8 @@ export function isVisitorLanguage(value: string | null | undefined): value is Vi
 
 export function languageOfPath(pathname: string): VisitorLanguage | null {
   const route = pathname.replace(/^\//, "").replace(/\/$/, "");
-  if (route === "" || route === "field-guide") return "en";
+  if (route === "" || route === "field-guide" || route === "events") return "en";
+  if (route === "es/events") return "es";
   const place = placeVisitOfPath(pathname);
   if (place) return place.locale;
   const [locale, page, ...rest] = route.split("/");
@@ -36,6 +37,9 @@ export function languageLink(language: VisitorLanguage, pathname: string, search
   const active = languageOfPath(pathname);
   const place = placeVisitOfPath(pathname);
   if (place) return placeVisitPath(language, place.slug) + search + hash;
+  if (pathname.replace(/\/$/, "") === "/events" || pathname.replace(/\/$/, "") === "/es/events") {
+    return (language === "es" ? "/es/events" : language === "en" ? "/events" : homeForLanguage(language)) + (language === "en" || language === "es" ? search + hash : "");
+  }
   const isGuide = active !== null && pathname.replace(/\/$/, "").endsWith("/field-guide");
   const target = isGuide ? fieldGuideForLanguage(language) : homeForLanguage(language);
   return target + (active ? search + hash : "");
