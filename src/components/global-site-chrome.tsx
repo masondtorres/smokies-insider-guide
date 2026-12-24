@@ -118,8 +118,8 @@ function HeaderForPath({ pathname }: { pathname: string }) {
   }, [open]);
 
   return (
-    <header className={`standard-site-header signature-header${scenicHome ? " signature-scenic" : ""}`}>
-      <a className="skip-link" href="#main-content">
+    <header lang={visitorLanguage === "es" ? "es" : "en"} className={`standard-site-header signature-header${scenicHome ? " signature-scenic" : ""}`}>
+      <a className="skip-link" href="#main-content" lang="en">
         Skip to content
       </a>
       <div className="signature-header-grid">
@@ -241,7 +241,7 @@ export function SmokiesNetwork({ locale, compact = false }: { locale: VisitorLan
 export function GlobalSiteFooter() {
   const visitorLanguage = useVisitorLanguage();
   return (
-    <footer className="standard-site-footer">
+    <footer lang="en" className="standard-site-footer">
       <SmokiesNetwork locale={visitorLanguage} compact />
       <div className="standard-site-footer-inner">
         <div className="standard-site-footer-brand">
@@ -266,7 +266,7 @@ export function GlobalSiteFooter() {
                     : visitorLanguage === "es" ? "Vols4Vets: recursos para veteranos" : "Vols4Vets: veteran resources"}
                 </a>
               ) : (
-                <Link href={link.href === "/field-guide" ? fieldGuideForLanguage(visitorLanguage) : link.href === "/today" && visitorLanguage === "es" ? "/es/today" : link.href} key={link.href}>
+                <Link href={link.href === "/field-guide" ? fieldGuideForLanguage(visitorLanguage) : link.href === "/today" && visitorLanguage === "es" ? "/es/today" : link.href} key={link.href} lang={link.href === "/today" && visitorLanguage === "es" ? "es" : "en"}>
                   {link.href === "/today" && visitorLanguage === "es" ? "Condiciones de hoy" : link.label}
                 </Link>
               ))}

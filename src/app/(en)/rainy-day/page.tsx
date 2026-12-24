@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { RainyDayEngine } from "@/components/rainy-day-engine";
 import { JsonLd } from "@/components/guide";
 import { breadcrumbSchema, webPageSchema } from "@/lib/seoSchema";
-import "../decision-tools.css";
+import "@/app/decision-tools.css";
 
 export const metadata: Metadata = {
   title: "Rainy Day Smokies Plan | Stay in One Town",

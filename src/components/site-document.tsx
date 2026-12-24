@@ -5,15 +5,15 @@ import "@fontsource-variable/fraunces";
 import "@fontsource-variable/source-sans-3";
 import { GlobalSiteFooter, GlobalSiteHeader } from "@/components/global-site-chrome";
 import { MobileBottomNav } from "@/components/mobile-bottom-nav";
-import "./globals.css";
-import "./brand-system.css";
-import "./places.css";
-import "./insider-theme.css";
-import "./signature-header.css";
+import "@/app/globals.css";
+import "@/app/brand-system.css";
+import "@/app/places.css";
+import "@/app/insider-theme.css";
+import "@/app/signature-header.css";
 
 const GA_MEASUREMENT_ID = "G-MPRKPD95C1";
 
-export const metadata: Metadata = {
+export const siteMetadata: Metadata = {
   metadataBase: new URL("https://www.smokyinsider.com"),
   title: {
     default: "Smoky Insider | Gatlinburg, Pigeon Forge & Great Smoky Mountains Guide",
@@ -70,14 +70,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export function SiteDocument({
   children,
+  lang,
 }: Readonly<{
   children: React.ReactNode;
+  lang: string;
 }>) {
   return (
     <html
-      lang="en"
+      lang={lang}
       className="antialiased"
     >
       <body>

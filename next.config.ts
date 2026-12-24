@@ -9,6 +9,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Multiple language root layouts need the existing branded 404 for unmatched URLs.
+  experimental: { globalNotFound: true },
   async redirects() {
     return [
       {
