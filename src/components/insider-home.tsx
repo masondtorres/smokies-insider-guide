@@ -71,15 +71,15 @@ export default function InsiderHome({ locale = "en" }: { locale?: VisitorLanguag
         <div className={styles.hero}>
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>{editorial ? (locale === "es" ? "Grandes Montañas Humeantes · Tennessee" : "Great Smoky Mountains · East Tennessee") : t?.hero[0]}</p>
-            <h1 id="home-heading">{editorial ? (locale === "es" ? <>Ven por las montañas.<span>Quédate por mucho más.</span></> : <>Come for the mountains.<span>Stay for more.</span></>) : t?.hero[1]}</h1>
-            <p>{editorial ? (locale === "es" ? "Descubre Gatlinburg, Pigeon Forge, Sevierville y Townsend. Encuentra lugares para visitar, restaurantes y un plan que puedes usar hoy." : "The best of Gatlinburg, Pigeon Forge, Sevierville and Townsend. Find your next adventure, discover local favorites and make a plan that gets you there.") : homeRouteCopy[locale][0]}</p>
+            <h1 id="home-heading">{editorial ? (locale === "es" ? <>Explora las <span>Grandes Montañas Humeantes.</span></> : <>Explore the <span>Great Smoky Mountains.</span></>) : t?.hero[1]}</h1>
+            <p>{editorial ? (locale === "es" ? "Descubre Gatlinburg, Pigeon Forge, Sevierville y Townsend. Encuentra lugares para visitar, restaurantes y un plan que puedes usar hoy." : "From the mountain trails to the lights of Pigeon Forge, find things to do, places to eat and stay, and practical planning advice for your Smokies trip.") : homeRouteCopy[locale][0]}</p>
             <div className={styles.heroActions}>
               <a className={styles.primary} href="#local-picks">{editorial ? (locale === "es" ? "Planea tu próxima salida" : "Plan your next outing") : t?.action}</a>
               <Link className={styles.secondary} href={fieldGuideForLanguage(locale)}>{homeRouteCopy[locale][1]}</Link>
             </div>{editorial && <a className={styles.watchJump} href="#watch-smokies">{locale === "es" ? "▶ Mira los Smokies en video" : "▶ Watch the Smokies"}</a>}{t && <p className={styles.languageNote}>{t.english}</p>}
           </div>
           <figure className={styles.heroPhoto}>
-            <Image src={photos + (editorial ? "kuwohi-east-view.webp" : "newfound-gap-road-hero.webp")} alt={editorial ? (locale === "es" ? "Cordilleras azules vistas desde Kuwohi" : "Blue mountain ridges seen from Kuwohi") : t?.photoAlt ?? "Newfound Gap Road"} fill sizes={editorial ? "(max-width: 760px) 94vw, 54vw" : "(max-width: 1260px) 96vw, 1184px"} preload />
+            <Image src={photos + (editorial ? "kuwohi-east-view.webp" : "newfound-gap-road-hero.webp")} alt={editorial ? (locale === "es" ? "Cordilleras azules vistas desde Kuwohi" : "Blue mountain ridges seen from Kuwohi") : t?.photoAlt ?? "Newfound Gap Road"} fill sizes={editorial ? "100vw" : "(max-width: 1260px) 96vw, 1184px"} unoptimized={editorial} preload />
             <figcaption><span>{editorial ? (locale === "es" ? "Vista desde Kuwohi" : "View from Kuwohi") : t?.photoCaption}</span><small><Link href="/photo-credits">{t?.photoCredit ?? "Photo"}: {editorial ? "Acroterion · CC BY-SA 4.0" : "Andrew Heneen"}</Link></small></figcaption>
           </figure>
         </div>
@@ -97,7 +97,7 @@ export default function InsiderHome({ locale = "en" }: { locale?: VisitorLanguag
         <div className={styles.wrap}>
           <header className={styles.sectionHeader}><div><p className={styles.eyebrow}>{t?.towns[0] ?? "Explore by town"}</p><h2 id="town-heading">{t?.towns[1] ?? "Four towns. Four different days."}</h2><p>{t?.towns[2] ?? "Pick the town that fits your mood, not the one with the most pins on a map."}</p></div></header>
           <div className={styles.towns}>
-            {towns.map(({name,line,href}, index) => <Link key={href} href={href}>{editorial ? <figure className={styles.destinationPhoto}><Image src={photos + townPhotos[index].file + ".webp"} alt={locale === "es" ? "" : townPhotos[index].caption} fill sizes="(max-width: 700px) 90vw, 33vw" /><figcaption>{townPhotos[index].credit} · {townPhotos[index].rights}</figcaption></figure> : <Icon name="mountain"/>}<h3>{name}</h3><p>{t?.townLines[index] ?? line}</p></Link>)}
+            {towns.map(({name,line,href}, index) => <Link key={href} href={href}>{editorial ? <figure className={styles.destinationPhoto}><Image src={photos + townPhotos[index].file + ".webp"} alt={locale === "es" ? "" : townPhotos[index].caption} fill unoptimized sizes="(max-width: 700px) 90vw, 33vw" /><figcaption>{townPhotos[index].credit} · {townPhotos[index].rights}</figcaption></figure> : <Icon name="mountain"/>}<h3>{name}</h3><p>{t?.townLines[index] ?? line}</p></Link>)}
           </div>
         </div>
       </section>
@@ -128,7 +128,7 @@ export default function InsiderHome({ locale = "en" }: { locale?: VisitorLanguag
         <header className={styles.sectionHeader}><div><p className={styles.eyebrow}>{t?.useful[0] ?? "Pack the useful stuff"}</p><h2 id="tools-heading">{t?.useful[1] ?? "Save yourself a wasted drive."}</h2><p>{t?.useful[2] ?? "Three things worth checking before you pull out."}</p></div></header>
         <div className={styles.toolGrid + " " + styles.editorialGrid}>
           {tools.map(({label,body,href,photo,note,tag}, index) => <Link key={href} href={href === "/field-guide" ? fieldGuideForLanguage(locale) : href}>
-            <div className={styles.cardPhoto}><Image src={photos+photo} alt="" sizes="(max-width: 600px) 90vw, (max-width: 860px) 48vw, 32vw" fill /><small>{note}</small></div>
+            <div className={styles.cardPhoto}><Image src={photos+photo} alt="" sizes="(max-width: 600px) 90vw, (max-width: 860px) 48vw, 32vw" unoptimized={editorial} fill /><small>{note}</small></div>
             <div className={styles.editorialCopy}><p className={styles.eyebrow}>{t?.cards[index]?.[0] ?? tag}</p><h3>{t?.cards[index]?.[1] ?? label}</h3><p>{t?.cards[index]?.[2] ?? body}</p><span aria-hidden="true">→</span></div>
           </Link>)}
         </div>
