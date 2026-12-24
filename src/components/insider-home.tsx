@@ -2,6 +2,7 @@ import { localCallHref, localTowns } from "@/data/local-calls";
 import { SmokiesNetwork } from "./global-site-chrome";
 import { LocalCall } from "./local-call";
 import { SmokiesVideo } from "./smokies-video";
+import { FamilyOutingVideo } from "./family-outing-video";
 import { NewsletterForm } from "./newsletter-form";
 import { getNewsletterConfig } from "@/lib/newsletter";
 import Image from "next/image";
@@ -68,7 +69,7 @@ export default function InsiderHome({ locale = "en" }: { locale?: VisitorLanguag
   return (
     <main className={styles.home + (editorial ? " " + styles.editorialHome : "")} lang={lang}>
       <section className={styles.heroWrap} aria-labelledby="home-heading">
-        <div className={styles.hero}>
+        <div className={styles.hero + (editorial ? " " + styles.videoHero : "")}>
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>{editorial ? (locale === "es" ? "Grandes Montañas Humeantes · Tennessee" : "Great Smoky Mountains · East Tennessee") : t?.hero[0]}</p>
             <h1 id="home-heading">{editorial ? (locale === "es" ? <>Explora las <span>Grandes Montañas Humeantes.</span></> : <>Explore the <span>Great Smoky Mountains.</span></>) : t?.hero[1]}</h1>
@@ -78,6 +79,7 @@ export default function InsiderHome({ locale = "en" }: { locale?: VisitorLanguag
               <Link className={styles.secondary} href={fieldGuideForLanguage(locale)}>{homeRouteCopy[locale][1]}</Link>
             </div>{editorial && <a className={styles.watchJump} href="#watch-smokies">{locale === "es" ? "▶ Mira los Smokies en video" : "▶ Watch the Smokies"}</a>}{t && <p className={styles.languageNote}>{t.english}</p>}
           </div>
+          {editorial && <div className={styles.heroFilm}><FamilyOutingVideo locale={locale === "es" ? "es" : "en"} compact /></div>}
           {!editorial && <figure className={styles.heroPhoto}>
             <Image src={photos + "newfound-gap-road-hero.webp"} alt={t?.photoAlt ?? "Newfound Gap Road"} fill sizes="(max-width: 1260px) 96vw, 1184px" preload />
             <figcaption><span>{t?.photoCaption}</span><small><Link href="/photo-credits">{t?.photoCredit ?? "Photo"}: Andrew Heneen</Link></small></figcaption>
