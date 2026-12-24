@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { FamilyOutingVideo } from "@/components/family-outing-video";
 import { PrintButton } from "@/components/print-button";
 import { GatlinburgLocalStops } from "@/components/gatlinburg-local-stops";
 import { GatlinburgStarter, gatlinburgStarterTitle } from "@/components/gatlinburg-starter";
@@ -60,6 +61,7 @@ export function FieldGuide({ locale = "en" }: { locale?: VisitorLanguage }) {
           </a>
         ))}
       </div>
+      <FamilyOutingVideo locale={locale} />
     </section>}
     <nav className={styles.handy} aria-label={t.quickLabel}>
       {handyPaths.map((href, index) => <Link key={href} href={href}><strong>{t.quick[index][0]} <span aria-hidden="true"> →</span></strong><span>{t.quick[index][1]}</span></Link>)}

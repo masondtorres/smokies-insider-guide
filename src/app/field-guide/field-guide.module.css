@@ -92,3 +92,14 @@
 .freeDownloadLinks{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1rem}
 .freeDownloadLinks a{display:inline-flex;align-items:center;min-height:44px;padding:.55rem .9rem;border:1px solid var(--pine);border-radius:.4rem;background:#fff;color:var(--pine);font-weight:750;text-decoration:underline;text-underline-offset:.18em}
 .freeDownloadLinks a:focus-visible{outline:3px solid #a74a1e;outline-offset:3px}
+
+.familyVideo{margin-top:1.35rem;padding-top:1.15rem;border-top:1px solid var(--line)}
+.familyVideo h3{font-size:1.3rem;line-height:1.25}
+.familyVideoGrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(.8rem,2vw,1.4rem);align-items:start;margin-top:.8rem}
+.familyVideoGrid video{display:block;width:100%;aspect-ratio:16/9;background:#082e40;border:1px solid var(--line);object-fit:contain}
+.familyVideoGrid details{margin-top:.65rem}
+.familyVideoGrid details summary{min-height:44px;display:list-item;cursor:pointer;padding:.6rem 0;color:var(--pine);font-weight:750;text-decoration:underline;text-underline-offset:.18em}
+.familyVideoGrid details p{margin-top:.3rem}
+.familyVideoCredits{font-size:.85rem;line-height:1.45}
+@media(max-width:720px){.familyVideoGrid{grid-template-columns:1fr}}
+@media print{.familyVideo{display:none}}
