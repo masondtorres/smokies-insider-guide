@@ -30,3 +30,29 @@
 @media(max-width:1060px){.signature-header-grid{grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:.7rem}.signature-utility{grid-row:1;grid-column:1/3;justify-content:space-between;gap:.7rem;min-height:42px}.signature-utility>nav{justify-content:flex-start;gap:.6rem .9rem}.signature-brand{grid-row:2;grid-column:1;min-height:5.2rem}.signature-actions{grid-row:2;grid-column:2}.signature-main-nav{display:none}.signature-menu{display:inline-flex;min-height:44px;align-items:center;padding:.45rem .75rem;border:1px solid #ffffff80;color:white;background:transparent;font-weight:700}.signature-menu:hover{background:#26495a}}
 @media(max-width:600px){.signature-header-grid{width:calc(100% - 1.35rem);column-gap:.35rem}.signature-utility{align-items:flex-start;gap:.4rem;padding:.15rem 0}.signature-utility>nav{gap:0 .75rem}.signature-utility>nav a{min-height:44px;font-size:.83rem}.signature-utility>div button{font-size:.8rem;min-height:44px;padding:.25rem .4rem}.signature-brand{min-height:4.65rem;gap:.35rem}.signature-mark{width:2.8rem;height:3.6rem}.signature-wordmark{font-size:1.9rem}.signature-wordmark>span:nth-child(2){font-size:1.65rem;margin-top:.27rem}.signature-wordmark small{font-size:.43rem;margin-top:.4rem}.signature-actions{gap:.35rem}.signature-menu{padding:.35rem .45rem;font-size:.83rem}.signature-free{font-size:.78rem;padding:.45rem .5rem;min-height:44px}.signature-my-plan{display:none!important}}
 @media(max-width:365px){.signature-header-grid{width:calc(100% - 1rem);column-gap:.25rem}.signature-mark{width:2.35rem}.signature-wordmark{font-size:1.7rem}.signature-wordmark>span:nth-child(2){font-size:1.5rem}.signature-wordmark small{font-size:.39rem}.signature-free{font-size:.72rem;padding:.4rem}.signature-menu{font-size:.78rem;padding:.35rem}}
+
+/* The existing licensed Kuwohi photograph belongs to the EN/ES home masthead,
+   not a second tall hero. Navy scrim preserves normal-text contrast even on sky. */
+.standard-site-header.signature-header.signature-scenic {
+  background-color:#082e40;
+  background-image:linear-gradient(180deg,rgba(8,46,64,.80) 0%,rgba(8,46,64,.77) 42%,rgba(8,46,64,.69) 72%,rgba(8,46,64,.76) 100%),url("/images/photos/kuwohi-east-view.webp");
+  background-size:cover;
+  background-position:center 12%;
+  background-repeat:no-repeat;
+}
+.signature-scenic .signature-brand,.signature-scenic .signature-utility>nav a,.signature-scenic .signature-main-nav a,.signature-scenic .signature-menu,.signature-scenic .signature-utility>div button{text-shadow:0 1px 3px #082e40}
+.signature-scenic .signature-free{text-shadow:none}
+.signature-scenic-credit{width:min(88rem,calc(100% - 3rem));margin-inline:auto;display:flex;justify-content:flex-end;align-items:center;padding:0 0 .35rem}
+.signature-scenic-credit a{display:inline-flex;align-items:center;min-height:24px;background:#082e40;color:#fff!important;padding:.12rem .45rem;font-size:.75rem;line-height:1.3;text-decoration:underline!important;text-underline-offset:.15em}
+@media(min-width:1061px){.signature-scenic .signature-header-grid{grid-template-rows:3.65rem 4.5rem}}
+@media(max-width:1060px){
+  .standard-site-header.signature-header.signature-scenic{
+    background-image:linear-gradient(rgba(8,46,64,.77),rgba(8,46,64,.77)),url("/images/photos/kuwohi-east-view.webp");
+    background-position:center 12%;
+  }
+  .signature-scenic-credit{width:calc(100% - 2rem)}
+}
+@media(max-width:600px){
+  .standard-site-header.signature-header.signature-scenic{background-size:cover,auto 23rem;background-position:center,center 9%}
+  .signature-scenic-credit{width:calc(100% - 1.35rem)}
+}

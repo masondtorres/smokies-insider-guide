@@ -11,6 +11,8 @@ const primaryNav = [
   { label: "Explore", href: "/see" },
   { label: "Events", href: "/events" },
   { label: "Eat", href: "/eat" },
+  { label: "Drink", href: "https://coalbucketwhiskey.com/" },
+  { label: "Hike", href: "https://hikesmoky.com/" },
   { label: "Do", href: "/do" },
   { label: "Today", href: "/today" },
   { label: "Guide", href: "/field-guide" },
@@ -82,6 +84,13 @@ function HeaderForPath({ pathname }: { pathname: string }) {
   const [languageOpen, setLanguageOpen] = useState(false);
   const visitorLanguage = useVisitorLanguage();
   const visitorHome = homeForLanguage(visitorLanguage);
+  const scenicHome = pathname === "/" || pathname === "/es";
+  const drinkHref = visitorLanguage === "es" ? "https://coalbucketwhiskey.com/es/" : "https://coalbucketwhiskey.com/";
+  const hikeHref = visitorLanguage === "es" ? "https://hikesmoky.com/es/" : "https://hikesmoky.com/";
+  const hikeLabel = visitorLanguage === "es" ? "Senderismo" : "Hike";
+  const hikeAccessLabel = visitorLanguage === "es" ? "Senderismo: HikeSmoky (sitio asociado)" : "Hike: HikeSmoky (sister site)";
+  const drinkLabel = visitorLanguage === "es" ? "Beber" : "Drink";
+  const drinkAccessLabel = visitorLanguage === "es" ? "Beber: Coal Bucket Whiskey (sitio asociado)" : "Drink: Coal Bucket Whiskey (sister site)";
   const navHref = (href: string) => href === "/field-guide" ? fieldGuideForLanguage(visitorLanguage) : href === "/events" && visitorLanguage === "es" ? "/es/events" : href;
   const drawerId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -109,7 +118,7 @@ function HeaderForPath({ pathname }: { pathname: string }) {
   }, [open]);
 
   return (
-    <header className="standard-site-header signature-header">
+    <header className={`standard-site-header signature-header${scenicHome ? " signature-scenic" : ""}`}>
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
@@ -135,6 +144,7 @@ function HeaderForPath({ pathname }: { pathname: string }) {
             <a href={`https://hikesmoky.com${visitorLanguage === "en" ? "/" : "/" + visitorLanguage + "/"}`}>HikeSmoky</a>
             <a href={`https://coalbucketwhiskey.com${visitorLanguage === "en" ? "/" : "/" + visitorLanguage + "/"}`}>Coal Bucket Whiskey</a>
             <Link className="signature-my-plan" href="/my-plan">{visitorLanguage === "es" ? "Mi plan" : "My Plan"}</Link>
+            <a href="https://www.facebook.com/profile.php?id=61597707012903" aria-label={visitorLanguage === "es" ? "Smoky Insider en Facebook" : "Smoky Insider on Facebook"}>Facebook</a>
             <a href="https://www.youtube.com/@SmokyInsider"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3" fill="#ff5a42" /><path d="m10 9 6 3-6 3z" fill="white" /></svg>YouTube</a>
           </nav>
           <VisitorLanguageSwitcher pathname={pathname} open={languageOpen} onOpenChange={(value) => { if (value) setOpen(false); setLanguageOpen(value); }} />
@@ -143,10 +153,12 @@ function HeaderForPath({ pathname }: { pathname: string }) {
           {[
             { href: "/see", en: "Explore", es: "Explorar" },
             { href: "/do", en: "Things to do", es: "Qué hacer" },
-            { href: "/eat", en: "Eat & drink", es: "Comer y beber" },
+            { href: "/eat", en: "Eat", es: "Comer" },
+            { href: "https://coalbucketwhiskey.com/", en: "Drink", es: "Beber" },
+            { href: "https://hikesmoky.com/", en: "Hike", es: "Senderismo" },
             { href: "/stay", en: "Places to stay", es: "Alojamiento" },
             { href: "/events", en: "Events", es: "Eventos" },
-          ].map((link) => <Link key={link.href} href={navHref(link.href)} aria-current={isCurrent(pathname, navHref(link.href)) ? "page" : undefined}>{visitorLanguage === "es" ? link.es : link.en}</Link>)}
+          ].map((link) => link.href === "https://coalbucketwhiskey.com/" ? <a key={link.href} href={drinkHref} aria-label={drinkAccessLabel}>{drinkLabel}</a> : link.href === "https://hikesmoky.com/" ? <a key={link.href} href={hikeHref} aria-label={hikeAccessLabel}>{hikeLabel}</a> : <Link key={link.href} href={navHref(link.href)} aria-current={isCurrent(pathname, navHref(link.href)) ? "page" : undefined}>{visitorLanguage === "es" ? link.es : link.en}</Link>)}
         </nav>
         <div className="signature-actions">
           <button type="button" ref={toggleRef} className="signature-menu" aria-expanded={open} aria-controls={drawerId}
@@ -156,6 +168,9 @@ function HeaderForPath({ pathname }: { pathname: string }) {
           <Link className="signature-free" href={fieldGuideForLanguage(visitorLanguage) + (visitorLanguage === "en" || visitorLanguage === "es" ? "#free-resources" : "")}>{visitorLanguage === "es" ? "RECURSOS GRATIS" : "FREE RESOURCES"}</Link>
         </div>
       </div>
+      {scenicHome && <div className="signature-scenic-credit">
+        <Link href="/photo-credits">{visitorLanguage === "es" ? "Vista desde Kuwohi · Foto" : "View from Kuwohi · Photo"}: Acroterion · CC BY-SA 4.0</Link>
+      </div>}
       {open ? (
         <button
           type="button"
@@ -172,14 +187,18 @@ function HeaderForPath({ pathname }: { pathname: string }) {
         hidden={!open}
       >
         <nav aria-label="Mobile menu">
-          {primaryNav.map((link) => (
+          {primaryNav.map((link) => link.href === "https://coalbucketwhiskey.com/" ? (
+            <a href={drinkHref} aria-label={drinkAccessLabel} key={link.href} onClick={() => setOpen(false)}>{drinkLabel}</a>
+          ) : link.href === "https://hikesmoky.com/" ? (
+            <a href={hikeHref} aria-label={hikeAccessLabel} key={link.href} onClick={() => setOpen(false)}>{hikeLabel}</a>
+          ) : (
             <Link
               aria-current={isCurrent(pathname, navHref(link.href)) ? "page" : undefined}
               href={navHref(link.href)}
               key={`mobile-${link.href}`}
               onClick={() => setOpen(false)}
             >
-              {link.label}
+              {link.href === "/eat" && visitorLanguage === "es" ? "Comer" : link.label}
             </Link>
           ))}
         </nav>

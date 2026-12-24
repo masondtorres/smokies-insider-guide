@@ -56,7 +56,7 @@ const photos: Array<{ place: string; use: string; credit: string; rights: string
   },
   {
     place: "View east from Kuwohi (Clingmans Dome)",
-    use: "Social preview, homepage conditions card, See, Today, Go, and park panels. Compressed and cropped for web display.",
+    use: "Homepage scenic masthead (upper-ridge crop with color overlay), social preview, homepage conditions card, See, Today, Go, and park panels. Compressed and cropped for web display.",
     credit: "Acroterion",
     rights: "CC BY-SA 4.0",
     source: "https://commons.wikimedia.org/wiki/File:View_east_from_Clingman%27s_Dome_GSMNP_NC1.jpg",
