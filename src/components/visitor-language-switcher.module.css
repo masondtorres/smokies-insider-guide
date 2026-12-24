@@ -15,14 +15,14 @@
   gap: .48rem;
   min-height: 44px;
   padding: .35rem .72rem;
-  border: 1px solid #416853;
+  border: 1px solid #244e69;
   border-radius: 10px;
   background: #fff;
-  color: #214936;
+  color: #102e44;
   font-weight: 750;
   line-height: 1;
 }
-.toggle:hover, .toggle[aria-expanded="true"] { background: #eaf3ec; }
+.toggle:hover, .toggle[aria-expanded="true"] { background: #f2f6fa; }
 .code { font-size: .75rem; }
 .chevron {
   width: .48rem;
@@ -45,10 +45,10 @@
   margin: 0;
   padding: .3rem;
   list-style: none;
-  border: 1px solid #acc3b4;
+  border: 1px solid #a9bac8;
   border-radius: 12px;
   background: #fff;
-  box-shadow: 0 7px 18px #1b33282b;
+  box-shadow: 0 7px 18px #102e442b;
 }
 .options[hidden] { display: none; }
 .options a {
@@ -57,12 +57,12 @@
   min-height: 44px;
   padding: .35rem .65rem;
   border-radius: 7px;
-  color: #214936;
+  color: #102e44;
   font-weight: 650;
   text-decoration: none;
 }
-.options a:hover { background: #eaf3ec; }
-.options a[aria-current="page"] { background: #214936; color: #fff; }
+.options a:hover { background: #f2f6fa; }
+.options a[aria-current="page"] { background: #102e44; color: #fff; }
 .toggle:focus-visible, .options a:focus-visible {
   outline: 3px solid #a13e20;
   outline-offset: 1px;
