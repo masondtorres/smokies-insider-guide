@@ -1,3 +1,5 @@
+import { createEmailDraft } from "./email-draft";
+
 export const listingCategories = [
   ["Restaurant or food business", "Restaurante o negocio de comida"],
   ["Lodging or cabin", "Alojamiento o cabaña"],
@@ -52,8 +54,12 @@ export function createListingContact(raw: ListingRequest):
   return { ok: true, payload: { name, email, businessName, reason: "Business listing request", message, hpWebsite: raw.hpWebsite.trim() } };
 }
 
-export function listingDraft(payload: { name: string; email: string; businessName: string; message: string }) {
+export function listingEmailDraft(payload: { name: string; email: string; businessName: string; message: string }) {
   const subject = "Smoky Insider basic listing request";
   const body = ["Name: " + payload.name, "Reply email: " + payload.email, "Business name: " + payload.businessName, payload.message].join("\n\n");
-  return "mailto:masondtorres@duck.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  return createEmailDraft(subject, body);
+}
+
+export function listingDraft(payload: Parameters<typeof listingEmailDraft>[0]) {
+  return listingEmailDraft(payload).href;
 }

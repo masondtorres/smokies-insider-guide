@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { createListingContact, listingCategories, listingDraft, type ListingError } from "@/lib/listing-request";
+import { createListingContact, listingCategories, listingEmailDraft, type ListingError } from "@/lib/listing-request";
 import styles from "./listing-request-form.module.css";
+import type { EmailDraft } from "@/lib/email-draft";
+import { EmailDraftActions } from "./email-draft-actions";
 
 const copy = {
   en: {
@@ -12,8 +14,8 @@ const copy = {
     permission: "I am authorized to represent this business and permit publication of the public business facts I submit, subject to verification. Photos require separate rights confirmation.",
     privacy: "Do not send passwords, payment information or personal identity documents. Your email is for review and follow-up, not a public listing.",
     send: "Submit listing request", sending: "Sending…", success: "Request received", successText: "The contact service confirmed receipt. This is a review request, not a published listing.",
-    fallback: "Your request has not been sent", fallbackText: "Online delivery is unavailable. Open the prepared email draft, review it and send it from your email app.",
-    emailDraft: "Open email draft", failure: "Delivery could not be confirmed. Your details are still on the form; try again or open the email draft.",
+    fallback: "Your request has not been sent", fallbackText: "Online delivery is unavailable. Open the prepared email draft or copy the request into your usual email service. Review it before sending.",
+    failure: "Delivery could not be confirmed. Your details are still on the form; try again or open the email draft.",
     required: "Complete each required field.", invalidEmail: "Enter a valid reply email.", invalidWebsite: "Enter a public http:// or https:// business URL.", invalidCategory: "Choose a business category.", invalidPermission: "Confirm your authority and permission to publish verified public business facts.", invalidLength: "One or more fields are too long.",
     descPlaceholder: "For example: What guests can do, contact details, accessibility information and a source for changing details.",
     photoPlaceholder: "A link to rights-cleared images and the photographer's credit.",
@@ -25,8 +27,8 @@ const copy = {
     permission: "Tengo autorización para representar a este negocio y permitir la publicación de los datos públicos que envío, previa verificación. Las fotos requieren una confirmación de derechos por separado.",
     privacy: "No envíes contraseñas, información de pago ni documentos personales de identidad. Tu correo se utiliza para revisar la solicitud y responder, no para la ficha pública.",
     send: "Enviar solicitud de ficha", sending: "Enviando…", success: "Solicitud recibida", successText: "El servicio de contacto confirmó la recepción. Es una solicitud de revisión, no una ficha publicada.",
-    fallback: "Tu solicitud aún no se ha enviado", fallbackText: "El envío en línea no está disponible. Abre el borrador de correo, revísalo y envíalo desde tu aplicación de correo.",
-    emailDraft: "Abrir borrador de correo", failure: "No se pudo confirmar el envío. Tus datos siguen en el formulario; inténtalo de nuevo o abre el borrador de correo.",
+    fallback: "Tu solicitud aún no se ha enviado", fallbackText: "El envío en línea no está disponible. Abre el borrador de correo o copia la solicitud en tu servicio de correo habitual. Revísala antes de enviarla.",
+    failure: "No se pudo confirmar el envío. Tus datos siguen en el formulario; inténtalo de nuevo o abre el borrador de correo.",
     required: "Completa todos los campos obligatorios.", invalidEmail: "Introduce un correo de contacto válido.", invalidWebsite: "Introduce un enlace público del negocio que empiece por http:// o https://.", invalidCategory: "Elige una categoría de negocio.", invalidPermission: "Confirma tu autorización y el permiso para publicar los datos públicos verificados.", invalidLength: "Uno o más campos son demasiado largos.",
     descPlaceholder: "Por ejemplo: actividades para los visitantes, datos de contacto, accesibilidad y fuentes de datos que cambian.",
     photoPlaceholder: "Enlace a imágenes con permiso de uso y crédito del fotógrafo.",
@@ -37,25 +39,25 @@ export function ListingRequestForm() {
   const [lang, setLang] = useState<"en" | "es">("en");
   const [state, setState] = useState<"idle" | "sending" | "success" | "fallback" | "failure">("idle");
   const [invalid, setInvalid] = useState<ListingError | null>(null);
-  const [draft, setDraft] = useState("");
+  const [draft, setDraft] = useState<EmailDraft | null>(null);
   const t = copy[lang];
   const changeLanguage = (value: "en" | "es") => setLang(value);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); if (state === "sending") return;
-    setInvalid(null); setDraft(""); setState("idle");
+    setInvalid(null); setDraft(null); setState("idle");
     const d = new FormData(event.currentTarget);
     const get = (k: string) => String(d.get(k) || "");
     const result = createListingContact({name:get("name"),email:get("email"),businessName:get("businessName"),category:get("category"),town:get("town"),website:get("website"),role:get("role"),description:get("description"),photoCredit:get("photoCredit"),permission:d.get("permission")==="yes",hpWebsite:get("hpWebsite")});
     if (!result.ok) { setInvalid(result.error); return; }
     if (result.payload.hpWebsite) return;
-    setDraft(listingDraft(result.payload)); setState("sending");
+    setDraft(listingEmailDraft(result.payload)); setState("sending");
     try {
       const res = await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(result.payload)});
       const data = await res.json().catch(()=>({}));
       if (res.status===503 || data.code==="NOT_CONFIGURED") setState("fallback");
       else if (res.ok && data.ok===true && typeof data.id==="string" && data.id.length>0) setState("success");
       else setState("failure");
-    } catch { setState("fallback"); }
+    } catch { setState("failure"); }
   }
   const errors = {required:t.required,email:t.invalidEmail,website:t.invalidWebsite,category:t.invalidCategory,permission:t.invalidPermission,length:t.invalidLength};
   return <div id="listing-request" className={styles.wrap} lang={lang}>
@@ -84,8 +86,8 @@ export function ListingRequestForm() {
       </fieldset>
       {invalid && <p className="contact-form-error" role="alert">{errors[invalid]}</p>}
       {state==="success" && <div role="status" className="contact-form-status"><h3>{t.success}</h3><p>{t.successText}</p></div>}
-      {state==="fallback" && <div role="status" className="contact-form-status"><h3>{t.fallback}</h3><p>{t.fallbackText}</p><a className="button button-primary" href={draft}>{t.emailDraft}</a></div>}
-      {state==="failure" && <div role="alert" className="contact-form-status"><p>{t.failure}</p><a className="button button-secondary" href={draft}>{t.emailDraft}</a></div>}
+      {state==="fallback" && draft && <div className="contact-form-status"><div role="status"><h3>{t.fallback}</h3><p>{t.fallbackText}</p></div><EmailDraftActions draft={draft} lang={lang} /></div>}
+      {state==="failure" && draft && <div className="contact-form-status"><p role="alert">{t.failure}</p><EmailDraftActions draft={draft} lang={lang} /></div>}
     </form>
   </div>;
 }
