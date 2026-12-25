@@ -202,3 +202,41 @@
 .editorialHome .heroFilm a{color:#102e44;font-weight:700;text-decoration:underline;text-underline-offset:.15em}
 @media(max-width:980px){.editorialHome .videoHero{width:calc(100% - 2rem);gap:1.5rem}}
 @media(max-width:760px){.editorialHome .videoHero{grid-template-columns:minmax(0,1fr);gap:1.1rem}.editorialHome .heroFilm{max-width:none;justify-self:stretch}}
+
+/* Destination-first hero: a single real scene, calm type, no competing video.
+   Small screens use a separate image and copy so captions and controls never overlap. */
+.editorialHome .destinationHero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-height:clamp(25rem,42vw,36rem);width:100%;overflow:hidden;background:#fff;margin:0;padding:0}
+.editorialHome .destinationHeroPhoto{position:absolute;inset:0;margin:0;z-index:-1;min-width:0;overflow:hidden;background:#082e40}
+.editorialHome .destinationHeroPhoto img{object-fit:cover;object-position:58% 52%}
+.editorialHome .destinationHeroPhoto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#082e40ec 0%,#082e40d9 27%,#082e406d 53%,transparent 80%);pointer-events:none}
+.editorialHome .destinationHeroPhoto figcaption{position:absolute;right:1rem;bottom:1rem;z-index:1;max-width:calc(100% - 2rem);padding:.3rem .55rem;background:#082e40d9;color:#fff;font-size:.78rem;line-height:1.35}
+.editorialHome .destinationHeroPhoto figcaption a{color:#fff!important;text-decoration:underline}
+.editorialHome .destinationHero .heroCopy{display:block;align-self:center;width:min(83rem,calc(100% - 3.6rem));margin:auto;padding:2rem 0;min-width:0}
+.editorialHome .destinationHero .eyebrow{color:#ffda91}
+.editorialHome .destinationHero h1{font-size:clamp(2.55rem,4.75vw,4.4rem);line-height:.99;max-width:13ch;color:#fff;overflow-wrap:normal}
+.editorialHome .destinationHero h1 span{color:#fff}
+.editorialHome .destinationHero .heroCopy>p:not(.eyebrow){max-width:37ch;color:#fff;font-size:clamp(1.05rem,1.6vw,1.18rem);margin-top:1rem}
+.editorialHome .destinationHero .secondary{background:#fff;color:#102e44}
+.editorialHome .destinationHero .watchJump{color:#fff}
+.editorialHome .destinationHero .heroCopy>p.languageNote{font-size:.86rem;max-width:42ch}
+.editorialHome .familyFeature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(1.2rem,4vw,4rem);padding-block:2.5rem;border-top:1px solid #d8e1e8}
+.editorialHome .familyFeature p:not(.eyebrow){max-width:43ch;line-height:1.55;margin:1rem 0}
+.editorialHome .familyFeature .heroFilm{width:100%;max-width:34rem}
+@media(max-width:760px){
+ .editorialHome .destinationHero{display:flex;flex-direction:column;min-height:0;gap:0;align-items:stretch;overflow:visible}
+ .editorialHome .destinationHeroPhoto{position:relative;order:0;z-index:0;width:100%;aspect-ratio:16/9;min-height:0;inset:auto}
+ .editorialHome .destinationHeroPhoto::after{display:none}
+ .editorialHome .destinationHeroPhoto figcaption{right:.5rem;bottom:.45rem;font-size:.72rem}
+ .editorialHome .destinationHero .heroCopy{order:1;width:calc(100% - 2rem);padding:1.3rem 0 .9rem;margin:0 auto}
+ .editorialHome .destinationHero .eyebrow{color:#b7351c}
+ .editorialHome .destinationHero h1{font-size:clamp(2rem,8.1vw,3.2rem);line-height:1.01;max-width:18ch;color:#102e44}
+ .editorialHome .destinationHero h1 span{color:#b7351c}
+ .editorialHome .destinationHero .heroCopy>p:not(.eyebrow){color:#344b5d;max-width:45ch;font-size:1.06rem;margin:.77rem 0 0}
+ .editorialHome .destinationHero .watchJump{color:#102e44}
+ .editorialHome .destinationHero .heroActions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+ .editorialHome .destinationHero .heroActions>a{min-height:48px;max-width:100%;white-space:normal}
+ .editorialHome .familyFeature{grid-template-columns:minmax(0,1fr);padding-block:1.65rem;gap:1.2rem}
+ .editorialHome .familyFeature .heroFilm{max-width:none;justify-self:stretch}
+ .editorialHome .wrap h2{font-size:clamp(1.8rem,7.3vw,2.6rem);overflow-wrap:break-word}
+}
+@media(max-width:365px){.editorialHome .destinationHero .heroCopy{width:calc(100% - 1.5rem)}.editorialHome .destinationHero .heroActions>a{flex:1 1 auto;text-align:center}}
