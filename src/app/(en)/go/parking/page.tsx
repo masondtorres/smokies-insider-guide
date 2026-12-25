@@ -38,7 +38,7 @@ export default function ParkingDecisionPage() {
         <p className="seo-direct-copy">
           Gatlinburg: free park-and-ride at {gbgFirst.address}, or a city garage at 15 USD per day.
           Pigeon Forge: free parking at {pfFirst.address} (trolley hub). National park: physical
-          parking tag required after 15 minutes — {npsTagFacts.prices.daily} day /{" "}
+          parking tag usually required after 15 minutes — {npsTagFacts.prices.daily} day /{" "}
           {npsTagFacts.prices.weekly} week / {npsTagFacts.prices.annual} year.
         </p>
         <p>
@@ -116,6 +116,7 @@ export default function ParkingDecisionPage() {
         </div>
         <ul className="area-list">
           <li>{npsTagFacts.requiredWhen}</li>
+          <li><strong>2027 parking-tag-free days:</strong> {npsTagFacts.waiver2027}</li>
           <li>
             Prices: daily {npsTagFacts.prices.daily}, weekly {npsTagFacts.prices.weekly}, annual{" "}
             {npsTagFacts.prices.annual}

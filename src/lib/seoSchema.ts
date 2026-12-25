@@ -59,7 +59,9 @@ export function organizationSchema() {
     "@type": "Organization",
     name: siteName,
     url: siteUrl,
-    email: "masondtorres@duck.com",
+    email: "masondanieltorres@gmail.com",
+    telephone: "+18654846632",
+    sameAs: ["https://www.facebook.com/profile.php?id=61597707012903", "https://www.youtube.com/@SmokyInsider"],
     founder: {
       "@type": "Person",
       name: "Mason Torres",

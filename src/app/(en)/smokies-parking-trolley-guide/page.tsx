@@ -46,7 +46,7 @@ const faqs = [
   {
     question: "Do I need a national park parking tag?",
     answer:
-      "If you park more than 15 minutes inside Great Smoky Mountains National Park, yes. Tags are 5 USD daily, 15 USD weekly, or 40 USD annual (NPS fees page, checked 2026-07-22). A tag does not guarantee a space. Disability plate/placard holders are exempt per NPS FAQ.",
+      `${npsTagFacts.requiredWhen} Tags are ${npsTagFacts.prices.daily} daily, ${npsTagFacts.prices.weekly} weekly, or ${npsTagFacts.prices.annual} annual. ${npsTagFacts.waiver2027}`,
   },
   {
     question: "Where do I buy a parking tag?",
@@ -70,7 +70,7 @@ export default function SmokiesParkingTrolleyGuidePage() {
           For Gatlinburg, park once at a free park-and-ride (1011 Banner Rd or 1230 East Pkwy) and
           ride the free trolley, or pay 15 USD/day at a city garage on the Parkway. For Pigeon Forge,
           park free at the Patriot Park trolley hub (236 Old Mill Ave) and ride. Inside the national
-          park, buy a physical parking tag before you leave cell service — 5 USD day / 15 USD week /
+          park, usually buy a physical parking tag before you leave cell service — 5 USD day / 15 USD week /
           40 USD year.
         </p>
         <p>
@@ -110,8 +110,7 @@ export default function SmokiesParkingTrolleyGuidePage() {
           <article className="destination-card">
             <h3>National park parking tag</h3>
             <p>
-              Required when parked more than 15 minutes inside park boundaries. Does not guarantee a
-              space. Physical tag only.
+              {npsTagFacts.requiredWhen} A tag does not guarantee a space. Physical tag only.
             </p>
             <p>
               <span className="verify-badge">Officially confirmed</span> · NPS ·{" "}
@@ -248,6 +247,7 @@ export default function SmokiesParkingTrolleyGuidePage() {
           <li>
             <strong>When required:</strong> {npsTagFacts.requiredWhen}
           </li>
+          <li><strong>2027 parking-tag-free days:</strong> {npsTagFacts.waiver2027}</li>
           <li>
             <strong>Prices:</strong> Daily {npsTagFacts.prices.daily}, weekly{" "}
             {npsTagFacts.prices.weekly}, annual {npsTagFacts.prices.annual}
@@ -352,7 +352,7 @@ export default function SmokiesParkingTrolleyGuidePage() {
             </li>
             <li>
               <strong>National park:</strong> Physical tag 5 / 15 / 40 USD — buy before you lose
-              signal.
+              signal if required. {npsTagFacts.waiver2027}
             </li>
             <li>
               <strong>Backup:</strong> Always name a second lot before you leave the cabin.

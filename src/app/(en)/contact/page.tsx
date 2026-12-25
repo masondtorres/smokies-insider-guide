@@ -23,6 +23,11 @@ export default function ContactPage() {
       title="Get in touch"
       intro="Use the form below for corrections, listing claims, advertising questions or general feedback. Include the page URL when reporting time-sensitive information."
     >
+      <section aria-label="Smoky Insider contact" className="business-trust-note">
+        <strong>Call, text or email our office</strong>
+        <p><a href="tel:+18654846632">865-484-6632</a> · <a href="sms:+18654846632">Send a text</a> · <a href="mailto:masondanieltorres@gmail.com" style={{ overflowWrap: "anywhere" }}>masondanieltorres@gmail.com</a></p>
+        <p lang="es">Llámanos, envíanos un mensaje de texto o escríbenos por correo electrónico.</p>
+      </section>
       <BusinessPathLinks />
 
       <section className="business-offer-grid contact-path-grid" style={{ marginBottom: "2rem" }}>

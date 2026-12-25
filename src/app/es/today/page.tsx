@@ -16,7 +16,7 @@ function checked(iso: string) {
 }
 const sourceCopy: Record<string, [string, string]> = {
   "park-roads": ["Carreteras y senderos del parque", "Confirma que estén abiertos tanto tu destino como la carretera de acceso."],
-  "parking-tag": ["Permiso de estacionamiento del parque", "Si estacionas más de 15 minutos dentro del parque, revisa los requisitos vigentes. El permiso no garantiza un espacio."],
+  "parking-tag": ["Permiso de estacionamiento del parque", "Si estacionas más de 15 minutos dentro del parque, normalmente necesitas un permiso. No se exige permiso el 15 de febrero, 14 de junio, 25 de agosto, 27 de octubre ni 11 de noviembre de 2027. Consulta las reglas vigentes del NPS; no se garantiza un espacio y pueden aplicarse otras tarifas o reservas."],
   tdot: ["Tráfico en las carreteras estatales", "Consulta los incidentes y la circulación antes de salir hacia otra localidad."],
   "gatlinburg-parking": ["Estacionamiento de Gatlinburg", "Consulta la información municipal antes de entrar al centro. Ten un estacionamiento alternativo."],
   "events-pf": ["Eventos de Pigeon Forge", "Comprueba si hay desfiles, festivales u otros eventos que puedan cambiar tu recorrido."],

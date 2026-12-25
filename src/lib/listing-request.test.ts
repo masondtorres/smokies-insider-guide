@@ -12,7 +12,7 @@ describe("listing intake",()=>{
     for(const value of [sample.town,sample.website,sample.role,sample.category,sample.photoCredit,"Requester confirmed authority"])assert.ok(validated.data.message.includes(value));
     const html=buildContactEmailHtml(validated.data);
     assert.ok(html.includes("&lt;safe&gt;"));assert.ok(!html.includes("<safe>"));
-    const draft=listingDraft(result.payload);assert.ok(draft.startsWith("mailto:masondtorres@duck.com?"));assert.ok(decodeURIComponent(draft).includes(sample.photoCredit));
+    const draft=listingDraft(result.payload);assert.ok(draft.startsWith("mailto:masondanieltorres@gmail.com?"));assert.ok(decodeURIComponent(draft).includes(sample.photoCredit));
   });
   it("rejects missing authority, invalid website protocol, category, or required fields",()=>{
     for(const [input,error] of [[{...sample,permission:false},"permission"],[{...sample,website:"javascript:alert(1)"},"website"],[{...sample,category:"fake"},"category"],[{...sample,businessName:""},"required"]] as const)assert.deepEqual(createListingContact(input),{ok:false,error});

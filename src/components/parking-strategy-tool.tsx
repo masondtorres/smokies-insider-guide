@@ -36,15 +36,15 @@ function recommend(
   if (area === "national-park" || enteringPark === "yes") {
     return {
       strategy: limited
-        ? "Buy the parking tag before you lose cell service, choose one park area for the day, and treat the first open legal space near that area as success."
-        : "Purchase a physical parking tag before entering busy areas, pick one park corridor for the day, and keep a second area as a weather or full-lot backup.",
+        ? "If a parking tag is required, buy it before you lose cell service, choose one park area for the day, and treat the first open legal space near that area as success."
+        : "If a parking tag is required, purchase a physical one before entering busy areas, pick one park corridor for the day, and keep a second area as a weather or full-lot backup.",
       walkingWarning: limited
         ? "Park trailheads and overlooks often involve uneven ground after you leave the car. Match the stop to the least mobile person in the group."
         : "Walking after parking varies by trailhead; popular lots fill early on peak days.",
       transitNote:
         "Town trolleys do not replace a park parking tag. If you are also spending time in Gatlinburg or Pigeon Forge, plan town parking separately.",
       recheck: [
-        "NPS fees page for current tag prices and purchase options",
+        "NPS fees page for current tag prices, fee-free dates and purchase options",
         "NPS current conditions for road and lot status",
         "Whether your disability placard exemption applies (if relevant)",
       ],

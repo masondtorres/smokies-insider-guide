@@ -56,3 +56,27 @@
   .standard-site-header.signature-header.signature-scenic{background-size:cover,auto 23rem;background-position:center,center 9%}
   .signature-scenic-credit{width:calc(100% - 1.35rem)}
 }
+
+/* Shared portfolio disclosures above the local visitor paths. */
+.signature-header-grid{grid-template-columns:12.1rem minmax(0,1fr) auto;grid-template-rows:auto 3.25rem;column-gap:1.15rem}
+.signature-brand{min-height:5.45rem;gap:.55rem}.signature-mark{width:3.35rem;height:4rem}.signature-wordmark{font-size:2.05rem;line-height:.82}.signature-wordmark>span:nth-child(2){font-size:1.82rem;margin-top:.28rem}.signature-wordmark small{font-size:.49rem;margin-top:.42rem}
+.signature-utility{min-height:2.8rem;gap:.7rem}.signature-utility>nav{gap:.65rem}.signature-utility>nav>a{font-size:.86rem;min-height:44px}.signature-main-nav{gap:.8rem;justify-content:flex-start;flex-wrap:wrap}.signature-main-nav a{font-size:1rem;font-weight:700;min-height:44px}.signature-free{font-size:.82rem;padding:.45rem .72rem;min-height:44px}
+.portfolio-disclosure{position:relative;z-index:1002;color:white;font-size:.86rem;font-weight:700;flex:none}.portfolio-disclosure>summary{display:flex;align-items:center;gap:.36rem;min-height:44px;cursor:pointer;list-style:none;white-space:nowrap}.portfolio-disclosure>summary::-webkit-details-marker{display:none}.portfolio-disclosure>summary::after{content:"";width:.42rem;height:.42rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-bottom:.17rem}.portfolio-disclosure[open]>summary::after{transform:rotate(225deg);margin-top:.25rem}.portfolio-disclosure>summary:focus-visible{outline:3px solid #ffcd7e;outline-offset:2px}.portfolio-panel{position:absolute;top:100%;right:0;min-width:13.5rem;width:max-content;max-width:calc(100vw - 2rem);padding:.3rem;margin:0;list-style:none;background:#fff;border:1px solid #bfcbd3;box-shadow:0 8px 20px #082e4040;color:#082e40;border-radius:4px;z-index:1003}.signature-utility>nav .portfolio-panel a{display:flex;min-height:44px;padding:.5rem .7rem;color:#082e40!important;text-shadow:none!important;font-size:.93rem;font-weight:600;white-space:normal}.signature-utility>nav .portfolio-panel a:hover{background:#eff4f7;text-decoration:underline!important}.signature-utility>nav .portfolio-panel a[aria-current="page"]{border-left:3px solid #e69b35;font-weight:800;background:#eff4f7}.portfolio-follow .portfolio-panel{min-width:8.5rem}
+@media(min-width:1061px){.signature-scenic .signature-header-grid{grid-template-rows:2.85rem 3.35rem}}
+@media(max-width:1060px){.signature-header-grid{grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:.65rem}.signature-utility>nav{gap:.5rem .8rem}.signature-brand{min-height:4.75rem}.portfolio-disclosure .portfolio-panel{left:0;right:auto}}
+@media(max-width:600px){.signature-header-grid{width:calc(100% - 1rem);column-gap:.35rem}.signature-utility{align-items:center;gap:.35rem}.signature-utility>nav{gap:0 .55rem}.signature-utility>nav>a,.portfolio-disclosure{font-size:.79rem}.signature-brand{min-height:4.1rem;gap:.35rem}.signature-mark{width:2.45rem;height:3rem}.signature-wordmark{font-size:1.55rem}.signature-wordmark>span:nth-child(2){font-size:1.35rem;margin-top:.2rem}.signature-wordmark small{font-size:.4rem;margin-top:.3rem}.signature-actions{gap:.35rem}.signature-free{font-size:.76rem;padding:.4rem .5rem}.signature-menu{font-size:.8rem}}
+
+.signature-utility>nav{min-width:0}@media(max-width:600px){.portfolio-follow .portfolio-panel{left:auto;right:0}}
+
+/* Keep the compact mobile header within the viewport, including long translated labels. */
+@media(max-width:600px){
+ .signature-header-grid{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ .signature-utility{grid-template-columns:minmax(0,1fr) auto;display:grid;align-items:center}
+ .signature-utility>nav{justify-content:flex-start;min-width:0;gap:0 .55rem}
+ .signature-utility>div{justify-self:end;max-width:100%}
+ .signature-brand{min-width:0}
+ .signature-actions{flex-wrap:wrap;justify-content:flex-end}
+ .portfolio-disclosure>summary{font-size:.82rem}
+ .signature-actions>a,.signature-actions>button{min-height:44px}
+}
+@media(max-width:365px){.signature-header-grid{grid-template-columns:minmax(0,1fr) auto}.signature-actions{max-width:10rem}.signature-wordmark{font-size:1.42rem}.signature-wordmark>span:nth-child(2){font-size:1.25rem}.signature-mark{width:2rem;height:2.6rem}.signature-wordmark small{font-size:.36rem}.signature-utility>nav{column-gap:.45rem}.signature-free{font-size:.72rem}}

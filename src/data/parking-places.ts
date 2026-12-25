@@ -196,7 +196,8 @@ export const pigeonForgePlaces: ParkingPlace[] = [
 
 export const npsTagFacts = {
   requiredWhen:
-    "Required for all vehicles parking longer than 15 minutes anywhere inside Great Smoky Mountains National Park boundaries.",
+    "Usually required when parking longer than 15 minutes inside Great Smoky Mountains National Park; exceptions include the NPS fee-free dates and vehicles displaying a disability placard or plate.",
+  waiver2027: "February 15, June 14, August 25, October 27 and November 11, 2027. On these dates the park does not require a parking tag. Other fees and reservations may still apply; no parking space is guaranteed.",
   prices: {
     daily: "5 USD",
     weekly: "15 USD",
@@ -224,7 +225,7 @@ export const npsTagFacts = {
       address: "1420 Fighting Creek Gap Road, Gatlinburg, TN 37738",
     },
     {
-      name: "REI Pigeon Forge",
+      name: "REI Pigeon Forge (annual tags only)",
       address: "2655 Teaster Ln Suite 310, Pigeon Forge, TN 37863",
     },
     {
@@ -233,9 +234,9 @@ export const npsTagFacts = {
     },
   ],
   officialSource: "https://www.nps.gov/grsm/planyourvisit/fees.htm",
-  dateChecked: "2026-07-22",
+  dateChecked: "2026-12-25",
   verification: "Officially confirmed" as VerificationStatus,
-  npsUpdated: "NPS page last updated July 7, 2026 (as of our check).",
+  npsUpdated: "NPS fees page last updated November 19, 2026.",
 };
 
 export const allParkingPlaces: ParkingPlace[] = [...gatlinburgPlaces, ...pigeonForgePlaces];

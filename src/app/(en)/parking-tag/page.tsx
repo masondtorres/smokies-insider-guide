@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/guide";
-import { npsTagFacts, LAST_CLUSTER_CHECK, parkingClusterNav } from "@/data/parking-places";
+import { npsTagFacts, parkingClusterNav } from "@/data/parking-places";
 import { breadcrumbSchema, faqSchema, webPageSchema } from "@/lib/seoSchema";
 
 const pageTitle = "Great Smoky Mountains Parking Tag Guide";
@@ -45,13 +45,13 @@ export default function ParkingTagPage() {
         <p className="eyebrow">National park parking tag</p>
         <h1>What you need before you park in the park</h1>
         <p className="seo-direct-copy">
-          If you park more than 15 minutes inside Great Smoky Mountains National Park, you need a
+          If you park more than 15 minutes inside Great Smoky Mountains National Park, you usually need a
           physical parking tag: {npsTagFacts.prices.daily} day, {npsTagFacts.prices.weekly} week, or{" "}
           {npsTagFacts.prices.annual} year. A tag does not guarantee a space. Buy it before you lose
           cell service.
         </p>
         <p>
-          <strong>Last checked:</strong> {LAST_CLUSTER_CHECK} · {npsTagFacts.npsUpdated}
+          <strong>Last checked:</strong> {npsTagFacts.dateChecked} · {npsTagFacts.npsUpdated}
         </p>
       </section>
 
@@ -74,6 +74,7 @@ export default function ParkingTagPage() {
           <li>
             <strong>When required:</strong> {npsTagFacts.requiredWhen}
           </li>
+          <li><strong>2027 parking-tag-free days:</strong> {npsTagFacts.waiver2027}</li>
           <li>
             <strong>Prices:</strong> Daily {npsTagFacts.prices.daily}, weekly{" "}
             {npsTagFacts.prices.weekly}, annual {npsTagFacts.prices.annual}
@@ -149,7 +150,7 @@ export default function ParkingTagPage() {
           path: "/parking-tag",
           title: pageTitle,
           description: pageDescription,
-          dateModified: LAST_CLUSTER_CHECK,
+          dateModified: npsTagFacts.dateChecked,
         })}
       />
       <JsonLd
