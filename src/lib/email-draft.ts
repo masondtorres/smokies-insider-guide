@@ -1,4 +1,4 @@
-export const CONTACT_EMAIL = "masondtorres@duck.com";
+export const CONTACT_EMAIL = "masondanieltorres@gmail.com";
 
 export type EmailDraft = {
   href: string;

@@ -67,3 +67,16 @@
 @media(max-width:600px){.signature-header-grid{width:calc(100% - 1rem);column-gap:.35rem}.signature-utility{align-items:center;gap:.35rem}.signature-utility>nav{gap:0 .55rem}.signature-utility>nav>a,.portfolio-disclosure{font-size:.79rem}.signature-brand{min-height:4.1rem;gap:.35rem}.signature-mark{width:2.45rem;height:3rem}.signature-wordmark{font-size:1.55rem}.signature-wordmark>span:nth-child(2){font-size:1.35rem;margin-top:.2rem}.signature-wordmark small{font-size:.4rem;margin-top:.3rem}.signature-actions{gap:.35rem}.signature-free{font-size:.76rem;padding:.4rem .5rem}.signature-menu{font-size:.8rem}}
 
 .signature-utility>nav{min-width:0}@media(max-width:600px){.portfolio-follow .portfolio-panel{left:auto;right:0}}
+
+/* Keep the compact mobile header within the viewport, including long translated labels. */
+@media(max-width:600px){
+ .signature-header-grid{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ .signature-utility{grid-template-columns:minmax(0,1fr) auto;display:grid;align-items:center}
+ .signature-utility>nav{justify-content:flex-start;min-width:0;gap:0 .55rem}
+ .signature-utility>div{justify-self:end;max-width:100%}
+ .signature-brand{min-width:0}
+ .signature-actions{flex-wrap:wrap;justify-content:flex-end}
+ .portfolio-disclosure>summary{font-size:.82rem}
+ .signature-actions>a,.signature-actions>button{min-height:44px}
+}
+@media(max-width:365px){.signature-header-grid{grid-template-columns:minmax(0,1fr) auto}.signature-actions{max-width:10rem}.signature-wordmark{font-size:1.42rem}.signature-wordmark>span:nth-child(2){font-size:1.25rem}.signature-mark{width:2rem;height:2.6rem}.signature-wordmark small{font-size:.36rem}.signature-utility>nav{column-gap:.45rem}.signature-free{font-size:.72rem}}
