@@ -51,7 +51,7 @@ export default function ParkingTimingCheatSheetPage() {
           <p className="cheat-sheet-eyebrow">Free 2026 planning tool</p>
           <h1>Smokies Parking & Timing Cheat Sheet</h1>
           <p>A fast, printable guide from Smoky Insider. Use it to simplify the day before traffic, parking and tired feet start making decisions for you.</p>
-          <p><strong>Last reviewed: July 22, 2026.</strong> Changing details must be rechecked before travel.</p>
+          <p><strong>Planning guidance and source links reviewed: December 25, 2026.</strong> Changing details must be rechecked before travel.</p>
         </section>
 
         <aside className="cheat-sheet-source" aria-labelledby="current-check-heading">
@@ -101,6 +101,7 @@ export default function ParkingTimingCheatSheetPage() {
           <ul>
             <li><a href="https://www.nps.gov/grsm/planyourvisit/conditions.htm">Great Smoky Mountains National Park current conditions</a></li>
             <li><a href="https://www.nps.gov/grsm/planyourvisit/fees.htm">National park parking-tag information</a></li>
+            <li><a href="https://www.gatlinburgtn.gov/page/parking">City of Gatlinburg parking and garage availability</a></li>
             <li><a href="https://www.gatlinburg.com/things-to-do/trolley/">Official Gatlinburg trolley information</a></li>
             <li><a href="https://www.mypigeonforge.com/planning/getting-around/mass-transit-trolley/">Official Pigeon Forge trolley information</a></li>
             <li><a href="https://visitsevierville.com/Official-Guide-to-Sevierville.aspx">Official Sevierville visitor guide</a></li>

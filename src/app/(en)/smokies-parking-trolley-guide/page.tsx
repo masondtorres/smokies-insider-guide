@@ -31,7 +31,7 @@ const faqs = [
   {
     question: "Where should I park in Gatlinburg?",
     answer:
-      "If you want to avoid downtown traffic, use the free City of Gatlinburg park-and-ride at the Welcome Center (1011 Banner Rd) or at City Hall (1230 East Pkwy) and ride the free trolley. If you need the car on the Parkway, the McMahan garage at 520 Parkway and the Aquarium garage at 161 Greystone Heights Rd are both listed at 15 USD per day by the city (checked 2026-07-22).",
+      "If you want to avoid downtown traffic, use the free City of Gatlinburg park-and-ride at the Welcome Center (1011 Banner Rd) or at City Hall (1230 East Pkwy) and ride the free trolley. If you need the car on the Parkway, the McMahan garage at 520 Parkway and the Aquarium garage at 161 Greystone Heights Rd are both listed at 15 USD per day by the city (checked 2026-12-25).",
   },
   {
     question: "Is the Gatlinburg trolley free?",
