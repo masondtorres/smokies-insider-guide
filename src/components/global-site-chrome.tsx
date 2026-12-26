@@ -21,6 +21,7 @@ const portfolioSites = [
 const socialChannels = [
   { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61597707012903" },
   { label: "YouTube", href: "https://www.youtube.com/@SmokyInsider" },
+  { label: "Rumble", href: "https://rumble.com/c/c-8009610" },
 ] as const;
 
 const primaryNav = [
