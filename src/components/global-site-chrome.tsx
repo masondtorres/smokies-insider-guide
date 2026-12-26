@@ -108,6 +108,17 @@ function HeaderForPath({ pathname }: { pathname: string }) {
   const drinkLabel = visitorLanguage === "es" ? "Beber" : "Drink";
   const drinkAccessLabel = visitorLanguage === "es" ? "Beber: Coal Bucket Whiskey (sitio asociado)" : "Drink: Coal Bucket Whiskey (sister site)";
   const navHref = (href: string) => href === "/field-guide" ? fieldGuideForLanguage(visitorLanguage) : href === "/events" && visitorLanguage === "es" ? "/es/events" : href === "/today" && visitorLanguage === "es" ? "/es/today" : href;
+  const spanishMenuLabels: Record<string, string> = {
+    "/see": "Explorar",
+    "/do": "Qué hacer",
+    "/eat": "Comer",
+    "/stay": "Alojamiento",
+    "/events": "Eventos",
+    "/today": "Hoy",
+    "/field-guide": "Guía de la zona",
+    "/start-planning": "Planificar",
+    "/my-plan": "Mi plan",
+  };
   const drawerId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -210,7 +221,7 @@ function HeaderForPath({ pathname }: { pathname: string }) {
         id={drawerId}
         hidden={!open}
       >
-        <nav aria-label="Mobile menu">
+        <nav aria-label={visitorLanguage === "es" ? "Menú móvil" : "Mobile menu"}>
           {primaryNav.map((link) => link.href === "https://coalbucketwhiskey.com/" ? (
             <a href={drinkHref} aria-label={drinkAccessLabel} key={link.href} onClick={() => setOpen(false)}>{drinkLabel}</a>
           ) : link.href === "https://hikesmoky.com/" ? (
@@ -222,7 +233,7 @@ function HeaderForPath({ pathname }: { pathname: string }) {
               key={`mobile-${link.href}`}
               onClick={() => setOpen(false)}
             >
-              {visitorLanguage === "es" && link.href === "/today" ? "Hoy" : link.href === "/eat" && visitorLanguage === "es" ? "Comer" : visitorLanguage === "es" && link.href === "/do" ? "Qué hacer" : link.label}
+              {visitorLanguage === "es" ? spanishMenuLabels[link.href] ?? link.label : link.label}
             </Link>
           ))}
         </nav>
