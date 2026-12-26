@@ -37,7 +37,7 @@ export type ParkingPlace = {
   capacityNote?: string;
 };
 
-export const LAST_CLUSTER_CHECK = "2026-07-22";
+export const LAST_CLUSTER_CHECK = "2026-12-25";
 
 export const gatlinburgPlaces: ParkingPlace[] = [
   {
@@ -58,7 +58,7 @@ export const gatlinburgPlaces: ParkingPlace[] = [
     trolleyAccess: "Official park-and-ride stop for the free Gatlinburg Trolley",
     officialSource: "https://www.gatlinburgtn.gov/page/parking",
     sourceLabel: "City of Gatlinburg parking page",
-    dateChecked: "2026-07-22",
+    dateChecked: "2026-12-25",
     verification: "Officially confirmed",
     capacityNote: "145 spaces for passenger vehicles, buses and RVs",
   },
@@ -79,7 +79,7 @@ export const gatlinburgPlaces: ParkingPlace[] = [
     trolleyAccess: "City lists this as a free park-and-ride lot",
     officialSource: "https://www.gatlinburgtn.gov/page/parking",
     sourceLabel: "City of Gatlinburg parking page",
-    dateChecked: "2026-07-22",
+    dateChecked: "2026-12-25",
     verification: "Officially confirmed",
     capacityNote: "95 spaces for passenger vehicles, buses and RVs",
   },
@@ -101,7 +101,7 @@ export const gatlinburgPlaces: ParkingPlace[] = [
     trolleyAccess: "Downtown trolley stops are near the Parkway corridor; verify current stop map",
     officialSource: "https://www.gatlinburgtn.gov/page/parking",
     sourceLabel: "City of Gatlinburg parking page",
-    dateChecked: "2026-07-22",
+    dateChecked: "2026-12-25",
     verification: "Officially confirmed",
     capacityNote: "366 spaces",
   },
@@ -124,7 +124,7 @@ export const gatlinburgPlaces: ParkingPlace[] = [
       "All Gatlinburg trolleys stop at the Mass Transit Center at the aquarium per official trolley page",
     officialSource: "https://www.gatlinburgtn.gov/page/parking",
     sourceLabel: "City of Gatlinburg parking page",
-    dateChecked: "2026-07-22",
+    dateChecked: "2026-12-25",
     verification: "Officially confirmed",
     capacityNote: "364 spaces",
   },
@@ -143,13 +143,13 @@ export const pigeonForgePlaces: ParkingPlace[] = [
       "Hub for all routes. Walking burden depends on which attractions you ride to, not on walking the full Parkway.",
     nearby: "Old Mill District; Patriot Park; trolley route starts/ends here",
     pricingStatus:
-      "Free parking listed by official MyPigeonForge trolley page. Trolley fares apply (see official page for current individual and day-pass prices).",
+      "Limited free parking listed by official MyPigeonForge trolley page. Trolley fares apply (see official page for current individual and day-pass prices).",
     accessibilityNote:
       "Trolleys are lift-equipped for wheelchairs/mobility aids at designated stops (official page). Paratransit van available by advance request.",
     trolleyAccess: "All routes start and end at this station",
     officialSource: "https://www.mypigeonforge.com/planning/getting-around/mass-transit-trolley/",
     sourceLabel: "MyPigeonForge trolley page",
-    dateChecked: "2026-07-22",
+    dateChecked: "2026-12-25",
     verification: "Officially confirmed",
   },
   {
@@ -169,7 +169,7 @@ export const pigeonForgePlaces: ParkingPlace[] = [
     trolleyAccess: "Adjacent trolley stop (official page)",
     officialSource: "https://www.mypigeonforge.com/planning/getting-around/mass-transit-trolley/",
     sourceLabel: "MyPigeonForge trolley page",
-    dateChecked: "2026-07-22",
+    dateChecked: "2026-12-25",
     verification: "Officially confirmed",
   },
   {
@@ -189,7 +189,7 @@ export const pigeonForgePlaces: ParkingPlace[] = [
     trolleyAccess: "Adjacent trolley stop; LeConte Center connection noted",
     officialSource: "https://www.mypigeonforge.com/planning/getting-around/mass-transit-trolley/",
     sourceLabel: "MyPigeonForge trolley page",
-    dateChecked: "2026-07-22",
+    dateChecked: "2026-12-25",
     verification: "Officially confirmed",
   },
 ];
