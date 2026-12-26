@@ -58,6 +58,7 @@ const footerLinkGroups = [
       { label: "Do", href: "/do" },
           { label: "Eat", href: "/eat" },
       { label: "Stay", href: "/stay" },
+      { label: "Blog: Hidden Gems", href: "/blog" },
       { label: "Smoky Insider on YouTube", href: "https://www.youtube.com/@SmokyInsider" },
     ],
   },
@@ -302,8 +303,8 @@ export function GlobalSiteFooter() {
                     : visitorLanguage === "es" ? "Vols4Vets: recursos para veteranos" : "Vols4Vets: veteran resources"}
                 </a>
               ) : (
-                <Link href={link.href === "/field-guide" ? fieldGuideForLanguage(visitorLanguage) : link.href === "/today" && visitorLanguage === "es" ? "/es/today" : link.href} key={link.href} lang={link.href === "/today" && visitorLanguage === "es" ? "es" : "en"}>
-                  {link.href === "/today" && visitorLanguage === "es" ? "Condiciones de hoy" : link.label}
+                <Link href={link.href === "/field-guide" ? fieldGuideForLanguage(visitorLanguage) : link.href === "/today" && visitorLanguage === "es" ? "/es/today" : link.href === "/blog" && visitorLanguage === "es" ? "/es/blog" : link.href} key={link.href} lang={(link.href === "/today" || link.href === "/blog") && visitorLanguage === "es" ? "es" : "en"}>
+                  {link.href === "/today" && visitorLanguage === "es" ? "Condiciones de hoy" : link.href === "/blog" && visitorLanguage === "es" ? "Blog: Rincones por descubrir" : link.label}
                 </Link>
               ))}
             </div>

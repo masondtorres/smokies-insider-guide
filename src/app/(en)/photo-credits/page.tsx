@@ -37,6 +37,13 @@ const photos: Array<{ place: string; use: string; credit: string; rights: string
     rights: "U.S. government work, public domain",
   },
   {
+    place: "Metcalf Bottoms picnic area in winter",
+    use: "Hidden Gems blog, resized and compressed for web display; not a live conditions image",
+    credit: "National Park Service",
+    rights: "U.S. government work, public domain",
+    source: "https://www.nps.gov/places/metcalf-bottoms-picnic-area.htm",
+  },
+  {
     place: "Ramsey Cascades",
     use: "Do category hero and homepage savings card",
     credit: "National Park Service",
