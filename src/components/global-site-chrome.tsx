@@ -177,8 +177,8 @@ function HeaderForPath({ pathname }: { pathname: string }) {
               {visitorLanguage === "es" ? "Veteranos" : "Veterans"}
             </a>
             <details className="portfolio-disclosure portfolio-follow" onToggle={(event) => { if (event.currentTarget.open) event.currentTarget.parentElement?.querySelectorAll<HTMLDetailsElement>("details.portfolio-disclosure").forEach((item) => { if (item !== event.currentTarget) item.open = false; }); }} onKeyDown={(event) => { if (event.key === "Escape") { event.currentTarget.open = false; event.currentTarget.querySelector("summary")?.focus(); } }}>
-              <summary>{visitorLanguage === "es" ? "Síguenos" : "Follow"}</summary>
-              <ul className="portfolio-panel" aria-label={visitorLanguage === "es" ? "Síguenos" : "Follow"}>
+              <summary>{visitorLanguage === "es" ? "Síguenos" : "Follow Us"}</summary>
+              <ul className="portfolio-panel" aria-label={visitorLanguage === "es" ? "Síguenos" : "Follow Us"}>
                 {socialChannels.map((channel) => <li key={channel.href}><a href={channel.href} target="_blank" rel="noopener noreferrer">{channel.label}</a></li>)}
               </ul>
             </details>
