@@ -18,8 +18,8 @@ const copy = {
     series: "Smoky Insider Blog · Hidden Gems",
     articleTitle: "Metcalf Bottoms: A winter picnic beside the Little River",
     articleDescription: "Plan a winter picnic at Metcalf Bottoms between Gatlinburg and Townsend. Find the seasonal access details, parking-tag rule, bridge limits, and official conditions to check.",
-    articleIntro: "You don't need an all-day hike to slow down in the mountains. Metcalf Bottoms offers picnic sites beside the Little River, between Gatlinburg and Townsend.",
-    articleTeaser: "Pack a simple lunch, find a waterside picnic table if conditions allow, and enjoy the mountains at a slower pace. See what to check before you go.",
+    articleIntro: "Metcalf Bottoms sits beside the Little River at 1,680 feet, between Gatlinburg and Townsend. An outdoor lunch here can be a welcome break from a winter drive.",
+    articleTeaser: "Only part of this riverside picnic area stays open through winter. See where to stop, what closes, and what to know about parking before you go.",
     reviewed: "Official sources checked",
     read: "Read the Metcalf Bottoms guide",
     language: "Leer en español",
@@ -27,12 +27,12 @@ const copy = {
     photoAlt: "Picnic table and charcoal grill on gravel beside the Little River, surrounded by winter woods.",
     photoCaption: "Metcalf Bottoms picnic area in winter. NPS photo, resized for web; not a live conditions image.",
     planTitle: "Make a simple afternoon of it",
-    planBody: "Bring a packed lunch and take time to enjoy the river from an established picnic site. The winter visit can be as simple as a meal outdoors, rather than a long hike. Choose another stop if the area is full or road conditions are poor.",
+    planBody: "Bring a packed lunch and look for an open, established picnic table. The provided grills are for charcoal only; wood fires are not allowed. If the winter loop fills up or roads are in poor condition, make your lunch stop somewhere else.",
     checkTitle: "Three things to check before you go",
     checks: [
       { title: "Seasonal access", text: "Part of the south picnic loop normally opens year-round during daylight. The north loop, pavilion and some of the south loop close from late October until mid-April. Check road and facility alerts for closures.", source: placeSource, label: "NPS seasonal picnic-area details" },
-      { title: "Parking and your vehicle", text: "The park generally requires a parking tag if your vehicle stays more than 15 minutes, with listed exemptions and waiver days. The Metcalf bridge has a 10-ton weight limit; buses, motorhomes and trailers are not permitted on the bridge.", source: parkingSource, label: "NPS parking rules and exemptions", extraSource: placeSource, extraLabel: "NPS bridge restrictions" },
-      { title: "Leave the picnic site as you found it", text: "Trash containers are removed during the colder months. Take every food scrap and piece of trash out with you. Keep pets leashed and never approach a bear.", source: placeSource, label: "NPS picnic area rules" },
+      { title: "Parking and your vehicle", text: "The park generally requires a parking tag for stays longer than 15 minutes, with listed exemptions and waiver days. NPS lists a tag machine at Metcalf Bottoms, but a tag does not reserve a spot. The Metcalf bridge has a 10-ton weight limit; buses, motorhomes and trailers are not permitted on the bridge.", source: parkingSource, label: "NPS parking rules and exemptions", extraSource: placeSource, extraLabel: "NPS bridge restrictions" },
+      { title: "Leave the picnic site as you found it", text: "Dumpsters are removed from late October through late March. Take every food scrap and piece of trash out with you. Keep pets leashed and supervised, and never approach a bear.", source: placeSource, label: "NPS picnic area rules" },
     ],
     useful: "Official visitor information",
     sourceLabel: "Metcalf Bottoms picnic area",
@@ -49,8 +49,8 @@ const copy = {
     series: "Blog de Smoky Insider · Rincones por descubrir",
     articleTitle: "Metcalf Bottoms: Un pícnic de invierno junto al río Little River",
     articleDescription: "Planea un pícnic invernal en Metcalf Bottoms, entre Gatlinburg y Townsend. Consulta el acceso de temporada, el estacionamiento, las restricciones del puente y las condiciones del parque.",
-    articleIntro: "No hace falta caminar todo el día para disfrutar de la calma de las montañas. Metcalf Bottoms ofrece mesas de pícnic junto al río Little River, entre Gatlinburg y Townsend.",
-    articleTeaser: "Lleva algo de comer, busca una mesa junto al río si las condiciones lo permiten y disfruta de las montañas sin prisa. Consulta lo que debes comprobar antes de salir.",
+    articleIntro: "Metcalf Bottoms está junto al río Little River, a 512 metros de altitud, entre Gatlinburg y Townsend. Un almuerzo al aire libre aquí puede ser una pausa agradable durante un paseo en coche por las montañas en invierno.",
+    articleTeaser: "Solo una parte de esta zona de pícnic junto al río permanece abierta en invierno. Consulta dónde parar, qué zonas cierran y qué debes saber sobre el estacionamiento.",
     reviewed: "Fuentes oficiales consultadas",
     read: "Lee la guía de Metcalf Bottoms",
     language: "Read in English",
@@ -58,12 +58,12 @@ const copy = {
     photoAlt: "Mesa de pícnic y parrilla sobre grava junto al río Little River, rodeadas de árboles en invierno.",
     photoCaption: "Área de pícnic de Metcalf Bottoms en invierno. Foto del NPS, redimensionada para la web; no muestra las condiciones actuales.",
     planTitle: "Planea una tarde sencilla",
-    planBody: "Lleva un almuerzo preparado y disfruta del río desde una zona de pícnic habilitada. En invierno, comer al aire libre puede ser suficiente, sin necesidad de hacer una caminata larga. Si no hay sitios disponibles o las carreteras están en malas condiciones, elige otra parada.",
+    planBody: "Lleva un almuerzo preparado y busca una mesa de pícnic disponible en la zona habilitada. Las parrillas son solo para carbón vegetal; no se permiten fuegos de leña. Si la zona de invierno está llena o las carreteras están en malas condiciones, para a comer en otro lugar.",
     checkTitle: "Tres cosas que debes comprobar antes de salir",
     checks: [
       { title: "Acceso de temporada", text: "Parte del circuito sur de pícnic suele abrir todo el año durante las horas de luz. El circuito norte, el pabellón y parte del circuito sur cierran desde finales de octubre hasta mediados de abril. Comprueba las alertas de carreteras y servicios.", source: placeSource, label: "Acceso de temporada al área de pícnic del NPS (inglés)" },
-      { title: "Estacionamiento y vehículo", text: "Por regla general, el parque exige un permiso de estacionamiento si dejas el vehículo más de 15 minutos, salvo las excepciones y días de exención indicados. El puente de Metcalf tiene un límite de peso de 10 toneladas estadounidenses; no se permiten autobuses, autocaravanas ni remolques en el puente.", source: parkingSource, label: "Normas y excepciones de estacionamiento del NPS (inglés)", extraSource: placeSource, extraLabel: "Restricciones del puente según el NPS (inglés)" },
-      { title: "Deja el área tal como la encontraste", text: "Los contenedores de basura se retiran en los meses fríos. Llévate toda la basura y los restos de comida. Mantén a las mascotas con correa y nunca te acerques a un oso.", source: placeSource, label: "Normas del área de pícnic del NPS (inglés)" },
+      { title: "Estacionamiento y vehículo", text: "Por regla general, el parque exige un permiso de estacionamiento si dejas el vehículo más de 15 minutos, salvo las excepciones y días de exención indicados. El NPS indica que hay una máquina de permisos de estacionamiento en Metcalf Bottoms, pero el permiso no garantiza un lugar. El puente de Metcalf tiene un límite de peso de 10 toneladas estadounidenses; no se permiten autobuses, autocaravanas ni remolques en el puente.", source: parkingSource, label: "Normas y excepciones de estacionamiento del NPS (inglés)", extraSource: placeSource, extraLabel: "Restricciones del puente según el NPS (inglés)" },
+      { title: "Deja el área tal como la encontraste", text: "Los contenedores de basura se retiran desde finales de octubre hasta finales de marzo. Llévate toda la basura y los restos de comida. Mantén a las mascotas con correa y bajo supervisión, y nunca te acerques a un oso.", source: placeSource, label: "Normas del área de pícnic del NPS (inglés)" },
     ],
     useful: "Información oficial para visitantes",
     sourceLabel: "Área de pícnic de Metcalf Bottoms (inglés)",
@@ -156,6 +156,7 @@ export function MetcalfBottomsArticle({ locale }: { locale: BlogLocale }) {
           <div className={styles.featureText}>
             <h2>{t.planTitle}</h2>
             <p>{t.planBody}</p>
+            <a className={styles.inlineLink} href={placeSource}>{t.sourceLabel}</a>
           </div>
         </div>
         <section className={styles.body} aria-labelledby="hidden-gem-checks">
