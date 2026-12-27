@@ -1,3 +1,5 @@
+import { blogPageOfPath, blogPath } from "./blog-routes";
+
 export const visitorLanguages = [
   { id: "en", tag: "en", label: "EN", name: "English" },
   { id: "es", tag: "es", label: "ES", name: "Español" },
@@ -16,6 +18,8 @@ export function isVisitorLanguage(value: string | null | undefined): value is Vi
 }
 
 export function languageOfPath(pathname: string): VisitorLanguage | null {
+  const blog = blogPageOfPath(pathname);
+  if (blog) return blog.locale;
   const route = pathname.replace(/^\//, "").replace(/\/$/, "");
   if (route === "" || route === "field-guide" || route === "events" || route === "today") return "en";
   if (route === "es/events" || route === "es/today") return "es";
@@ -35,6 +39,8 @@ export function fieldGuideForLanguage(language: VisitorLanguage) {
 
 export function languageLink(language: VisitorLanguage, pathname: string, search: string, hash: string) {
   const active = languageOfPath(pathname);
+  const blog = blogPageOfPath(pathname);
+  if (blog) return language === "en" || language === "es" ? blogPath(language, blog.page) + search + hash : homeForLanguage(language);
   const place = placeVisitOfPath(pathname);
   if (place) return placeVisitPath(language, place.slug) + search + hash;
   if (pathname.replace(/\/$/, "") === "/events" || pathname.replace(/\/$/, "") === "/es/events") {

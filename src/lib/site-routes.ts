@@ -9,6 +9,8 @@ export const indexableRoutes = [
   "/advertise",
   "/affiliate-disclosure",
   "/best-time-to-visit",
+  "/blog",
+  "/blog/metcalf-bottoms",
   "/business-listings",
   "/business-listings/claim",
   "/cades-cove",
