@@ -38,6 +38,14 @@ const primaryNav = [
   { label: "My Plan", href: "/my-plan" },
 ];
 
+const footerGoLabels: Record<VisitorLanguage, string> = {
+  en: "Get around the Smokies",
+  es: "Cómo moverse (en inglés)",
+  de: "Unterwegs (auf Englisch)",
+  "pt-br": "Como circular (em inglês)",
+  fr: "Se déplacer (en anglais)",
+};
+
 const footerLinkGroups = [
   {
     title: "Plan",
@@ -54,7 +62,7 @@ const footerLinkGroups = [
   {
     title: "Places",
     links: [
-      { label: "Go", href: "/go" },
+      { label: footerGoLabels.en, href: "/go" },
       { label: "Do", href: "/do" },
           { label: "Eat", href: "/eat" },
       { label: "Stay", href: "/stay" },
@@ -303,8 +311,8 @@ export function GlobalSiteFooter() {
                     : visitorLanguage === "es" ? "Vols4Vets: recursos para veteranos" : "Vols4Vets: veteran resources"}
                 </a>
               ) : (
-                <Link href={link.href === "/field-guide" ? fieldGuideForLanguage(visitorLanguage) : link.href === "/today" && visitorLanguage === "es" ? "/es/today" : link.href === "/blog" && visitorLanguage === "es" ? "/es/blog" : link.href} key={link.href} lang={(link.href === "/today" || link.href === "/blog") && visitorLanguage === "es" ? "es" : "en"}>
-                  {link.href === "/today" && visitorLanguage === "es" ? "Condiciones de hoy" : link.href === "/blog" && visitorLanguage === "es" ? "Blog: Rincones por descubrir" : link.label}
+                <Link href={link.href === "/field-guide" ? fieldGuideForLanguage(visitorLanguage) : link.href === "/today" && visitorLanguage === "es" ? "/es/today" : link.href === "/blog" && visitorLanguage === "es" ? "/es/blog" : link.href} key={link.href} lang={link.href === "/go" ? (visitorLanguages.find(({ id }) => id === visitorLanguage)?.tag ?? "en") : (link.href === "/today" || link.href === "/blog") && visitorLanguage === "es" ? "es" : "en"}>
+                  {link.href === "/go" ? footerGoLabels[visitorLanguage] : link.href === "/today" && visitorLanguage === "es" ? "Condiciones de hoy" : link.href === "/blog" && visitorLanguage === "es" ? "Blog: Rincones por descubrir" : link.label}
                 </Link>
               ))}
             </div>
