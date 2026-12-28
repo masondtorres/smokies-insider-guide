@@ -1,5 +1,5 @@
-// Dated source checks: 2026-12-23. All dates are local to East Tennessee.
-export const eventReviewedOn = "2026-12-23";
+// Dated source checks: 2026-12-28. All dates are local to East Tennessee.
+export const eventReviewedOn = "2026-12-28";
 export type EventLanguage = "en" | "es";
 type Text = Record<EventLanguage, string>;
 
@@ -49,6 +49,18 @@ export const visitorEvents: VisitorEvent[] = [
     },
     href: "https://islandinpigeonforge.com/events/new-years-eve",
     source: "The Island",
+  },
+  {
+    id: "wilderness-wildlife-week-2027",
+    title: { en: "Wilderness Wildlife Week", es: "Semana de la vida silvestre (Wilderness Wildlife Week)" },
+    date: { en: "Jan 4–7, 2027 · Pigeon Forge", es: "4–7 ene 2027 · Pigeon Forge" },
+    end: "2027-01-08T00:00:00-05:00",
+    body: {
+      en: "A free winter outing for curious kids and adults: wildlife talks, demonstrations and guided hikes. Go to the LeConte Event Center, 2986 Teaster Lane, not the host hotel. Some activities require advance registration; check the program and hike difficulty before choosing.",
+      es: "Una salida gratuita de invierno para niños y adultos curiosos: charlas sobre fauna, demostraciones y caminatas guiadas. Ve al LeConte Event Center, 2986 Teaster Lane, no al hotel anfitrión. Algunas actividades requieren inscripción previa; consulta el programa y la dificultad de las caminatas antes de elegir.",
+    },
+    href: "https://www.mypigeonforge.com/event/wilderness-wildlife-week/",
+    source: "Pigeon Forge Department of Tourism",
   },
   {
     id: "pigeon-winterfest",
