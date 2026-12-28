@@ -95,6 +95,42 @@ const footerLinkGroups = [
   },
 ];
 
+const spanishFooterTitles: Record<string, string> = {
+  "Plan": "Planificar",
+  "Places": "Lugares",
+  "Trust": "Información del sitio",
+  "Business": "Empresas"
+};
+
+const spanishFooterLabels: Record<string, string> = {
+  "/start-planning": "Empezar a planificar (en inglés)",
+  "/field-guide": "Guía: mapas, tranvías y ofertas",
+  "/today": "Condiciones de hoy",
+  "/my-plan": "Mi plan (en inglés)",
+  "/parking-traffic": "Estacionamiento y tráfico (en inglés)",
+  "/where-to-stay": "Dónde alojarse (en inglés)",
+  "/rainy-day": "Planes para días de lluvia (en inglés)",
+  "/go": "Cómo moverse (en inglés)",
+  "/do": "Qué hacer (en inglés)",
+  "/eat": "Dónde comer (en inglés)",
+  "/stay": "Alojamiento (en inglés)",
+  "/blog": "Blog: Rincones por descubrir",
+  "https://www.youtube.com/@SmokyInsider": "Smoky Insider en YouTube",
+  "/about": "Quiénes somos (en inglés)",
+  "/editorial-policy": "Política editorial (en inglés)",
+  "/source-and-verification-policy": "Fuentes y verificación (en inglés)",
+  "/corrections": "Informar de un error (en inglés)",
+  "/photo-credits": "Créditos fotográficos (en inglés)",
+  "/privacy": "Privacidad (en inglés)",
+  "https://vols4vets.com/": "Vols4Vets: recursos para veteranos (en inglés)",
+  "/contact": "Contacto (en inglés)",
+  "/advertise": "Publicidad (en inglés)",
+  "/deals": "Ofertas (en inglés)",
+  "/affiliate-disclosure": "Aviso de afiliación (en inglés)",
+  "/sponsored-content-policy": "Contenido patrocinado (en inglés)",
+  "/terms": "Condiciones de uso (en inglés)"
+};
+
 function isCurrent(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -285,34 +321,41 @@ export function SmokiesNetwork({ locale, compact = false }: { locale: VisitorLan
 
 export function GlobalSiteFooter() {
   const visitorLanguage = useVisitorLanguage();
+  const isSpanish = visitorLanguage === "es";
+  const footerLabel = (link: { label: string; href: string }) => {
+    if (isSpanish) return spanishFooterLabels[link.href] ?? link.label;
+    if (link.href === "/go") return footerGoLabels[visitorLanguage];
+    if (link.href === "https://vols4vets.com/") return "Vols4Vets: veteran resources";
+    return link.label;
+  };
   return (
-    <footer lang="en" className="standard-site-footer">
+    <footer lang={isSpanish ? "es" : "en"} className="standard-site-footer">
       <SmokiesNetwork locale={visitorLanguage} compact />
       <div className="standard-site-footer-inner">
         <div className="standard-site-footer-brand">
           <SiteIdentity compact />
           <p>
-            Independent Smoky Mountains trip planning for Gatlinburg, Pigeon Forge,
-            Sevierville, Townsend and Great Smoky Mountains National Park.
+            {isSpanish
+              ? "Guía independiente para planificar viajes a Gatlinburg, Pigeon Forge, Sevierville, Townsend y el Parque Nacional de las Grandes Montañas Humeantes."
+              : "Independent Smoky Mountains trip planning for Gatlinburg, Pigeon Forge, Sevierville, Townsend and Great Smoky Mountains National Park."}
           </p>
           <small>
-            Not affiliated with the National Park Service, Dollywood or any tourism board.
-            Time-sensitive facts link to the official source.
+            {isSpanish
+              ? "No estamos afiliados al Servicio de Parques Nacionales, Dollywood ni a ninguna oficina de turismo. La información que puede cambiar enlaza con la fuente oficial."
+              : "Not affiliated with the National Park Service, Dollywood or any tourism board. Time-sensitive facts link to the official source."}
           </small>
         </div>
-        <nav className="standard-site-footer-links" aria-label="Site sections">
+        <nav className="standard-site-footer-links" aria-label={isSpanish ? "Secciones del sitio" : "Site sections"}>
           {footerLinkGroups.map((group) => (
             <div className="standard-site-footer-group" key={group.title}>
-              <p className="standard-site-footer-heading">{group.title}</p>
+              <p className="standard-site-footer-heading">{isSpanish ? spanishFooterTitles[group.title] ?? group.title : group.title}</p>
               {group.links.map((link) => link.href.startsWith("https://") ? (
-                <a href={link.href} key={link.href} lang={visitorLanguage === "es" ? "es" : "en"}>
-                  {link.href === "https://www.youtube.com/@SmokyInsider"
-                    ? visitorLanguage === "es" ? "Smoky Insider en YouTube" : link.label
-                    : visitorLanguage === "es" ? "Vols4Vets: recursos para veteranos" : "Vols4Vets: veteran resources"}
+                <a href={link.href} key={link.href} lang={isSpanish ? "es" : "en"}>
+                  {footerLabel(link)}
                 </a>
               ) : (
-                <Link href={link.href === "/field-guide" ? fieldGuideForLanguage(visitorLanguage) : link.href === "/today" && visitorLanguage === "es" ? "/es/today" : link.href === "/blog" && visitorLanguage === "es" ? "/es/blog" : link.href} key={link.href} lang={link.href === "/go" ? (visitorLanguages.find(({ id }) => id === visitorLanguage)?.tag ?? "en") : (link.href === "/today" || link.href === "/blog") && visitorLanguage === "es" ? "es" : "en"}>
-                  {link.href === "/go" ? footerGoLabels[visitorLanguage] : link.href === "/today" && visitorLanguage === "es" ? "Condiciones de hoy" : link.href === "/blog" && visitorLanguage === "es" ? "Blog: Rincones por descubrir" : link.label}
+                <Link href={link.href === "/field-guide" ? fieldGuideForLanguage(visitorLanguage) : link.href === "/today" && isSpanish ? "/es/today" : link.href === "/blog" && isSpanish ? "/es/blog" : link.href} key={link.href} lang={isSpanish ? "es" : link.href === "/go" ? (visitorLanguages.find(({ id }) => id === visitorLanguage)?.tag ?? "en") : "en"}>
+                  {footerLabel(link)}
                 </Link>
               ))}
             </div>
@@ -322,8 +365,8 @@ export function GlobalSiteFooter() {
       <div className="standard-site-footer-bottom">
         <span>&copy; {new Date().getFullYear()} Smoky Insider</span>
         <span>
-          Photography: NPS public-domain images, NARA, and{" "}
-          <Link href="/photo-credits">credited Wikimedia work</Link>. Kuwohi east view: Acroterion,{" "}
+          {isSpanish ? "Fotografías: imágenes del NPS de dominio público, NARA y " : "Photography: NPS public-domain images, NARA, and "}
+          <Link href="/photo-credits">{isSpanish ? "créditos de Wikimedia (en inglés)" : "credited Wikimedia work"}</Link>. {isSpanish ? "Vista este desde Kuwohi: Acroterion, " : "Kuwohi east view: Acroterion, "}
           <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>.
         </span>
       </div>
