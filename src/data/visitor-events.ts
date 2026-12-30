@@ -56,8 +56,8 @@ export const visitorEvents: VisitorEvent[] = [
     date: { en: "Jan 4–7, 2027 · Pigeon Forge", es: "4–7 ene 2027 · Pigeon Forge" },
     end: "2027-01-08T00:00:00-05:00",
     body: {
-      en: "A free winter outing for curious kids and adults: wildlife talks, demonstrations and guided hikes. Go to the LeConte Event Center, 2986 Teaster Lane, not the host hotel. Some activities require advance registration; check the program and hike difficulty before choosing.",
-      es: "Una salida gratuita de invierno para niños y adultos curiosos: charlas sobre fauna, demostraciones y caminatas guiadas. Ve al LeConte Event Center, 2986 Teaster Lane, no al hotel anfitrión. Algunas actividades requieren inscripción previa; consulta el programa y la dificultad de las caminatas antes de elegir.",
+      en: "Free wildlife talks, demonstrations and guided hikes for kids and adults. Excursions depart from LeConte Event Center (2986 Teaster Lane), not the hotel or trailhead. Register ahead for limited activities, check the hike difficulty and arrive on time.",
+      es: "Charlas gratuitas sobre fauna, demostraciones y caminatas guiadas para niños y adultos. Las excursiones salen del LeConte Event Center (2986 Teaster Lane), no del hotel ni del inicio del sendero. Inscríbete con antelación en las actividades con cupo limitado, revisa la dificultad y llega a tiempo.",
     },
     href: "https://www.mypigeonforge.com/event/wilderness-wildlife-week/",
     source: "Pigeon Forge Department of Tourism",
