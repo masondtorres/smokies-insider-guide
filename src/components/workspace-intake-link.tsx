@@ -2,11 +2,11 @@ const intakeUrl = "https://docs.google.com/forms/d/e/1FAIpQLSctDecO_CCiqQvbnYV67
 
 export function WorkspaceIntakeLink({ listing = false }: { listing?: boolean }) {
   return (
-    <section className="business-trust-note" aria-label="Online request">
+    <section className="contact-form" aria-label="Online request">
       <h2>Send your request online</h2>
       <p>Use the Google Forms request form. Your submission is stored privately for review. You do not need a Google account.</p>
       {listing && <p>For a listing, include your role, confirmation that you may represent the business, and public facts we can verify. Photos require separate rights confirmation.</p>}
-      <a className="business-primary-action" href={intakeUrl}>Open online request form</a>
+      <a className="button button-primary" href={intakeUrl}>Open online request form</a>
       <p lang="es">Envía tu solicitud mediante Google Forms. Se registra de forma privada para revisión; no necesitas una cuenta de Google.</p>
       {listing && <p lang="es">Para solicitar una ficha, incluye tu función, confirma que puedes representar al negocio y facilita datos públicos verificables. Las fotos requieren una autorización aparte.</p>}
       <p lang="es"><a href={intakeUrl}>Abrir formulario en línea</a></p>
