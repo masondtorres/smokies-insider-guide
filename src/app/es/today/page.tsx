@@ -47,6 +47,14 @@ export default async function SpanishTodayPage() {
       <p><Link href="/today" hrefLang="en" lang="en">English version</Link></p>
     </header>
     <div className="today-board">
+      {Date.now() < Date.parse("2027-01-15T17:00:00Z") && (
+        <section className="today-block" aria-labelledby="cades-cove-closure">
+          <p className="today-flag">Aviso del parque · Actualizado el 31 de diciembre de 2026</p>
+          <h2 id="cades-cove-closure">Cades Cove cerrará durante dos semanas laborales de enero</h2>
+          <p>Por la retirada de árboles peligrosos, Cades Cove y el circuito de Rich Mountain Trail estarán cerrados para vehículos, bicicletas y peatones del 4 al 8 y del 11 al 15 de enero de 2027. El parque prevé reabrir el valle a mediodía del viernes 8 para el fin de semana y nuevamente a mediodía del viernes 15.</p>
+          <p>Elige otro destino los días de cierre y confirma el aviso vigente antes de conducir. <a href="https://www.nps.gov/grsm/learn/news/cades-cove-to-close-on-weekdays-for-hazard-tree-removal-jan-4-15.htm" hrefLang="en">Consulta el anuncio del Servicio de Parques Nacionales (en inglés)</a>.</p>
+        </section>
+      )}
       <section className="today-weather" aria-label="Pronóstico por altitud">
         <Weather weather={conditions.weatherTown} heading="Gatlinburg (zona baja)" />
         <Weather weather={conditions.weatherHighCountry} heading="Newfound Gap (alta montaña)" />
@@ -83,7 +91,7 @@ export default async function SpanishTodayPage() {
         <p><Link href="/es/field-guide#gatlinburg-parking-choice">Comparar los estacionamientos de Gatlinburg</Link></p>
       </section>
     </div>
-    <JsonLd data={{ ...webPageSchema({path:"/es/today", title, description, dateModified:"2026-12-24"}), inLanguage:"es" }} />
+    <JsonLd data={{ ...webPageSchema({path:"/es/today", title, description, dateModified:"2026-12-31"}), inLanguage:"es" }} />
     <JsonLd data={breadcrumbSchema([{name:"Inicio",url:"/es"},{name:"Hoy",url:"/es/today"}])} />
   </main>;
 }
