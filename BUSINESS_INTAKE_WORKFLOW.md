@@ -1,6 +1,6 @@
 # Business Intake Workflow
 
-Business intake is manual and email-based. The public contact is `masondtorres@duck.com`. Do not request payment information by email.
+Business intake is reviewed manually. The primary online request goes to the owner-managed Google Forms intake and its restricted response spreadsheet; the existing email draft and direct call, text, and email options remain available. Do not request payment or sensitive identity information through either route. The public Main contact displayed by the website is `masondanieltorres@gmail.com` and 865-484-6632.
 
 ## Intake paths
 

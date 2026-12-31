@@ -3,8 +3,9 @@
 import { FormEvent, useMemo, useState } from "react";
 import { createEmailDraft } from "@/lib/email-draft";
 import { EmailDraftActions } from "./email-draft-actions";
+import { WorkspaceIntakeLink } from "./workspace-intake-link";
 
-type FormState = "idle" | "submitting" | "success" | "error" | "email_fallback";
+type FormState = "idle" | "error" | "email_fallback";
 
 
 const reasons = [
@@ -78,9 +79,8 @@ export function ContactForm({ variant = "contact" }: ContactFormProps) {
   const [fields, setFields] = useState<FieldValues>(emptyFields);
   const draft = useMemo(() => buildDraft(variant, fields), [variant, fields]);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setState("submitting");
     setErrorMessage("");
     const form = event.currentTarget;
     const data = new FormData(form);
@@ -123,47 +123,16 @@ export function ContactForm({ variant = "contact" }: ContactFormProps) {
       return;
     }
 
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const result = await response.json().catch(() => ({}));
-      if (response.status === 503 || result?.code === "NOT_CONFIGURED") {
-        setState("email_fallback");
-        return;
-      }
-      if (!response.ok || result?.ok !== true || typeof result?.id !== "string" || !result.id.trim()) {
-        setState("error");
-        setErrorMessage(result?.error || "Delivery could not be confirmed. You can use the email option below instead.");
-        return;
-      }
-      setState("success");
-      setFields(emptyFields);
-      form.reset();
-    } catch {
-      setState("error");
-      setErrorMessage("Delivery could not be confirmed. You can use the email option below instead.");
-    }
-  }
-
-  if (state === "success") {
-    return (
-      <div className="contact-form-status" role="status">
-        <h2>Message received</h2>
-        <p>Your submission reached the Smoky Insider contact system.</p>
-        <button type="button" className="button button-secondary" onClick={() => setState("idle")}>Send another message</button>
-      </div>
-    );
+    setState("email_fallback");
   }
 
   if (state === "email_fallback") {
     return (
       <div className="contact-form-status">
+        <WorkspaceIntakeLink />
         <div role="status">
-          <h2>Your message has not been sent</h2>
-          <p>Online delivery is unavailable. Open the prepared draft or copy the request into your usual email service. Review it before sending.</p>
+          <h2>Your email draft is ready</h2>
+          <p>This draft has not been sent. Open it or copy the request into your email service, review it, and send it yourself.</p>
         </div>
         <EmailDraftActions draft={draft} />
         <button type="button" className="button button-secondary" onClick={() => setState("idle")}>Edit form</button>
@@ -174,8 +143,10 @@ export function ContactForm({ variant = "contact" }: ContactFormProps) {
   const correction = variant === "correction";
 
   return (
+    <>
+    <WorkspaceIntakeLink />
     <form className="contact-form" onSubmit={handleSubmit} noValidate>
-      <h2>{correction ? "Report a correction" : variant === "advertise" ? "Advertising inquiry" : "Send a message"}</h2>
+      <h2>{correction ? "Prepare a correction email" : variant === "advertise" ? "Prepare an advertising email" : "Prepare an email draft instead"}</h2>
       <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: "1px", height: "1px", overflow: "hidden" }}>
         <label>Website<input name="hpWebsite" type="text" tabIndex={-1} autoComplete="off" /></label>
       </div>
@@ -212,8 +183,9 @@ export function ContactForm({ variant = "contact" }: ContactFormProps) {
           <EmailDraftActions draft={draft} />
         </div>
       )}
-      <button type="submit" className="button button-primary" disabled={state === "submitting"}>{state === "submitting" ? "Sending" : "Send message"}</button>
-      <p className="contact-form-help">If online delivery is unavailable, you can copy your request and send it using your regular email service.</p>
+      <button type="submit" className="button button-primary">Prepare email draft</button>
+      <p className="contact-form-help">Nothing is sent until you send the prepared draft from your email service.</p>
     </form>
+    </>
   );
 }
