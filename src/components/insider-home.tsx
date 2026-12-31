@@ -69,7 +69,7 @@ export default function InsiderHome({ locale = "en" }: { locale?: VisitorLanguag
   return (
     <main className={styles.home + (editorial ? " " + styles.editorialHome : "")} lang={lang}>
       <section className={styles.heroWrap} aria-labelledby="home-heading">
-        <div className={styles.hero + (editorial ? " " + styles.videoHero : "")}>
+        <div className={styles.hero + (editorial ? " " + styles.destinationHero : "")}>
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>{editorial ? (locale === "es" ? "Grandes Montañas Humeantes · Tennessee" : "Great Smoky Mountains · East Tennessee") : t?.hero[0]}</p>
             <h1 id="home-heading">{editorial ? (locale === "es" ? <>Explora las <span>Grandes Montañas Humeantes.</span></> : <>Explore the <span>Great Smoky Mountains.</span></>) : t?.hero[1]}</h1>
@@ -79,7 +79,10 @@ export default function InsiderHome({ locale = "en" }: { locale?: VisitorLanguag
               <Link className={styles.secondary} href={fieldGuideForLanguage(locale)}>{homeRouteCopy[locale][1]}</Link>
             </div>{editorial && <a className={styles.watchJump} href="#watch-smokies">{locale === "es" ? "▶ Mira los Smokies en video" : "▶ Watch the Smokies"}</a>}{t && <p className={styles.languageNote}>{t.english}</p>}
           </div>
-          {editorial && <div className={styles.heroFilm}><FamilyOutingVideo locale={locale === "es" ? "es" : "en"} compact /></div>}
+          {editorial && <figure className={styles.destinationHeroPhoto}>
+            <Image src={photos + editorialPhotos.gatlinburg.file + ".webp"} alt={locale === "es" ? "Vista de Gatlinburg y las montañas" : editorialPhotos.gatlinburg.caption} fill sizes="100vw" preload />
+            <figcaption><Link href="/photo-credits">{editorialPhotos.gatlinburg.credit} · {editorialPhotos.gatlinburg.rights}</Link></figcaption>
+          </figure>}
           {!editorial && <figure className={styles.heroPhoto}>
             <Image src={photos + "newfound-gap-road-hero.webp"} alt={t?.photoAlt ?? "Newfound Gap Road"} fill sizes="(max-width: 1260px) 96vw, 1184px" preload />
             <figcaption><span>{t?.photoCaption}</span><small><Link href="/photo-credits">{t?.photoCredit ?? "Photo"}: Andrew Heneen</Link></small></figcaption>
@@ -105,6 +108,14 @@ export default function InsiderHome({ locale = "en" }: { locale?: VisitorLanguag
       </section>
 
       <LocalCall locale={locale} />
+
+      {editorial && <section className={styles.wrap + " " + styles.familyFeature} aria-label={locale === "es" ? "Un día en familia" : "A day together in Gatlinburg"}>
+        <div><p className={styles.eyebrow}>{locale === "es" ? "Una escapada en familia" : "Make it a family day"}</p>
+          <h2>{locale === "es" ? "Los mejores recuerdos empiezan con tiempo juntos." : "Have more time together."}</h2>
+          <p>{locale === "es" ? "Estaciona una vez, pasea a tu ritmo y descarga una búsqueda de fotos familiar gratuita." : "Park once, walk at your own pace, and try our free family picture hunt. A little planning leaves more time for the fun."}</p>
+          <Link href={fieldGuideForLanguage(locale) + "#free-resources"} className={styles.primary}>{locale === "es" ? "Recursos gratis" : "Get the free family guide"}</Link>
+        </div><div className={styles.heroFilm}><FamilyOutingVideo locale={locale === "es" ? "es" : "en"} compact /></div>
+      </section>}
 
       {editorial && <section id="watch-smokies" className={styles.wrap + " " + styles.videoFeature} aria-labelledby="video-heading">
         <SmokiesVideo spanish={locale === "es"} />
