@@ -26,6 +26,14 @@ export default async function TodayPage() {
         <p><Link href="/es/today" hrefLang="es" lang="es">Consultar en español</Link></p>
       </header>
       <div className="today-board">
+        {Date.now() < Date.parse("2027-01-15T17:00:00Z") && (
+          <section className="today-block" aria-labelledby="cades-cove-closure">
+            <p className="today-flag">Park notice · Updated Dec 31, 2026</p>
+            <h2 id="cades-cove-closure">Cades Cove closes during two January workweeks</h2>
+            <p>For hazard-tree removal, Cades Cove and the Rich Mountain Trail Loop will be closed to drivers, cyclists and walkers Jan 4–8 and Jan 11–15, 2027. The park plans to reopen the cove at noon Friday Jan 8 for the weekend, and again at noon Friday Jan 15.</p>
+            <p>Plan a different stop on closure days and check the current park notice before driving. <a href="https://www.nps.gov/grsm/learn/news/cades-cove-to-close-on-weekdays-for-hazard-tree-removal-jan-4-15.htm" rel="noopener noreferrer">Read the National Park Service announcement</a>.</p>
+          </section>
+        )}
         <section className="today-weather">
           <div>
             <p className="today-flag">Weather</p>
@@ -90,7 +98,7 @@ export default async function TodayPage() {
           </div>
         </section>
       </div>
-      <JsonLd data={webPageSchema({ path: "/today", title: "Today in the Smokies | What to Check Before You Leave", description: metadata.description ?? "", dateModified: "2026-10-25" })} />
+      <JsonLd data={webPageSchema({ path: "/today", title: "Today in the Smokies | What to Check Before You Leave", description: metadata.description ?? "", dateModified: "2026-12-31" })} />
       <JsonLd data={breadcrumbSchema([{ name: "Home", url: "/" }, { name: "Today", url: "/today" }])} />
     </main>
   );
