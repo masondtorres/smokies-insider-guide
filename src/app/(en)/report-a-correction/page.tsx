@@ -14,7 +14,7 @@ export default function ReportACorrectionPage() {
     <BusinessPageShell
       eyebrow="Corrections"
       title="Tell us what is wrong"
-      intro="Name the page, what looks wrong, and the correct official source if you have one. Delivery works only after the site owner connects the production inbox."
+      intro="Name the page, what looks wrong, and the correct official source if you have one. Submit the correction online or prepare an email draft."
     >
       <ContactForm variant="correction" />
     </BusinessPageShell>
