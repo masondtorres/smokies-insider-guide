@@ -121,6 +121,15 @@ function HeaderForPath({ pathname }: { pathname: string }) {
     "/start-planning": "Planificar",
     "/my-plan": "Mi plan",
   };
+  const closureLabels: Record<VisitorLanguage, string> = {
+    en: "Road & Trail Closures",
+    es: "Cierres de carreteras y senderos",
+    de: "Straßen- und Wegsperrungen (Englisch)",
+    fr: "Fermetures des routes et sentiers (anglais)",
+    "pt-br": "Interdições de estradas e trilhas (inglês)",
+  };
+  const closureHref = visitorLanguage === "es" ? "/es/today#road-closures" : "/today#road-closures";
+  const closureLang = visitorLanguages.find(({ id }) => id === visitorLanguage)?.tag ?? "en";
   const drawerId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -151,6 +160,9 @@ function HeaderForPath({ pathname }: { pathname: string }) {
       <a className="skip-link" href="#main-content" lang="en">
         Skip to content
       </a>
+      <Link href={closureHref} lang={closureLang} hrefLang={visitorLanguage === "es" ? "es" : "en"} style={{ display: "block", background: "#ffe2a0", color: "#263847", textAlign: "center", padding: "8px 12px", fontSize: "0.875rem", lineHeight: 1.4, fontWeight: 800, textDecoration: "underline", textUnderlineOffset: "3px", whiteSpace: "normal" }}>
+        {closureLabels[visitorLanguage]}
+      </Link>
       <div className="signature-header-grid">
         <Link className="signature-brand" href={visitorHome} aria-label="Smoky Insider home">
           <svg className="signature-mark" aria-hidden="true" viewBox="0 0 92 100" fill="none">
