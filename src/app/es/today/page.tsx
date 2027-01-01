@@ -47,6 +47,40 @@ export default async function SpanishTodayPage() {
       <p><Link href="/today" hrefLang="en" lang="en">English version</Link></p>
     </header>
     <div className="today-board">
+      <section className="today-block" aria-labelledby="road-closures">
+        <p className="today-flag">Cierres de carreteras · Fuentes oficiales</p>
+        <h2 id="road-closures">Comprueba las carreteras antes de conducir</h2>
+        <p>Esta página no verifica en tiempo real si una carretera está abierta o cerrada. El hielo, la nieve, los árboles caídos y el mantenimiento pueden provocar cierres sin previo aviso. Que un cierre no aparezca aquí no significa que la carretera esté abierta.</p>
+        <ul>
+          <li><a href="https://www.nps.gov/grsm/planyourvisit/conditions.htm" hrefLang="en">Cierres y avisos vigentes del NPS</a>, incluida Newfound Gap Road (US 441).</li>
+          <li><a href="https://www.nps.gov/grsm/planyourvisit/seasonalroads.htm" hrefLang="en">Calendario de carreteras estacionales del NPS</a>.</li>
+          <li><a href="https://smartway.tn.gov/" hrefLang="en">Incidentes y tráfico en Tennessee: TDOT SmartWay</a>.</li>
+        </ul>
+        <p className="today-meta">Enlaces oficiales comprobados el 1 de enero de 2027. Consulta las fuentes inmediatamente antes de salir.</p>
+      </section>
+      <section className="today-block" aria-labelledby="trail-closures">
+        <p className="today-flag">Cierres de senderos · Servicio de Parques Nacionales</p>
+        <h2 id="trail-closures">Comprueba el sendero y su carretera de acceso</h2>
+        {Date.parse(conditions.checkedAt) < Date.parse("2027-01-08T16:00:00Z") ? (
+          <>
+            <p>Restricciones seleccionadas de la lista oficial del NPS, consultada el 1 de enero de 2027 (actualización oficial del 16 de diciembre de 2026). No es una lista completa ni en tiempo real; las reaperturas no están verificadas.</p>
+            <ul>
+              <li>Laurel Falls Trail: cerrado por obras desde Fighting Creek Gap Road hasta el cruce con Little Greenbrier y Cove Mountain.</li>
+              <li>Big Creek Trail: las primeras dos millas hasta Mouse Creek Falls están abiertas; después de las cascadas, el sendero está cerrado.</li>
+              <li>Senderos Gunter Fork y Swallow Fork: cerrados.</li>
+            </ul>
+          </>
+        ) : <p>La información del 1 de enero ha caducado. El estado actual de los senderos no está verificado aquí; consulta la lista oficial a continuación.</p>}
+        <p><a href="https://www.nps.gov/grsm/planyourvisit/temproadclose.htm" hrefLang="en">Lista oficial completa de cierres de senderos y carreteras del NPS (en inglés)</a>. Para información actualizada sobre senderos remotos o campamentos, llama al NPS al <a href="tel:+18654361297">(865) 436-1297</a>. Comprueba también el acceso al inicio del sendero y elige una alternativa antes de perder la señal.</p>
+      </section>
+      {Date.parse(conditions.checkedAt) < Date.parse("2027-01-15T17:00:00Z") && (
+        <section className="today-block" aria-labelledby="cades-cove-closure">
+          <p className="today-flag">Aviso del parque · Actualizado el 31 de diciembre de 2026</p>
+          <h2 id="cades-cove-closure">Cades Cove cerrará durante dos semanas laborales de enero</h2>
+          <p>Por la retirada de árboles peligrosos, Cades Cove y el circuito de Rich Mountain Trail estarán cerrados para vehículos, bicicletas y peatones del 4 al 8 y del 11 al 15 de enero de 2027. El parque prevé reabrir el valle a mediodía del viernes 8 para el fin de semana y nuevamente a mediodía del viernes 15.</p>
+          <p>Elige otro destino los días de cierre y confirma el aviso vigente antes de conducir. <a href="https://www.nps.gov/grsm/learn/news/cades-cove-to-close-on-weekdays-for-hazard-tree-removal-jan-4-15.htm" hrefLang="en">Consulta el anuncio del Servicio de Parques Nacionales (en inglés)</a>.</p>
+        </section>
+      )}
       <section className="today-weather" aria-label="Pronóstico por altitud">
         <Weather weather={conditions.weatherTown} heading="Gatlinburg (zona baja)" />
         <Weather weather={conditions.weatherHighCountry} heading="Newfound Gap (alta montaña)" />
@@ -83,7 +117,7 @@ export default async function SpanishTodayPage() {
         <p><Link href="/es/field-guide#gatlinburg-parking-choice">Comparar los estacionamientos de Gatlinburg</Link></p>
       </section>
     </div>
-    <JsonLd data={{ ...webPageSchema({path:"/es/today", title, description, dateModified:"2026-12-24"}), inLanguage:"es" }} />
+    <JsonLd data={{ ...webPageSchema({path:"/es/today", title, description, dateModified:"2027-01-01"}), inLanguage:"es" }} />
     <JsonLd data={breadcrumbSchema([{name:"Inicio",url:"/es"},{name:"Hoy",url:"/es/today"}])} />
   </main>;
 }
