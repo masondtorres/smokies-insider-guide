@@ -47,7 +47,7 @@ export default async function SpanishTodayPage() {
       <p><Link href="/today" hrefLang="en" lang="en">English version</Link></p>
     </header>
     <div className="today-board">
-      {Date.now() < Date.parse("2027-01-15T17:00:00Z") && (
+      {Date.parse(conditions.checkedAt) < Date.parse("2027-01-15T17:00:00Z") && (
         <section className="today-block" aria-labelledby="cades-cove-closure">
           <p className="today-flag">Aviso del parque · Actualizado el 31 de diciembre de 2026</p>
           <h2 id="cades-cove-closure">Cades Cove cerrará durante dos semanas laborales de enero</h2>
