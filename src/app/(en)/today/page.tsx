@@ -26,7 +26,7 @@ export default async function TodayPage() {
         <p><Link href="/es/today" hrefLang="es" lang="es">Consultar en español</Link></p>
       </header>
       <div className="today-board">
-        {Date.now() < Date.parse("2027-01-15T17:00:00Z") && (
+        {Date.parse(conditions.checkedAt) < Date.parse("2027-01-15T17:00:00Z") && (
           <section className="today-block" aria-labelledby="cades-cove-closure">
             <p className="today-flag">Park notice · Updated Dec 31, 2026</p>
             <h2 id="cades-cove-closure">Cades Cove closes during two January workweeks</h2>
