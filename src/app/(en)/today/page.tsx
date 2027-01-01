@@ -22,10 +22,36 @@ export default async function TodayPage() {
         <p className="home-kicker">Before you leave the cabin</p>
         <h1>What should I check before I pull out?</h1>
         <p>Weather can be refreshed from the National Weather Service. Roads, lots, trolleys, tickets and town events stay with the official source.</p>
-        <p className="today-checked">Conditions layer last checked {formatCheckedAt(conditions.checkedAt)}. This is not a live traffic feed and it does not replace the National Park Service.</p>
+        <p className="today-checked">Weather layer last checked {formatCheckedAt(conditions.checkedAt)}. This is not a live traffic feed and it does not replace the National Park Service.</p>
         <p><Link href="/es/today" hrefLang="es" lang="es">Consultar en español</Link></p>
       </header>
       <div className="today-board">
+        <section className="today-block" aria-labelledby="road-closures">
+          <p className="today-flag">Road closures · Official sources</p>
+          <h2 id="road-closures">Check roads before driving</h2>
+          <p>Live open/closed status is not verified on this page. Ice, snow, fallen trees and maintenance can close a road without notice. An absent listing here does not mean a road is open.</p>
+          <ul>
+            <li><a href="https://www.nps.gov/grsm/planyourvisit/conditions.htm" rel="noopener noreferrer">NPS current park road closures and alerts</a> — including Newfound Gap Road (US 441).</li>
+            <li><a href="https://www.nps.gov/grsm/planyourvisit/seasonalroads.htm" rel="noopener noreferrer">NPS seasonal road schedule</a>.</li>
+            <li><a href="https://smartway.tn.gov/" rel="noopener noreferrer">TDOT SmartWay Tennessee road incidents and traffic</a>.</li>
+          </ul>
+          <p className="today-meta">Official link destinations checked Jan 1, 2027. Open them immediately before departure for the latest agency information.</p>
+        </section>
+        <section className="today-block" aria-labelledby="trail-closures">
+          <p className="today-flag">Trail closures · National Park Service</p>
+          <h2 id="trail-closures">Check the trail and its access road</h2>
+          {Date.parse(conditions.checkedAt) < Date.parse("2027-01-08T16:00:00Z") ? (
+            <>
+              <p>Selected restrictions from the official NPS list, reviewed Jan 1, 2027 (agency list last updated Dec 16, 2026). Not a live or complete list; reopening is not verified.</p>
+              <ul>
+                <li>Laurel Falls Trail: closed from Fighting Creek Gap Road to the Little Greenbrier/Cove Mountain junction for rehabilitation.</li>
+                <li>Big Creek Trail: first two miles open to Mouse Creek Falls; beyond the falls closed.</li>
+                <li>Gunter Fork and Swallow Fork trails: closed.</li>
+              </ul>
+            </>
+          ) : <p>The Jan 1 trail snapshot has expired. Current trail status is unverified here; consult the official list below.</p>}
+          <p><a href="https://www.nps.gov/grsm/planyourvisit/temproadclose.htm" rel="noopener noreferrer">Full official NPS trail and road closure list</a>. For backcountry trail or campsite updates, call NPS at <a href="tel:+18654361297">(865) 436-1297</a>. Check the trailhead access road as well, and choose a backup before losing cellular service.</p>
+        </section>
         {Date.parse(conditions.checkedAt) < Date.parse("2027-01-15T17:00:00Z") && (
           <section className="today-block" aria-labelledby="cades-cove-closure">
             <p className="today-flag">Park notice · Updated Dec 31, 2026</p>
@@ -72,12 +98,6 @@ export default async function TodayPage() {
           <h2>{conditions.seasonal.title}</h2>
           <p>{conditions.seasonal.text}</p>
         </section>
-        <section className="today-block">
-          <p className="today-flag">National park trails</p>
-          <h2>Check trail closures before heading uphill</h2>
-          <p>Use the National Park Service closure list for the trail you plan to hike. Check the access road and trailhead too, and pick a backup before driving out of cell range.</p>
-          <p className="today-meta"><a href="https://www.nps.gov/grsm/planyourvisit/temproadclose.htm" target="_blank" rel="noopener noreferrer">Check current NPS road and trail closures</a></p>
-        </section>
         <section className="today-block today-backup">
           <p className="today-flag">Backup plan</p>
           <h2>{conditions.backup.title}</h2>
@@ -98,7 +118,7 @@ export default async function TodayPage() {
           </div>
         </section>
       </div>
-      <JsonLd data={webPageSchema({ path: "/today", title: "Today in the Smokies | What to Check Before You Leave", description: metadata.description ?? "", dateModified: "2026-12-31" })} />
+      <JsonLd data={webPageSchema({ path: "/today", title: "Today in the Smokies | What to Check Before You Leave", description: metadata.description ?? "", dateModified: "2027-01-01" })} />
       <JsonLd data={breadcrumbSchema([{ name: "Home", url: "/" }, { name: "Today", url: "/today" }])} />
     </main>
   );
