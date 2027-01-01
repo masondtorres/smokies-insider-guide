@@ -30,6 +30,7 @@ export default async function TodayPage() {
           <p className="today-flag">Road closures · Official sources</p>
           <h2 id="road-closures">Check roads before driving</h2>
           <p>Live open/closed status is not verified on this page. Ice, snow, fallen trees and maintenance can close a road without notice. An absent listing here does not mean a road is open.</p>
+          {Date.now() < Date.parse("2027-01-02T15:00:00Z") && <p><strong>NPS alert, Jan 1, 2027:</strong> U.S. 441 / Newfound Gap Road between Gatlinburg and Cherokee was scheduled to close at 6 p.m. Eastern. Reopening has not been confirmed here. Check the official NPS road conditions below before driving.</p>}
           <ul>
             <li><a href="https://www.nps.gov/grsm/planyourvisit/conditions.htm" rel="noopener noreferrer">NPS current park road closures and alerts</a> — including Newfound Gap Road (US 441).</li>
             <li><a href="https://www.nps.gov/grsm/planyourvisit/seasonalroads.htm" rel="noopener noreferrer">NPS seasonal road schedule</a>.</li>

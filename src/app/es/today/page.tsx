@@ -51,6 +51,7 @@ export default async function SpanishTodayPage() {
         <p className="today-flag">Cierres de carreteras · Fuentes oficiales</p>
         <h2 id="road-closures">Comprueba las carreteras antes de conducir</h2>
         <p>Esta página no verifica en tiempo real si una carretera está abierta o cerrada. El hielo, la nieve, los árboles caídos y el mantenimiento pueden provocar cierres sin previo aviso. Que un cierre no aparezca aquí no significa que la carretera esté abierta.</p>
+        {Date.now() < Date.parse("2027-01-02T15:00:00Z") && <p><strong>Aviso del NPS, 1 de enero de 2027:</strong> El cierre de la US 441 / Newfound Gap Road entre Gatlinburg y Cherokee estaba previsto para las 6 p. m. (hora del Este). No se ha confirmado aquí la reapertura. Consulta el estado oficial del NPS antes de conducir.</p>}
         <ul>
           <li><a href="https://www.nps.gov/grsm/planyourvisit/conditions.htm" hrefLang="en">Cierres y avisos vigentes del NPS</a>, incluida Newfound Gap Road (US 441).</li>
           <li><a href="https://www.nps.gov/grsm/planyourvisit/seasonalroads.htm" hrefLang="en">Calendario de carreteras estacionales del NPS</a>.</li>
